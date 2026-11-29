@@ -218,10 +218,10 @@ if (!headline?.includes('Useful apps.') || !headline?.includes('Strange games.')
 const featured = await linkPage.locator('#featured .product-card').count();
 if (featured !== 3) failures.push(`/: expected 3 featured projects, found ${featured}`);
 if (await linkPage.locator('#featured .devpip-card').count()) failures.push('/: DevPip should not be a featured homepage product');
-if (!await linkPage.locator('#featured .lth-card').count()) failures.push('/: missing Last Train Home featured card');
-if (await linkPage.locator('#featured .lth-card a[href="/last-train-home/"]').count() !== 1) failures.push('/: Last Train Home card must link to /last-train-home/');
+if (!await linkPage.locator('#featured .lth-card').count()) failures.push('/: missing Doodle Railway featured card');
+if (await linkPage.locator('#featured .lth-card a[href="/last-train-home/"]').count() !== 1) failures.push('/: Doodle Railway card must link to /last-train-home/');
 if (await linkPage.locator('#featured .lth-card img[src^="/images/last-train-home/screenshots/"]').count() !== 2) {
-  failures.push('/: Last Train Home card must use two real game screenshots');
+  failures.push('/: Doodle Railway card must use two real game screenshots');
 }
 for (const slug of ['night-parcel-office', 'gladiator-mayhem', 'word-lab']) {
   if (!await linkPage.locator(`#games .game-row img[src="/images/games/${slug}/thumb.webp"]`).count()) failures.push(`/: missing ${slug} homepage gameplay thumbnail`);
