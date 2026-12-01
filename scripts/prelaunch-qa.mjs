@@ -223,7 +223,7 @@ if (await linkPage.locator('#featured .lth-card a[href="/last-train-home/"]').co
 if (await linkPage.locator('#featured .lth-card img[src^="/images/last-train-home/screenshots/"]').count() !== 2) {
   failures.push('/: Doodle Railway card must use two real game screenshots');
 }
-for (const slug of ['night-parcel-office', 'gladiator-mayhem', 'word-lab']) {
+for (const slug of ['night-parcel-office', 'ripple-links', 'word-lab']) {
   if (!await linkPage.locator(`#games .game-row img[src="/images/games/${slug}/thumb.webp"]`).count()) failures.push(`/: missing ${slug} homepage gameplay thumbnail`);
 }
 if (!await linkPage.locator('.site-header .brand').count()) failures.push('/: studio brand missing from navigation');
@@ -297,7 +297,7 @@ for (const width of [320, 390]) {
 }
 await linkPage.setViewportSize({ width: 1440, height: 900 });
 const homepageGames = await linkPage.locator('#games .game-row .game-copy strong').allTextContents();
-for (const game of ['Night Parcel Office', 'Gladiator Mayhem', 'Word Lab']) {
+for (const game of ['Night Parcel Office', 'Ripple Links', 'Word Lab']) {
   if (!homepageGames.includes(game)) failures.push(`/: missing featured game ${game}`);
 }
 if (homepageGames.includes('Personal Effects')) failures.push('/: Personal Effects appears twice on the homepage');
