@@ -146,7 +146,8 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
   if (consoleErrors.length) failures.push(`${name}: console errors: ${consoleErrors.join(' | ')}`);
   if (/QR voting|£3\.99|Buy Pro|purchase Pro/i.test(metrics.text)) failures.push(`${name}: unavailable feature or purchase copy found`);
   // ShelfPick is live on the App Store (id6833957995): the landing page must link to it exactly once.
-  if (route === '/shelfpick/' && await page.locator('a[href="https://apps.apple.com/gb/app/shelfpick/id6833957995"]').count() !== 1) failures.push(`${name}: App Store link missing`);
+  if (route === '/shelfpick/' && await page.locator('.hero-actions a[href="https://apps.apple.com/gb/app/shelfpick/id6833957995"]').count() !== 1) failures.push(`${name}: App Store link missing`);
+  if (await page.locator('.site-header a[href="https://apps.apple.com/gb/app/shelfpick/id6833957995"]').count() !== 1) failures.push(`${name}: header App Store link missing`);
   if (route === '/shelfpick/' && await page.locator('.availability-status', { hasText: 'Free on the App Store for iPhone' }).count() !== 1) failures.push(`${name}: App Store availability status missing`);
   if (route === '/shelfpick/' && await page.locator('.availability-status:is(a, button), .availability-status[aria-disabled="true"]').count()) failures.push(`${name}: App Store status is misleadingly interactive`);
   if (route === '/shelfpick/' && await page.locator('img[src="/images/shelfpick/screenshots/tonights-pick.png"]').count() !== 1) failures.push(`${name}: recommendation-result screenshot missing`);

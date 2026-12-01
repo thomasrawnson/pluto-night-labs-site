@@ -41,7 +41,10 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
         </div>
         <div class="product-content">
           <div><h2>ShelfPick</h2><p>Discover your next<br />favourite game.</p><span class="project-kind"><i></i> FREE ON THE APP STORE · OPTIONAL PRO</span></div>
-          <a class="round-link" href="/shelfpick/" aria-label="See ShelfPick features">Details <span aria-hidden="true">→</span></a>
+          <div class="card-actions">
+            <a class="store-link" href="https://apps.apple.com/gb/app/shelfpick/id6833957995" aria-label="Get ShelfPick on the App Store">App Store <span aria-hidden="true">↗</span></a>
+            <a class="round-link" href="/shelfpick/" aria-label="See ShelfPick features">Details <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </article>
       <article class="product-card usage-card">
@@ -193,6 +196,10 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
   .project-kind i { width:7px; height:7px; border-radius:50%; background:currentColor; }.soon-kind { color:#f1c063; }
   .round-link { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 10px; border:1px solid #828386; border-radius:22px; font-size:.72rem; font-weight:700; white-space:nowrap; }
   .round-link span { font-size:1rem; }
+  /* A second action sits above the Details link's whole-card hit area. */
+  .card-actions { display:flex; flex-direction:column; align-items:stretch; gap:8px; flex-shrink:0; }
+  .store-link { position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 12px; border-radius:22px; background:#ff986f; color:#111; font-size:.72rem; font-weight:700; white-space:nowrap; }
+  .store-link:hover { background:#ffb596; }
   .round-link:hover { background:#ff986f; color:#111; border-color:#ff986f; }
   .games { padding-bottom:25px; }
   .game-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:23px; }
