@@ -17,6 +17,8 @@ interface Props {
   darkThemeColor?: string;
   colorScheme?: string;
   twitterCard?: 'summary' | 'summary_large_image';
+  /** 'home' renders the terminal-style header and footer used on the home page only. */
+  chrome?: 'home';
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   darkThemeColor,
   colorScheme = 'dark',
   twitterCard = 'summary_large_image',
+  chrome,
 } = Astro.props;
 const canonicalURL = new URL(canonicalPath, site.url);
 const socialImageURL = new URL(socialImage, site.url);
@@ -67,8 +70,8 @@ const socialImageURL = new URL(socialImage, site.url);
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header />
+    <Header variant={chrome} />
     <main id="main-content"><slot /></main>
-    <Footer />
+    <Footer variant={chrome} />
   </body>
 </html>
