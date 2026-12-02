@@ -1,2 +1,5 @@
 /products/shelfpick/ /shelfpick/ 301
 /products/usagegrid/ /usagegrid/ 301
+/last-train-home /doodle-railway/ 301
+/last-train-home/ /doodle-railway/ 301
+/last-train-home/* /doodle-railway/:splat 301

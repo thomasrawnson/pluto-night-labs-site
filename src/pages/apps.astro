@@ -2,21 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 type Link = { label: string; href: string; external?: boolean };
-type App = { name: string; status: string; platform: string; price: string; line: string; image: string; links: Link[] };
+type App = { name: string; status: string; platform: string; price: string; line: string; image: string; alt: string; links: Link[] };
 const apps: App[] = [
   {
     name: 'ShelfPick', status: 'Available now', platform: 'iOS', price: 'free, optional pro',
     line: 'Discover your next favourite board game.',
     image: '/images/shelfpick/screenshots/tonight.png',
+    alt: "ShelfPick's Tonight screen asking 'What should we play?', with player count and complexity choices and a Find a game button.",
     links: [
       { label: 'Explore app →', href: '/shelfpick/' },
-      { label: 'App Store ↗', href: 'https://apps.apple.com/gb/app/shelfpick/id6833957995', external: true },
+      { label: 'App Store ↗', href: 'https://apps.apple.com/gb/app/id6833957995', external: true },
     ],
   },
   {
     name: 'UsageGrid', status: 'Available now', platform: 'macOS menu bar', price: 'free, open source',
     line: 'Your AI coding usage, at a glance.',
     image: '/images/usagegrid/retro-dashboard.png',
+    alt: "UsageGrid's menu-bar window showing a weekly Codex usage limit at 45 percent and a recorded history chart.",
     links: [
       { label: 'Explore app →', href: '/usagegrid/' },
       { label: 'View source ↗', href: 'https://github.com/thomasrawnson/UsageGrid', external: true },
@@ -38,7 +40,7 @@ const apps: App[] = [
       <ol class="entries">
         {apps.map((a) => (
           <li class="entry">
-            <div class="media" aria-hidden="true"><img src={a.image} alt="" loading="lazy" decoding="async" /></div>
+            <div class="media"><img src={a.image} alt={a.alt} loading="lazy" decoding="async" /></div>
             <div class="info">
 
               <h3>{a.name}</h3>

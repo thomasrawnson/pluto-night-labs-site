@@ -3,8 +3,8 @@ const pathname = Astro.url.pathname;
 const links = [
   { label: 'games', href: '/lab/' },
   { label: 'apps', href: '/apps/' },
-  { label: 'play', href: '/#play' },
-  { label: 'newsletter', href: '/#newsletter' },
+  { label: 'about', href: '/about/' },
+  { label: 'newsletter', href: '/newsletter/' },
 ];
 ---
 
@@ -12,10 +12,10 @@ const links = [
   <div class="shell nav-shell">
     <a class="brand" href="/" aria-label="Pluto Night Labs home"><span class="sigil" aria-hidden="true">$</span> pluto night labs</a>
     <nav aria-label="Primary navigation">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {links.map((link) => <a href={link.href} aria-current={pathname.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
     {pathname.startsWith('/shelfpick') && (
-      <a class="store-link" href="https://apps.apple.com/gb/app/shelfpick/id6833957995" aria-label="Get ShelfPick on the App Store">get the app</a>
+      <a class="store-link" href="https://apps.apple.com/gb/app/id6833957995" aria-label="Get ShelfPick on the App Store">get the app</a>
     )}
   </div>
 </header>
@@ -29,6 +29,6 @@ const links = [
   .sigil { color: #ff9169; }
   nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 18px; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; color: #8d8d8d; }
-  nav a:hover { color: #ff9169; }
+  nav a:hover, nav a[aria-current] { color: #ff9169; }
   .brand:focus-visible, nav a:focus-visible { outline: 2px solid #ff9169; outline-offset: 2px; }
 </style>

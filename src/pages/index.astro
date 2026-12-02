@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductTile from '../components/ProductTile.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
 import { site } from '../config';
 
 const steam = site.steam;
 const plays = [
-  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'App Store', external: true },
-  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: 'https://apps.apple.com/gb/app/id6834115027', label: 'App Store', external: true },
-  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', label: 'App Store', external: true },
+  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/gb/app/id6832125732', label: 'App Store', external: true },
+  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/id6835419619', label: 'App Store', external: true },
 ];
 ---
 
@@ -21,25 +21,34 @@ const plays = [
       <div class="featured">
         <div class="wide">
           <ProductTile name="FERAL" status="in development" line="Build a creature colony, discover powerful synergies and survive extinction." clip="/videos/feral.mp4" poster="/videos/feral-poster.jpg"
-            cta={steam.feral ? 'Wishlist on Steam →' : 'Join the playtest list →'} ctaHref={steam.feral || site.newsletterUrl} />
+            description="Gameplay footage: a swarm of walkers crosses a purple forest field while a Plague Toad, Spore Mother and Echo Moth chain Rot and Bloom effects into a RAMPAGE and then EXTINCTION kill chain."
+            cta="Join the playtest list →" ctaHref="/newsletter/?game=feral" ctaPrimary
+            cta2={steam.feral ? 'Wishlist on Steam →' : undefined} cta2Href={steam.feral || undefined} />
         </div>
       </div>
       <div class="grid">
         <div class="narrow">
           <ProductTile name="Keeper: The Ink is Bleeding" status="in development" line="Ink-brush yokai tower defence. Hold the shrine." clip="/videos/keeper.mp4" poster="/videos/keeper-poster.jpg"
-            cta={steam.keeper ? 'Wishlist on Steam →' : undefined} ctaHref={steam.keeper || undefined} />
+            description="Gameplay footage, zoomed out: a horde of ink-black enemies fills two roads across a paper map while red ink builds up around the shrine in the final wave."
+            cta="Follow on the newsletter →" ctaHref="/newsletter/?game=keeper"
+            cta2={steam.keeper ? 'Wishlist on Steam →' : undefined} cta2Href={steam.keeper || undefined} />
         </div>
-        <ProductTile name="Doodle Railway" status="iPhone · Available now" line="Draw the track. Get both trains home." href="/last-train-home/" poster="/images/last-train-home/featured.webp" cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
-        <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg" />
+        <ProductTile name="Doodle Railway" status="iOS · Available now" line="Draw the track. Get both trains home." href="/doodle-railway/" poster="/images/last-train-home/featured.webp"
+          alt="Three iPhone screens from Doodle Railway showing graph-paper track puzzles with stations, hills, trees and a red run button."
+          cta="View on App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
+        <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg"
+          description="Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray."
+          cta="Follow on the newsletter →" ctaHref="/newsletter/?game=tuppenny-falls" />
       </div>
     </section>
 
     <section id="apps" aria-labelledby="apps-h">
       <header class="sec-head"><h2 id="apps-h"><span>##</span> apps and tools</h2><span class="label">useful stuff</span></header>
       <div class="grid">
-        <ProductTile name="ShelfPick" status="ios · free, optional pro" line="Discover your next favourite board game." href="/shelfpick/" placeholder={false}
-          cta="App Store →" ctaHref="https://apps.apple.com/gb/app/shelfpick/id6833957995" />
-        <ProductTile name="UsageGrid" status="free · open source" line="Your AI coding usage, at a glance." href="/usagegrid/" placeholder={false} />
+        <ProductTile name="ShelfPick" status="iOS · free, optional pro" line="Discover your next favourite board game." href="/shelfpick/" placeholder={false}
+          cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6833957995" />
+        <ProductTile name="UsageGrid" status="free · open source" line="Your AI coding usage, at a glance." href="/usagegrid/" placeholder={false}
+          cta="Download on GitHub →" ctaHref="https://github.com/thomasrawnson/UsageGrid" />
       </div>
     </section>
 
@@ -60,7 +69,8 @@ const plays = [
     <section id="newsletter" aria-labelledby="news-h">
       <header class="sec-head"><h2 id="news-h"><span>##</span> newsletter</h2></header>
       <p class="dim">playtest invites and behind-the-scenes notes. no spam.</p>
-      <a class="btn" href={site.newsletterUrl} target="_blank" rel="noopener noreferrer">$ subscribe --playtests</a>
+      <NewsletterForm variant="short" id="nl-home" />
+      <p class="more"><a href="/newsletter/">choose what you get →</a></p>
     </section>
   </div>
 </BaseLayout>

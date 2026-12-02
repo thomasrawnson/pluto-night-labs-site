@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+---
+
+<BaseLayout
+  title="Playtests & dev notes | Pluto Night Labs"
+  description="Join the Pluto Night Labs list for playtest invites and dev updates. One list, two tick boxes, unsubscribe any time."
+>
+  <div class="nl shell">
+    <h1>Playtests &amp; dev notes.</h1>
+    <p class="tagline">one list for playtest invites and dev updates. tick what you want.</p>
+
+    <section aria-labelledby="join-h">
+      <header class="sec-head"><h2 id="join-h"><span>##</span> join the list</h2></header>
+      <NewsletterForm variant="full" id="nl-page" />
+    </section>
+
+    <section aria-labelledby="expect-h">
+      <header class="sec-head"><h2 id="expect-h"><span>##</span> what to expect</h2></header>
+      <p class="expect">A few emails a month at most. Only playtest invites and dev updates, nothing else. Unsubscribe any time from the link in any email.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body:has(.nl) { background: #0a0a0a; font-family: var(--mono); font-size: 14px; line-height: 1.65; color: #d9d9d9; }
+  body:has(.nl) main { background: #0a0a0a; }
+</style>
+
+<style>
+  .nl { max-width: 1120px; padding-block: 8px 24px; }
+  h1 { margin: 24px 0 0; font-size: clamp(24px, 4vw, 40px); font-weight: 600; line-height: 1.2; }
+  .tagline { margin: 14px 0 28px; color: var(--t-dim); }
+  section { margin-bottom: 36px; }
+  .sec-head { margin-bottom: 12px; }
+  h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; }
+  h2 span { color: var(--t-accent); }
+  .expect { margin: 0; max-width: 560px; }
+</style>
