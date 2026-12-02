@@ -1,5 +1,6 @@
 ---
-import { site } from '../config';
+import { site, socialLabels } from '../config';
+const configuredSocials = (Object.entries(site.socials) as Array<[keyof typeof site.socials, string]>).filter(([, url]) => Boolean(url));
 ---
 <footer class="night-footer">
   <div class="shell">
@@ -12,6 +13,11 @@ import { site } from '../config';
       <a href="/about/">about</a>
       <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
     </nav>
+    {configuredSocials.length > 0 && (
+      <nav class="socials" aria-label="Social links">
+        {configuredSocials.map(([network, url]) => <a href={url} rel="me noopener noreferrer" target="_blank">{socialLabels[network].toLowerCase()} ↗</a>)}
+      </nav>
+    )}
     <p>Pluto Night Labs Ltd · Registered in England and Wales · Company no. 17485329 · Registered office: 128 City Road, London, United Kingdom, EC1V 2NX</p>
   </div>
 </footer>
@@ -21,6 +27,7 @@ import { site } from '../config';
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
   nav a, nav span { display: inline-flex; align-items: center; min-height: 36px; }
   nav a { color: #d9d9d9; overflow-wrap: anywhere; }
+  .socials a { color: #ff9169; }
   nav a:hover { color: #ff9169; }
   nav a:focus-visible { outline: 2px solid #ff9169; outline-offset: 2px; }
   p { margin: 6px 0 0; font-size: 12px; }
