@@ -6,6 +6,16 @@ export const site = {
   businessEmail: 'tom@plutonightlabs.com',
   // Owner-supplied MailerLite-hosted Share URL, verified in a public browser.
   newsletterUrl: 'https://preview.mailerlite.io/forms/2708813/201212762701956921/share',
+  // MailerLite embedded-form endpoint of the existing list: the action of the hosted form at newsletterUrl
+  // (read from the live form, 2 Dec 2026). Groups are MailerLite group IDs for the two tick boxes; leave '' until set.
+  newsletter: {
+    page: '/newsletter/',
+    endpoint: 'https://dashboard.mailerlite.com/jsonp/2708813/forms/201212762701956921/subscribe',
+    groups: { playtests: '', updates: '' },
+    // Custom field in MailerLite that stores ?game=. Set gameFieldReady true once the field exists; until then the value is sent as a harmless plain parameter.
+    gameField: 'game',
+    gameFieldReady: false,
+  },
   // Steam store URLs. Leave empty until a real page exists: empty hides the wishlist CTA.
   steam: {
     feral: '',

@@ -62,7 +62,7 @@ await inspect({ name: 'privacy-desktop-1440x900', route: '/privacy/', viewport: 
 
 const linkContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const linkPage = await linkContext.newPage();
-const siteRoutes = ['/', '/about/', '/software/', '/games/', '/products/', '/shelfpick/', '/usagegrid/', '/last-train-home/', '/lab/', '/playtests/join/', '/contact/', '/privacy/', '/team/', '/microgames/'];
+const siteRoutes = ['/', '/about/', '/software/', '/games/', '/products/', '/shelfpick/', '/usagegrid/', '/doodle-railway/', '/lab/', '/playtests/join/', '/contact/', '/privacy/', '/team/', '/microgames/'];
 for (const route of siteRoutes) {
   await linkPage.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' });
   const hrefs = await linkPage.locator('a[href]').evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('href')).filter(Boolean))]);
@@ -219,7 +219,7 @@ const featured = await linkPage.locator('#featured .product-card').count();
 if (featured !== 3) failures.push(`/: expected 3 featured projects, found ${featured}`);
 if (await linkPage.locator('#featured .devpip-card').count()) failures.push('/: DevPip should not be a featured homepage product');
 if (!await linkPage.locator('#featured .lth-card').count()) failures.push('/: missing Doodle Railway featured card');
-if (await linkPage.locator('#featured .lth-card a[href="/last-train-home/"]').count() !== 1) failures.push('/: Doodle Railway card must link to /last-train-home/');
+if (await linkPage.locator('#featured .lth-card a[href="/doodle-railway/"]').count() !== 1) failures.push('/: Doodle Railway card must link to /last-train-home/');
 if (await linkPage.locator('#featured .lth-card img[src^="/images/last-train-home/screenshots/"]').count() !== 2) {
   failures.push('/: Doodle Railway card must use two real game screenshots');
 }

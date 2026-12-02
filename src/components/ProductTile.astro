@@ -6,6 +6,15 @@ interface Props {
   cta?: string;
   href?: string;
   ctaHref?: string;
+  /** Render the main action as a button. */
+  ctaPrimary?: boolean;
+  /** Optional second, plain link (e.g. a Steam wishlist once a URL exists). */
+  cta2?: string;
+  cta2Href?: string;
+  /** Alt text for the poster image (required when there is a poster and no clip). */
+  alt?: string;
+  /** Text description of the clip or still, for screen readers and a caption. */
+  description?: string;
   poster?: string;
   clip?: string;
   /** Fixed pixel height for featured tiles; otherwise 16:9. */
@@ -13,7 +22,9 @@ interface Props {
   /** Show the dark "gameplay loop" placeholder when there is no clip or poster. */
   placeholder?: boolean;
 }
-const { name, status, line, cta, href, ctaHref, poster, clip, height, placeholder = false } = Astro.props;
+const { name, status, line, cta, href, ctaHref, ctaPrimary = false, cta2, cta2Href, alt = '', description, poster, clip, height, placeholder = false } = Astro.props;
+const descId = `d-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const ext = (u?: string) => Boolean(u && /^https?:/.test(u));
 const showMedia = Boolean(clip || poster || placeholder);
 const mediaStyle = height ? `height:${height}px` : undefined;
 ---
@@ -21,11 +32,11 @@ const mediaStyle = height ? `height:${height}px` : undefined;
   {showMedia && (
     <div class:list={['media', height ? 'fixed' : 'ratio']} style={mediaStyle}>
       {clip ? (
-        <video muted loop playsinline preload="none" poster={poster} aria-label={`${name} gameplay clip`} data-tile-video>
+        <video muted loop playsinline preload="none" poster={poster} aria-label={`${name} gameplay clip`} aria-describedby={description ? descId : undefined} data-tile-video>
           <source src={clip} type="video/mp4" />
         </video>
       ) : poster ? (
-        <img src={poster} alt="" loading="lazy" decoding="async" />
+        <img src={poster} alt={alt} loading="lazy" decoding="async" />
       ) : (
         <div class="placeholder" role="img" aria-label={`${name}: gameplay clip coming`}>gameplay loop</div>
       )}
@@ -35,7 +46,9 @@ const mediaStyle = height ? `height:${height}px` : undefined;
     <h3>{href ? <a href={href}>{name}</a> : name}</h3>
     <p class="status">{status}</p>
     <p class="line">{line}</p>
-    {cta && ctaHref && <a class="cta" href={ctaHref} rel="noopener noreferrer" target="_blank">{cta}</a>}
+    {description && <p class="sr-only" id={descId}>{description}</p>}
+    {cta && ctaHref && <a class:list={['cta', ctaPrimary && 'primary']} href={ctaHref} {...(ext(ctaHref) ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>{cta}</a>}
+    {cta2 && cta2Href && <a class="cta cta2" href={cta2Href} {...(ext(cta2Href) ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>{cta2}</a>}
   </div>
 </article>
 
@@ -75,5 +88,9 @@ const mediaStyle = height ? `height:${height}px` : undefined;
   .line { margin: 4px 0 0; color: var(--t-text); }
   .cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 6px 0; color: var(--t-accent); }
   .cta:hover { text-decoration: underline; }
+  .cta.primary { margin-top: 10px; padding: 0 16px; border: 1px solid var(--t-accent); font-weight: 600; }
+  .cta.primary:hover { background: var(--t-accent); color: #0a0a0a; text-decoration: none; }
+  .cta2 { margin-left: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tile :global(a:focus-visible) { outline: 2px solid var(--t-accent); outline-offset: 2px; }
 </style>

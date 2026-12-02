@@ -6,11 +6,12 @@ const configuredSocials = (Object.entries(site.socials) as Array<[keyof typeof s
   <div class="shell">
     <nav aria-label="Footer navigation">
       <span>© 2026 pluto night labs</span>
+      <a href="/lab/">games</a>
+      <a href="/apps/">apps</a>
+      <a href="/about/">about</a>
+      <a href="/newsletter/">newsletter</a>
       <a href="/privacy/">privacy</a>
       <a href="/contact/">contact</a>
-      <a href="/software/">software</a>
-      <a href="/games/">games</a>
-      <a href="/about/">about</a>
       <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
     </nav>
     {configuredSocials.length > 0 && (
