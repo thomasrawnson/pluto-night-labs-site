@@ -5,15 +5,24 @@ const products = [
   {
     number: '01',
     name: 'ShelfPick',
-    category: 'Board games · Web app',
-    status: 'In progress',
+    category: 'Board games · iPhone app',
+    status: 'Free on the App Store, optional Pro',
     description: 'Bring your board games together, discover what fits your group and make choosing what to play the easy part of the evening.',
     href: '/shelfpick/',
     action: 'Explore ShelfPick',
-    screenshots: [{ src: '/images/shelfpick/screenshots/picker-recommendation.png', alt: 'ShelfPick recommending a board game based on the selected preferences', width: 736, height: 1600 }, { src: '/images/shelfpick/screenshots/discover.png', alt: 'ShelfPick board game discovery screen', width: 736, height: 1600 }],
+    screenshots: [{ src: '/images/shelfpick/screenshots/tonight.png', alt: 'ShelfPick Tonight screen with Find a game and Start a group vote buttons', width: 736, height: 1600 }, { src: '/images/shelfpick/screenshots/shelf.png', alt: 'ShelfPick Shelf showing a grid of game covers with play counts', width: 736, height: 1600 }],
   },
   {
     number: '02',
+    name: 'Actby',
+    category: 'Household admin · iPhone',
+    status: 'In private testing',
+    description: 'A shared list of your household\'s UK renewals, sorted by the last sensible day to compare, switch or cancel. In private testing, and not on the App Store yet.',
+    href: '/actby/',
+    action: 'Explore Actby',
+  },
+  {
+    number: '03',
     name: 'UsageGrid',
     category: 'Developer utility · macOS',
     status: 'Free and open source',
@@ -22,19 +31,10 @@ const products = [
     action: 'Explore UsageGrid',
     screenshots: [{ src: '/images/usagegrid/retro-dashboard.png', alt: 'UsageGrid 90s Retro theme showing Codex weekly usage and recorded history', width: 343, height: 640 }, { src: '/images/usagegrid/appearance-themes.png', alt: 'UsageGrid settings showing six appearance themes', width: 635, height: 561 }],
   },
-  {
-    number: '03',
-    name: 'Quick Protein',
-    category: 'Mobile cookbook · Draft prototype',
-    status: 'In development',
-    description: 'A draft mobile cookbook for protein-focused meal and snack ideas, designed to make everyday cooking simpler.',
-    href: '/contact/',
-    action: 'Ask about Quick Protein',
-  },
 ];
 ---
 
-<BaseLayout title="Software | Pluto Night Labs" description="Practical software from Pluto Night Labs: ShelfPick, UsageGrid and Quick Protein, with current project status and details.">
+<BaseLayout title="Software | Pluto Night Labs" description="Practical software from Pluto Night Labs: ShelfPick, Actby and UsageGrid, with current project status and details.">
   <section class="software-hero shell">
     <p class="eyebrow">Pluto Night Labs / Software</p>
     <h1>Useful tools.<br /><em>Thoughtfully made.</em></h1>
@@ -47,7 +47,7 @@ const products = [
     <div class="product-list">
       {products.map((product) => (
         <article class="product-card">
-          <div class="product-meta"><span>{product.number} / 03</span><span class="status">{product.status}</span></div>
+          <div class="product-meta"><span>{product.number} / {String(products.length).padStart(2, '0')}</span><span class="status">{product.status}</span></div>
           <div class:list={['product-body', { 'has-screenshots': !!product.screenshots }]}>
             <div class="product-copy">
               <p class="category">{product.category}</p>
