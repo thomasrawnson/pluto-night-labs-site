@@ -5,9 +5,9 @@ import { site } from '../config';
 
 const steam = site.steam;
 const plays = [
-  { name: 'Night Parcel Office', line: 'Sort the suspicious parcels.', href: 'https://night-parcel-office.pages.dev/', label: 'play' },
-  { name: 'Word Lab', line: 'Three cosy daily word games.', href: 'https://word-lab-cl1.pages.dev/', label: 'play' },
-  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'get' },
+  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'get', external: true },
+  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: '/last-train-home/', label: 'details', external: false },
+  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', label: 'get', external: true },
 ];
 ---
 
@@ -50,7 +50,7 @@ const plays = [
           <li>
             <span class="r-name">{p.name}</span>
             <span class="r-line">{p.line}</span>
-            <a class="r-link" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} ${p.name}`}>{p.label} ↗</a>
+            <a class="r-link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.label} ${p.name}`}>{p.label} {p.external ? '↗' : '→'}</a>
           </li>
         ))}
       </ul>
