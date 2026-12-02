@@ -1,8 +1,18 @@
 ---
 import { site, socialLabels } from '../config';
+const { variant } = Astro.props;
+const home = variant === 'home';
+// Static for now; update when the page content changes.
+const lastUpdated = '2 December 2026';
 const configuredSocials = (Object.entries(site.socials) as Array<[keyof typeof site.socials, string]>).filter(([, url]) => Boolean(url));
 ---
-<footer class="night-footer">
+<footer class:list={['night-footer', home && 'home-footer']}>
+  {home && (
+    <div class="shell home-row">
+      <span>last updated: {lastUpdated}</span>
+      <a href="/newsletter/">newsletter →</a>
+    </div>
+  )}
   <div class="shell">
     <nav aria-label="Footer navigation">
       <span>© 2026 pluto night labs</span>
@@ -32,4 +42,12 @@ const configuredSocials = (Object.entries(site.socials) as Array<[keyof typeof s
   nav a:hover { color: #ff9169; }
   nav a:focus-visible { outline: 2px solid #ff9169; outline-offset: 2px; }
   p { margin: 6px 0 0; font-size: 12px; }
+  /* Home page variant: "last updated" left, "newsletter →" right, 1px top border. Legal links stay below. */
+  .home-footer { margin-top: 24px; padding-top: 0; background: var(--t-bg); border-top: 1px solid var(--t-line); color: var(--t-dim); }
+  .home-footer .shell { max-width: 720px; }
+  .home-footer nav a, .home-footer nav span { min-height: 44px; }
+  .home-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 13px; }
+  .home-row a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-accent); font-weight: 600; }
+  .home-row a:hover { text-decoration: underline; }
+  .home-row a:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
 </style>

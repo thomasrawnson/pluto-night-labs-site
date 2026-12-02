@@ -11,28 +11,34 @@ const plays = [
 ];
 ---
 
-<BaseLayout title="Pluto Night Labs — Useful apps. Strange games." description="Pluto Night Labs is an independent UK studio creating practical apps and unusual experimental games. Explore tools and playable prototypes.">
+<BaseLayout chrome="home" title="Pluto Night Labs — Useful apps. Strange games." description="Pluto Night Labs is an independent UK studio creating practical apps and unusual experimental games. Explore tools and playable prototypes.">
   <div class="home shell">
-    <h1 class="headline">Useful apps. Strange games.</h1>
-    <p class="tagline">independent studio, uk. mostly strange games, a few useful tools.</p>
+    <h1 class="headline">Strange games.<br />Useful apps.</h1>
+    <p class="subline">independent studio, uk.</p>
 
     <section id="games" aria-labelledby="games-h">
-      <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">featured project</span></header>
-      <div class="featured">
-        <div class="wide">
-          <ProductTile name="FERAL" status="in development" line="Build a creature colony, discover powerful synergies and survive extinction." clip="/videos/feral.mp4" poster="/videos/feral-poster.jpg"
-            description="Gameplay footage: a swarm of walkers crosses a purple forest field while a Plague Toad, Spore Mother and Echo Moth chain Rot and Bloom effects into a RAMPAGE and then EXTINCTION kill chain."
-            cta="Join the playtest list →" ctaHref="/newsletter/?game=feral" ctaPrimary
-            cta2={steam.feral ? 'Wishlist on Steam →' : undefined} cta2Href={steam.feral || undefined} />
-        </div>
+      <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">featured</span></header>
+      <div class="cards">
+        <article class="card" aria-labelledby="feral-t">
+          <img src="/images/games/feral/feral-hero.jpg" alt="FERAL gameplay: a creature colony chains Rot and Bloom effects across an enemy swarm" width="1280" height="720" decoding="async" />
+          <div class="card-body">
+            <div class="title-row"><h3 id="feral-t">FERAL</h3><span class="status">in development</span></div>
+            <p class="desc">Build a creature colony, discover powerful synergies and survive extinction.</p>
+            <a class="card-btn" href="/newsletter/?game=feral">Join the playtest list →</a>
+            {steam.feral && <a class="card-link" href={steam.feral} target="_blank" rel="noopener noreferrer">Wishlist on Steam →</a>}
+          </div>
+        </article>
+        <article class="card" aria-labelledby="keeper-t">
+          <img src="/videos/keeper-poster.jpg" alt="Keeper: The Ink is Bleeding gameplay, zoomed out: a horde of ink-black enemies fills two roads across a paper map while red ink builds around the shrine" width="1280" height="720" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <div class="title-row"><h3 id="keeper-t">Keeper: The Ink is Bleeding</h3><span class="status">in development</span></div>
+            <p class="desc">Ink-brush yokai tower defence. Hold the shrine.</p>
+            <a class="card-btn" href="/newsletter/?game=keeper">Follow on the newsletter →</a>
+            {steam.keeper && <a class="card-link" href={steam.keeper} target="_blank" rel="noopener noreferrer">Wishlist on Steam →</a>}
+          </div>
+        </article>
       </div>
       <div class="grid">
-        <div class="narrow">
-          <ProductTile name="Keeper: The Ink is Bleeding" status="in development" line="Ink-brush yokai tower defence. Hold the shrine." clip="/videos/keeper.mp4" poster="/videos/keeper-poster.jpg"
-            description="Gameplay footage, zoomed out: a horde of ink-black enemies fills two roads across a paper map while red ink builds up around the shrine in the final wave."
-            cta="Follow on the newsletter →" ctaHref="/newsletter/?game=keeper"
-            cta2={steam.keeper ? 'Wishlist on Steam →' : undefined} cta2Href={steam.keeper || undefined} />
-        </div>
         <ProductTile name="Doodle Railway" status="iOS · Available now" line="Draw the track. Get both trains home." href="/doodle-railway/" poster="/images/last-train-home/featured.webp"
           alt="Three iPhone screens from Doodle Railway showing graph-paper track puzzles with stations, hills, trees and a red run button."
           cta="View on App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
@@ -76,17 +82,31 @@ const plays = [
 </BaseLayout>
 
 <style is:global>
-  body:has(.home) { background: #0a0a0a; font-family: var(--mono); font-size: 14px; line-height: 1.65; color: #d9d9d9; }
+  /* Home page palette: flat, single accent. The tokens also feed the home header and footer. */
+  body:has(.home) { --t-bg: #0a0a0a; --t-text: #f5f5f5; --t-dim: #a3a3a3; --t-line: #262626; --t-accent: #ff8a5c; background: #0a0a0a; font-family: var(--mono); font-size: 14px; line-height: 1.65; color: #f5f5f5; }
   body:has(.home) main { background: #0a0a0a; }
 </style>
 
 <style>
-  .home { max-width: 1120px; padding-block: 8px 24px; }
-  .headline { font-size: clamp(24px, 4vw, 40px); line-height: 1.2; margin: 24px 0 0; }
-  .tagline { margin: 14px 0 28px; color: var(--t-dim); }
+  .home { max-width: 720px; padding-block: 0 24px; }
+  .headline { margin: 28px 0 0; font-size: 24px; font-weight: 700; line-height: 1.25; }
+  .subline { margin: 8px 0 28px; font-size: 13px; color: var(--t-dim); }
   section { margin-bottom: 36px; }
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
-  h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; }
+  h2 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .label { font-size: 12px; }
+  .cards { display: grid; gap: 16px; margin-bottom: 16px; }
+  .card { background: #0f0f0f; border: 1px solid var(--t-line); }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 932 / 564; object-fit: cover; border-bottom: 1px solid var(--t-line); }
+  .card-body { padding: 16px; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .title-row h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .status { flex: none; font-size: 12px; color: var(--t-dim); }
+  .desc { margin: 8px 0 16px; font-size: 13px; color: #d4d4d4; }
+  .card-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--t-accent); color: var(--t-accent); font-weight: 600; text-align: center; }
+  .card-btn:hover { background: var(--t-accent); color: #0a0a0a; }
+  .card-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--t-accent); }
+  .card-link:hover { text-decoration: underline; }
   h2 span { color: var(--t-accent); }
   .label { color: var(--t-dim); }
   .featured { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
@@ -101,7 +121,7 @@ const plays = [
   .r-link { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: flex-end; color: var(--t-accent); }
   .r-link:hover, .more a:hover { text-decoration: underline; }
   .more { margin: 10px 0 0; }
-  .more a { color: var(--t-accent); display: inline-block; padding: 8px 0; }
+  .more a { color: var(--t-accent); display: inline-flex; align-items: center; min-height: 44px; }
   .dim { margin: 0 0 12px; color: var(--t-dim); }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--t-accent); color: var(--t-accent); font-weight: 600; }
   .btn:hover { background: var(--t-accent); color: #0a0a0a; }

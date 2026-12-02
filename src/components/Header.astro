@@ -1,16 +1,20 @@
 ---
+const { variant } = Astro.props;
+const home = variant === 'home';
 const pathname = Astro.url.pathname;
-const links = [
+const allLinks = [
   { label: 'games', href: '/lab/' },
   { label: 'apps', href: '/apps/' },
   { label: 'about', href: '/about/' },
   { label: 'newsletter', href: '/newsletter/' },
 ];
+// The home page header drops 'newsletter' (it lives in the home footer).
+const links = home ? allLinks.filter((l) => l.label !== 'newsletter') : allLinks;
 ---
 
-<header class="site-header">
+<header class:list={['site-header', home && 'home-header']}>
   <div class="shell nav-shell">
-    <a class="brand" href="/" aria-label="Pluto Night Labs home"><span class="sigil" aria-hidden="true">$</span> pluto night labs</a>
+    <a class="brand" href="/" aria-label="Pluto Night Labs home"><span class="sigil" aria-hidden="true">$</span> pluto night labs{home && <span class="cursor" aria-hidden="true">_</span>}</a>
     <nav aria-label="Primary navigation">
       {links.map((link) => <a href={link.href} aria-current={pathname.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
@@ -31,4 +35,16 @@ const links = [
   nav a { display: inline-flex; align-items: center; min-height: 44px; color: #8d8d8d; }
   nav a:hover, nav a[aria-current] { color: #ff9169; }
   .brand:focus-visible, nav a:focus-visible { outline: 2px solid #ff9169; outline-offset: 2px; }
+  /* Home page variant: two rows (brand, then nav), 1px border, JetBrains Mono, flat. */
+  .home-header { padding: 0; background: var(--t-bg); border-bottom: 1px solid var(--t-line); }
+  .home-header .nav-shell { max-width: 720px; flex-direction: column; align-items: flex-start; }
+  .home-header .brand { min-height: 44px; font-size: 17px; font-weight: 700; color: var(--t-text); }
+  .home-header .sigil, .home-header .cursor { color: var(--t-accent); }
+  .home-header .cursor { margin-left: 1px; animation: blink 1.1s steps(1, end) infinite; }
+  .home-header nav { gap: 0 20px; margin-left: 0; }
+  .home-header nav a { min-height: 44px; font-size: 14px; color: var(--t-dim); }
+  .home-header nav a:hover { color: var(--t-accent); }
+  .home-header .brand:focus-visible, .home-header nav a:focus-visible { outline-color: var(--t-accent); }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .home-header .cursor { animation: none; } }
 </style>
