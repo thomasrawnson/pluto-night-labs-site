@@ -8,19 +8,19 @@ type Entry = {
   image?: string; clip?: string; poster?: string; portrait?: boolean; webm?: string; ratio?: string; href?: string; cta?: string; external?: boolean;
 };
 const upcoming: Entry[] = [
-  { name: 'FERAL', status: 'in development', line: 'Creature-synergy roguelite auto-battler.', clip: '/videos/feral.mp4', poster: '/videos/feral-poster.jpg', href: steam.feral || undefined, cta: steam.feral ? 'Wishlist on Steam →' : undefined, external: true },
+  { name: 'FERAL', status: 'in development', line: 'Build a creature colony, discover powerful synergies and survive extinction.', clip: '/videos/feral.mp4', poster: '/videos/feral-poster.jpg', href: steam.feral || site.newsletterUrl, cta: steam.feral ? 'Wishlist on Steam →' : 'Join the playtest list →', external: true },
   { name: 'Keeper: The Ink is Bleeding', status: 'in development', line: 'Ink-brush yokai tower defence. Hold the shrine.', clip: '/videos/keeper.mp4', poster: '/videos/keeper-poster.jpg', href: steam.keeper || undefined, cta: steam.keeper ? 'Wishlist on Steam →' : undefined, external: true },
-  { name: 'Daily Game Lab', status: 'family beta', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', image: '/images/games/daily-game-lab/showcase.webp', href: '/playtests/join/', cta: 'ask to join the beta →' },
-  { name: 'Tuppenny Falls', status: 'prototype', line: 'Victorian penny-arcade coin-pusher roguelite.', clip: '/videos/tuppenny-falls.mp4', poster: '/videos/tuppenny-falls-poster.jpg', portrait: true },
+  { name: 'Daily Game Lab', status: 'family beta', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', href: '/playtests/join/', cta: 'ask to join the beta →' },
+  { name: 'Tuppenny Falls', status: 'prototype', line: 'Victorian penny-arcade coin-pusher roguelite.', clip: '/videos/tuppenny-falls-wide.mp4', poster: '/videos/tuppenny-falls-wide.jpg' },
 ];
 const playable: Entry[] = [
-  { name: 'Doodle Railway', status: 'live', platform: 'iphone', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/videos/doodle-railway-poster.jpg', portrait: true, href: 'https://apps.apple.com/gb/app/id6834115027', cta: 'get ↗', external: true },
-  { name: 'Orbit Slingshot', status: 'out now', platform: 'ios', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', cta: 'get ↗', external: true },
-  { name: 'Ripple Links', status: 'out now', platform: 'ios', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', webm: '/videos/ripple-links.webm', ratio: '9 / 16', poster: '/videos/ripple-links-poster.jpg', portrait: true, href: 'https://apps.apple.com/app/id6832125732', cta: 'get ↗', external: true },
-  { name: 'Word Lab', status: 'live', platform: 'browser', line: 'Three cosy daily word games.', image: '/images/games/word-lab/thumb.webp', href: 'https://word-lab-cl1.pages.dev/', cta: 'play ↗', external: true },
+  { name: 'Doodle Railway', status: 'Available now', platform: 'iPhone', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/images/last-train-home/featured.webp', portrait: true, href: 'https://apps.apple.com/gb/app/id6834115027', cta: 'View on App Store ↗', external: true },
+  { name: 'Orbit Slingshot', status: 'Available now', platform: 'iOS', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', cta: 'View on App Store ↗', external: true },
+  { name: 'Ripple Links', status: 'Available now', platform: 'iOS', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', webm: '/videos/ripple-links.webm', poster: '/images/games/ripple-links/showcase.webp', portrait: true, href: 'https://apps.apple.com/app/id6832125732', cta: 'View on App Store ↗', external: true },
+  { name: 'Word Lab', status: 'Available now', platform: 'browser', line: 'Three cosy daily word games.', href: 'https://word-lab-cl1.pages.dev/', cta: 'Play in browser ↗', external: true },
 ];
 const experiments: Entry[] = [
-  { name: 'Night Parcel Office', status: 'playable prototype', platform: 'browser', line: 'Sort the suspicious parcels.', image: '/images/games/night-parcel-office/featured.webp', href: 'https://night-parcel-office.pages.dev/', cta: 'play ↗', external: true },
+  { name: 'Night Parcel Office', status: 'playable prototype', platform: 'browser', line: 'Sort the suspicious parcels.', href: 'https://night-parcel-office.pages.dev/', cta: 'Play in browser ↗', external: true },
 ];
 let n = 0;
 const total = upcoming.length + playable.length + experiments.length;
@@ -31,7 +31,7 @@ const total = upcoming.length + playable.length + experiments.length;
   description="Playable game prototypes and experiments from Pluto Night Labs."
 >
   <div class="lab shell">
-    <h1><span>$</span> ls games/</h1>
+    <h1>Games from the lab.</h1>
     <p class="tagline">{total} games. {playable.length} live now.</p>
 
     {[['live', 'play today', playable], ['in development', 'coming soon', upcoming], ['experiments', 'playable prototypes', experiments]].map(([title, label, list]) => (
@@ -42,21 +42,18 @@ const total = upcoming.length + playable.length + experiments.length;
             n += 1;
             return (
               <li class="entry">
-                <div class:list={['media', g.portrait && 'portrait', g.portrait && !g.clip && 'shot']} style={g.ratio ? `aspect-ratio:${g.ratio}` : undefined}>
+                {(g.clip || g.image) && <div class:list={['media', g.portrait && 'portrait', g.portrait && !g.clip && 'shot']} >
                   {g.clip ? (
                     <video muted loop playsinline preload="none" poster={g.poster} aria-label={`${g.name} gameplay clip`} data-tile-video>
                       {g.webm && <source src={g.webm} type="video/webm" />}
                       <source src={g.clip} type="video/mp4" />
                     </video>
                   ) : g.image ? <img src={g.image} alt="" loading="lazy" decoding="async" /> : <div class="ph" role="img" aria-label={`${g.name}: gameplay clip coming`}>gameplay loop</div>}
-                </div>
+                </div>}
                 <div class="info">
                   <p class="idx">{String(n).padStart(2, '0')}</p>
                   <h3>{g.name}</h3>
-                  <dl>
-                    <div><dt>status</dt><dd>{g.status}</dd></div>
-                    {g.platform && <div><dt>platform</dt><dd>{g.platform}</dd></div>}
-                  </dl>
+                  <p class="meta">{g.status}{g.platform && ` · ${g.platform}`}</p>
                   <p class="line">{g.line}</p>
                   {g.href && g.cta && <a class="cta" href={g.href} {...(g.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{g.cta}</a>}
                 </div>
@@ -90,29 +87,32 @@ const total = upcoming.length + playable.length + experiments.length;
 </script>
 
 <style is:global>
-  body:has(.lab) { background: #0a0a0a; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: #d9d9d9; }
+  body:has(.lab) { background: #0a0a0a; font-family: var(--mono); font-size: 14px; line-height: 1.65; color: #d9d9d9; }
   body:has(.lab) main { background: #0a0a0a; }
 </style>
 
 <style>
   .lab { max-width: 1120px; padding-block: 8px 24px; }
-  h1 { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.6; }
+  h1 { margin: 24px 0 0; font-size: clamp(24px, 4vw, 40px); font-weight: 600; line-height: 1.2; }
   h1 span, h2 span { color: var(--t-accent); }
-  .tagline { margin: 0 0 28px; color: var(--t-dim); }
+  .tagline { margin: 14px 0 28px; color: var(--t-dim); }
   section { margin-bottom: 36px; }
-  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
   h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; }
   .label { color: var(--t-dim); }
-  .entries { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--t-line); }
-  .entry { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--t-line); }
-  .media { flex: 0 1 360px; min-width: min(100%, 240px); aspect-ratio: 16 / 9; overflow: hidden; background: #111; border: 1px solid var(--t-line); }
+  .entries { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 16px; }
+  .entry { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--t-line); }
+  .media { min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #111; border-bottom: 1px solid var(--t-line); }
   .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
   .media.portrait.shot { aspect-ratio: 9 / 16; }
-  .media.portrait { flex: 0 0 200px; min-width: 0; aspect-ratio: 9 / 19.5; max-width: 100%; }
+  .media.portrait video { object-fit: contain; }
+  .media.portrait { background: radial-gradient(ellipse, #28302d, #111); }
   .ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--t-dim); font-size: 12px; letter-spacing: .04em; }
-  .info { flex: 1 1 260px; min-width: 0; }
+  .info { padding: 14px 16px 16px; min-width: 0; }
   .idx { margin: 0; color: var(--t-dim); }
-  h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .meta { margin: 4px 0; color: var(--t-dim); }
+  .entry:not(:has(.media)) { justify-content: center; }
   dl { margin: 6px 0; }
   dl div { display: flex; gap: 1ch; }
   dt { color: var(--t-dim); min-width: 10ch; }

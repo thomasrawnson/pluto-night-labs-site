@@ -5,31 +5,31 @@ import { site } from '../config';
 
 const steam = site.steam;
 const plays = [
-  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'get', external: true },
-  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: 'https://apps.apple.com/gb/app/id6834115027', label: 'get', external: true },
-  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', label: 'get', external: true },
+  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'App Store', external: true },
+  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: 'https://apps.apple.com/gb/app/id6834115027', label: 'App Store', external: true },
+  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', label: 'App Store', external: true },
 ];
 ---
 
 <BaseLayout title="Pluto Night Labs — Useful apps. Strange games." description="Pluto Night Labs is an independent UK studio creating practical apps and unusual experimental games. Explore tools and playable prototypes.">
   <div class="home shell">
-    <h1 class="sr-only">Pluto Night Labs</h1>
+    <h1 class="headline">Useful apps. Strange games.</h1>
     <p class="tagline">independent studio, uk. mostly strange games, a few useful tools.</p>
 
     <section id="games" aria-labelledby="games-h">
-      <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">in development</span></header>
+      <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">featured project</span></header>
       <div class="featured">
         <div class="wide">
-          <ProductTile name="FERAL" status="in development" line="Creature-synergy roguelite auto-battler." height={300} clip="/videos/feral.mp4" poster="/videos/feral-poster.jpg"
-            cta={steam.feral ? 'Wishlist on Steam →' : undefined} ctaHref={steam.feral || undefined} />
-        </div>
-        <div class="narrow">
-          <ProductTile name="Keeper: The Ink is Bleeding" status="in development" line="Ink-brush yokai tower defence. Hold the shrine." height={300} clip="/videos/keeper.mp4" poster="/videos/keeper-poster.jpg"
-            cta={steam.keeper ? 'Wishlist on Steam →' : undefined} ctaHref={steam.keeper || undefined} />
+          <ProductTile name="FERAL" status="in development" line="Build a creature colony, discover powerful synergies and survive extinction." clip="/videos/feral.mp4" poster="/videos/feral-poster.jpg"
+            cta={steam.feral ? 'Wishlist on Steam →' : 'Join the playtest list →'} ctaHref={steam.feral || site.newsletterUrl} />
         </div>
       </div>
       <div class="grid">
-        <ProductTile name="Doodle Railway" status="iphone · live" line="Draw the track. Get both trains home." href="/last-train-home/" poster="/images/last-train-home/featured.webp" cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
+        <div class="narrow">
+          <ProductTile name="Keeper: The Ink is Bleeding" status="in development" line="Ink-brush yokai tower defence. Hold the shrine." clip="/videos/keeper.mp4" poster="/videos/keeper-poster.jpg"
+            cta={steam.keeper ? 'Wishlist on Steam →' : undefined} ctaHref={steam.keeper || undefined} />
+        </div>
+        <ProductTile name="Doodle Railway" status="iPhone · Available now" line="Draw the track. Get both trains home." href="/last-train-home/" poster="/images/last-train-home/featured.webp" cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
         <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg" />
       </div>
     </section>
@@ -66,13 +66,13 @@ const plays = [
 </BaseLayout>
 
 <style is:global>
-  body:has(.home) { background: #0a0a0a; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: #d9d9d9; }
+  body:has(.home) { background: #0a0a0a; font-family: var(--mono); font-size: 14px; line-height: 1.65; color: #d9d9d9; }
   body:has(.home) main { background: #0a0a0a; }
 </style>
 
 <style>
   .home { max-width: 1120px; padding-block: 8px 24px; }
-  .sr-only { font-size: 13px; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .headline { font-size: clamp(24px, 4vw, 40px); line-height: 1.2; margin: 24px 0 0; }
   .tagline { margin: 14px 0 28px; color: var(--t-dim); }
   section { margin-bottom: 36px; }
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
@@ -80,8 +80,8 @@ const plays = [
   h2 span { color: var(--t-accent); }
   .label { color: var(--t-dim); }
   .featured { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
-  .wide { flex: 2 1 420px; min-width: 0; }
-  .narrow { flex: 1 1 240px; min-width: 0; }
+  .wide { flex: 1 1 100%; min-width: 0; }
+  .narrow { min-width: 0; display: flex; } .narrow :global(.tile) { width: 100%; }
   .featured :global(.tile) { height: 100%; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
   .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--t-line); }
