@@ -10,13 +10,15 @@ type Entry = {
 const upcoming: Entry[] = [
   { name: 'FERAL', status: 'in development', line: 'Creature-synergy roguelite auto-battler.', href: steam.feral || undefined, cta: steam.feral ? 'Wishlist on Steam →' : undefined, external: true },
   { name: 'Keeper: The Ink is Bleeding', status: 'in development', line: 'Ink-brush yokai tower defence. Hold the shrine.', href: steam.keeper || undefined, cta: steam.keeper ? 'Wishlist on Steam →' : undefined, external: true },
-  { name: 'Doodle Railway', status: 'coming soon', platform: 'iphone', line: 'Draw the track. Get both trains home.', image: '/images/last-train-home/featured.webp', href: '/last-train-home/', cta: 'details →' },
+  { name: 'Daily Game Lab', status: 'family beta', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', image: '/images/games/daily-game-lab/showcase.webp', href: '/playtests/join/', cta: 'ask to join the beta →' },
   { name: 'Tuppenny Falls', status: 'prototype', line: 'Seaside coin-pusher roguelite.' },
 ];
 const playable: Entry[] = [
-  { name: 'Night Parcel Office', status: 'playable', platform: 'browser', line: 'Sort the suspicious parcels.', image: '/images/games/night-parcel-office/featured.webp', href: 'https://night-parcel-office.pages.dev/', cta: 'play ↗', external: true },
-  { name: 'Word Lab', status: 'playable', platform: 'browser', line: 'Three cosy daily word games.', image: '/images/games/word-lab/thumb.webp', href: 'https://word-lab-cl1.pages.dev/', cta: 'play ↗', external: true },
+  { name: 'Doodle Railway', status: 'live', platform: 'iphone', line: 'Draw the track. Get both trains home.', image: '/images/last-train-home/featured.webp', href: '/last-train-home/', cta: 'details →' },
+  { name: 'Orbit Slingshot', status: 'out now', platform: 'ios', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', cta: 'get ↗', external: true },
   { name: 'Ripple Links', status: 'out now', platform: 'ios', line: 'A calm one-tap pond puzzle.', image: '/images/games/ripple-links/showcase.webp', href: 'https://apps.apple.com/app/id6832125732', cta: 'get ↗', external: true },
+  { name: 'Night Parcel Office', status: 'live', platform: 'browser', line: 'Sort the suspicious parcels.', image: '/images/games/night-parcel-office/featured.webp', href: 'https://night-parcel-office.pages.dev/', cta: 'play ↗', external: true },
+  { name: 'Word Lab', status: 'live', platform: 'browser', line: 'Three cosy daily word games.', image: '/images/games/word-lab/thumb.webp', href: 'https://word-lab-cl1.pages.dev/', cta: 'play ↗', external: true },
 ];
 let n = 0;
 const total = upcoming.length + playable.length;
@@ -28,9 +30,9 @@ const total = upcoming.length + playable.length;
 >
   <div class="lab shell">
     <h1><span>$</span> ls games/</h1>
-    <p class="tagline">{total} games. {playable.length} you can play today.</p>
+    <p class="tagline">{total} games. {playable.length} live now.</p>
 
-    {[['in development', 'coming soon', upcoming], ['playable', 'play today', playable]].map(([title, label, list]) => (
+    {[['in development', 'coming soon', upcoming], ['live', 'play today', playable]].map(([title, label, list]) => (
       <section aria-labelledby={`h-${title}`}>
         <header class="sec-head"><h2 id={`h-${title}`}><span>##</span> {title}</h2><span class="label">{label}</span></header>
         <ol class="entries">
