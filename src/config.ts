@@ -12,9 +12,10 @@ export const site = {
     keeper: '',
   },
   socials: {
-    youtube: '',
+    youtube: 'https://www.youtube.com/channel/UCqbOm23LuiflAPcM1Nzy7pw',
     x: '',
-    instagram: '',
+    instagram: 'https://www.instagram.com/plutonightlabs/',
+    tiktok: 'https://www.tiktok.com/@plutonightlabs',
     github: '',
   },
 } as const;
@@ -23,5 +24,6 @@ export const socialLabels: Record<keyof typeof site.socials, string> = {
   youtube: 'YouTube',
   x: 'X',
   instagram: 'Instagram',
+  tiktok: 'TikTok',
   github: 'GitHub',
 };
