@@ -8,8 +8,7 @@ const allLinks = [
   { label: 'about', href: '/about/' },
   { label: 'newsletter', href: '/newsletter/' },
 ];
-// The home page header drops 'newsletter' (it lives in the home footer).
-const links = home ? allLinks.filter((l) => l.label !== 'newsletter') : allLinks;
+const links = allLinks;
 ---
 
 <header class:list={['site-header', home && 'home-header']}>
