@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+type Link = { label: string; href: string; external?: boolean };
+type App = { name: string; status: string; platform: string; price: string; line: string; image: string; links: Link[] };
+const apps: App[] = [
+  {
+    name: 'ShelfPick', status: 'out now', platform: 'ios', price: 'free, optional pro',
+    line: 'Discover your next favourite board game.',
+    image: '/images/shelfpick/screenshots/tonight.png',
+    links: [
+      { label: 'details →', href: '/shelfpick/' },
+      { label: 'App Store ↗', href: 'https://apps.apple.com/gb/app/shelfpick/id6833957995', external: true },
+    ],
+  },
+  {
+    name: 'UsageGrid', status: 'out now', platform: 'macos menu bar', price: 'free, open source',
+    line: 'Your AI coding usage, at a glance.',
+    image: '/images/usagegrid/retro-dashboard.png',
+    links: [
+      { label: 'details →', href: '/usagegrid/' },
+      { label: 'source ↗', href: 'https://github.com/thomasrawnson/UsageGrid', external: true },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Apps | Pluto Night Labs"
+  description="Useful apps and tools from Pluto Night Labs: ShelfPick for board games and UsageGrid for AI coding usage."
+>
+  <div class="apps shell">
+    <h1><span>$</span> ls apps/</h1>
+    <p class="tagline">{apps.length} apps and tools. useful stuff, small and focused.</p>
+
+    <section aria-labelledby="apps-h">
+      <header class="sec-head"><h2 id="apps-h"><span>##</span> apps and tools</h2><span class="label">available now</span></header>
+      <ol class="entries">
+        {apps.map((a, i) => (
+          <li class="entry">
+            <div class="media" aria-hidden="true"><img src={a.image} alt="" loading="lazy" decoding="async" /></div>
+            <div class="info">
+              <p class="idx">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{a.name}</h3>
+              <dl>
+                <div><dt>status</dt><dd>{a.status}</dd></div>
+                <div><dt>platform</dt><dd>{a.platform}</dd></div>
+                <div><dt>price</dt><dd>{a.price}</dd></div>
+              </dl>
+              <p class="line">{a.line}</p>
+              <p class="links">{a.links.map((l) => <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <p class="more"><a href="/lab/">looking for games? see the lab →</a></p>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body:has(.apps) { background: #0a0a0a; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: #d9d9d9; }
+  body:has(.apps) main { background: #0a0a0a; }
+</style>
+
+<style>
+  .apps { max-width: 1120px; padding-block: 8px 24px; }
+  h1 { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.6; }
+  h1 span, h2 span { color: var(--t-accent); }
+  .tagline { margin: 0 0 28px; color: var(--t-dim); }
+  section { margin-bottom: 28px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; }
+  h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; }
+  .label { color: var(--t-dim); }
+  .entries { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--t-line); }
+  .entry { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--t-line); }
+  .media { flex: 0 0 200px; max-width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #111; border: 1px solid var(--t-line); }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .info { flex: 1 1 260px; min-width: 0; }
+  .idx { margin: 0; color: var(--t-dim); }
+  h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  dl { margin: 6px 0; }
+  dl div { display: flex; gap: 1ch; }
+  dt { color: var(--t-dim); min-width: 10ch; }
+  dt::after { content: ':'; }
+  dd { margin: 0; }
+  .line { margin: 6px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; }
+  .links a, .more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-accent); }
+  .links a:hover, .more a:hover { text-decoration: underline; }
+  .more { margin: 0; }
+  a:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+</style>
