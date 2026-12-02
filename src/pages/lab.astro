@@ -17,11 +17,13 @@ const playable: Entry[] = [
   { name: 'Doodle Railway', status: 'live', platform: 'iphone', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/videos/doodle-railway-poster.jpg', portrait: true, href: '/last-train-home/', cta: 'details →' },
   { name: 'Orbit Slingshot', status: 'out now', platform: 'ios', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', cta: 'get ↗', external: true },
   { name: 'Ripple Links', status: 'out now', platform: 'ios', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', poster: '/videos/ripple-links-poster.jpg', portrait: true, href: 'https://apps.apple.com/app/id6832125732', cta: 'get ↗', external: true },
-  { name: 'Night Parcel Office', status: 'live', platform: 'browser', line: 'Sort the suspicious parcels.', image: '/images/games/night-parcel-office/featured.webp', href: 'https://night-parcel-office.pages.dev/', cta: 'play ↗', external: true },
   { name: 'Word Lab', status: 'live', platform: 'browser', line: 'Three cosy daily word games.', image: '/images/games/word-lab/thumb.webp', href: 'https://word-lab-cl1.pages.dev/', cta: 'play ↗', external: true },
 ];
+const experiments: Entry[] = [
+  { name: 'Night Parcel Office', status: 'playable prototype', platform: 'browser', line: 'Sort the suspicious parcels.', image: '/images/games/night-parcel-office/featured.webp', href: 'https://night-parcel-office.pages.dev/', cta: 'play ↗', external: true },
+];
 let n = 0;
-const total = upcoming.length + playable.length;
+const total = upcoming.length + playable.length + experiments.length;
 ---
 
 <BaseLayout
@@ -32,7 +34,7 @@ const total = upcoming.length + playable.length;
     <h1><span>$</span> ls games/</h1>
     <p class="tagline">{total} games. {playable.length} live now.</p>
 
-    {[['in development', 'coming soon', upcoming], ['live', 'play today', playable]].map(([title, label, list]) => (
+    {[['live', 'play today', playable], ['in development', 'coming soon', upcoming], ['experiments', 'playable prototypes', experiments]].map(([title, label, list]) => (
       <section aria-labelledby={`h-${title}`}>
         <header class="sec-head"><h2 id={`h-${title}`}><span>##</span> {title}</h2><span class="label">{label}</span></header>
         <ol class="entries">
