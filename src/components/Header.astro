@@ -1,4 +1,5 @@
 ---
+const pathname = Astro.url.pathname;
 const links = [
   { label: 'games', href: '/#games' },
   { label: 'apps', href: '/#apps' },
@@ -13,6 +14,9 @@ const links = [
     <nav aria-label="Primary navigation">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
+    {pathname.startsWith('/shelfpick') && (
+      <a class="store-link" href="https://apps.apple.com/gb/app/shelfpick/id6833957995" aria-label="Get ShelfPick on the App Store">get the app</a>
+    )}
   </div>
 </header>
 
@@ -20,8 +24,10 @@ const links = [
   .site-header { padding: 6px 0; background: #0a0a0a; border-bottom: 1px solid #262626; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
   .nav-shell { max-width: 1120px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 20px; }
   .brand { display: inline-flex; align-items: center; gap: .5ch; min-height: 44px; color: #d9d9d9; font-weight: 600; white-space: nowrap; }
+  .store-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid #ff9169; color: #ff9169; white-space: nowrap; }
+  .store-link:hover { background: #ff9169; color: #0a0a0a; }
   .sigil { color: #ff9169; }
-  nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 18px; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; color: #8d8d8d; }
   nav a:hover { color: #ff9169; }
   .brand:focus-visible, nav a:focus-visible { outline: 2px solid #ff9169; outline-offset: 2px; }
