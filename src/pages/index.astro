@@ -5,9 +5,9 @@ import { site } from '../config';
 
 const steam = site.steam;
 const plays = [
-  { name: 'Night Parcel Office', line: 'Sort the suspicious parcels.', href: 'https://night-parcel-office.pages.dev/', label: 'play' },
-  { name: 'Word Lab', line: 'Three cosy daily word games.', href: 'https://word-lab-cl1.pages.dev/', label: 'play' },
-  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'get' },
+  { name: 'Ripple Links', line: 'A calm one-tap pond puzzle.', href: 'https://apps.apple.com/app/id6832125732', label: 'get', external: true },
+  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: 'https://apps.apple.com/gb/app/id6834115027', label: 'get', external: true },
+  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/orbit-slingshot/id6835419619', label: 'get', external: true },
 ];
 ---
 
@@ -30,7 +30,7 @@ const plays = [
       </div>
       <div class="grid">
         <ProductTile name="Doodle Railway" status="iphone · live" line="Draw the track. Get both trains home." href="/last-train-home/" poster="/images/last-train-home/featured.webp" cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6834115027" />
-        <ProductTile name="Tuppenny Falls" status="prototype" line="Seaside coin-pusher roguelite." poster="/videos/tuppenny-falls-wide.jpg" />
+        <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg" />
       </div>
     </section>
 
@@ -50,7 +50,7 @@ const plays = [
           <li>
             <span class="r-name">{p.name}</span>
             <span class="r-line">{p.line}</span>
-            <a class="r-link" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} ${p.name}`}>{p.label} ↗</a>
+            <a class="r-link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.label} ${p.name}`}>{p.label} {p.external ? '↗' : '→'}</a>
           </li>
         ))}
       </ul>
