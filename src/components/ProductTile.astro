@@ -1,0 +1,79 @@
+---
+interface Props {
+  name: string;
+  status: string;
+  line: string;
+  cta?: string;
+  href?: string;
+  ctaHref?: string;
+  poster?: string;
+  clip?: string;
+  /** Fixed pixel height for featured tiles; otherwise 16:9. */
+  height?: number;
+  /** Show the dark "gameplay loop" placeholder when there is no clip or poster. */
+  placeholder?: boolean;
+}
+const { name, status, line, cta, href, ctaHref, poster, clip, height, placeholder = true } = Astro.props;
+const showMedia = Boolean(clip || poster || placeholder);
+const mediaStyle = height ? `height:${height}px` : undefined;
+---
+<article class="tile">
+  {showMedia && (
+    <div class:list={['media', height ? 'fixed' : 'ratio']} style={mediaStyle}>
+      {clip ? (
+        <video muted loop playsinline preload="none" poster={poster} aria-label={`${name} gameplay clip`} data-tile-video>
+          <source src={clip} type="video/mp4" />
+        </video>
+      ) : poster ? (
+        <img src={poster} alt="" loading="lazy" decoding="async" />
+      ) : (
+        <div class="placeholder" role="img" aria-label={`${name}: gameplay clip coming`}>gameplay loop</div>
+      )}
+    </div>
+  )}
+  <div class="body">
+    <h3>{href ? <a href={href}>{name}</a> : name}</h3>
+    <p class="status">{status}</p>
+    <p class="line">{line}</p>
+    {cta && ctaHref && <a class="cta" href={ctaHref} rel="noopener noreferrer" target="_blank">{cta}</a>}
+  </div>
+</article>
+
+<script>
+  const vids = document.querySelectorAll<HTMLVideoElement>('video[data-tile-video]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && vids.length) {
+    const play = (v: HTMLVideoElement) => { v.play().catch(() => {}); };
+    if (matchMedia('(hover: hover)').matches) {
+      vids.forEach((v) => {
+        const tile = v.closest('.tile') ?? v;
+        tile.addEventListener('mouseenter', () => play(v));
+        tile.addEventListener('mouseleave', () => v.pause());
+        tile.addEventListener('focusin', () => play(v));
+        tile.addEventListener('focusout', () => v.pause());
+      });
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? play(e.target as HTMLVideoElement) : (e.target as HTMLVideoElement).pause()));
+      }, { threshold: 0.6 });
+      vids.forEach((v) => io.observe(v));
+    }
+  }
+</script>
+
+<style>
+  .tile { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--t-line); background: var(--t-bg); }
+  .media { position: relative; overflow: hidden; background: #111; border-bottom: 1px solid var(--t-line); }
+  .ratio { aspect-ratio: 16 / 9; }
+  .media video, .media img { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 120px; color: var(--t-dim); background: #111; font-size: 12px; letter-spacing: .04em; }
+  .body { padding: 10px 12px 12px; }
+  h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  h3 a { color: var(--t-accent); }
+  h3 a:hover { text-decoration: underline; }
+  .status { margin: 0; color: var(--t-dim); }
+  .line { margin: 4px 0 0; color: var(--t-text); }
+  .cta { display: inline-block; margin-top: 8px; padding: 6px 0; color: var(--t-accent); }
+  .cta:hover { text-decoration: underline; }
+  .tile :global(a:focus-visible) { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+</style>
