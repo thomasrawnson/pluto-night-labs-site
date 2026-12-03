@@ -10,7 +10,9 @@ export const site = {
   // (read from the live form, 2 Dec 2026). Groups are MailerLite group IDs for the two tick boxes; leave '' until set.
   newsletter: {
     page: '/newsletter/',
-    endpoint: 'https://dashboard.mailerlite.com/jsonp/2708813/forms/201212762701956921/subscribe',
+    // Post to assets.mailerlite.com directly: dashboard.mailerlite.com (the hosted form's action) answers
+    // with a 301, and browsers drop the POST body when they follow it ("The email field is required").
+    endpoint: 'https://assets.mailerlite.com/jsonp/2708813/forms/201212762701956921/subscribe',
     groups: { playtests: '', updates: '' },
     // Custom field in MailerLite that stores ?game=. Set gameFieldReady true once the field exists; until then the value is sent as a harmless plain parameter.
     gameField: 'game',

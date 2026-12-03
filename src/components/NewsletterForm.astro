@@ -7,8 +7,9 @@ const { endpoint, groups, gameField, gameFieldReady } = site.newsletter;
 const tickName = (id: string) => (id ? 'groups[]' : 'interest[]');
 const gameName = gameFieldReady ? `fields[${gameField}]` : gameField;
 const full = variant === 'full';
+const fallbackUrl = site.newsletterUrl;
 ---
-<form class="nl-form" id={`${id}-form`} action={endpoint} method="post" target="_blank" data-nl-form>
+<form class="nl-form" id={`${id}-form`} action={endpoint} method="post" target="_blank" data-nl-form data-fallback={fallbackUrl}>
   <label class="nl-label" for={`${id}-email`}>Email address</label>
   <div class="nl-row">
     <input id={`${id}-email`} type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
@@ -28,13 +29,50 @@ const full = variant === 'full';
   )}
   <input type="hidden" name={gameName} value="" data-nl-game />
   <input type="hidden" name="anticsrf" value="true" />
-  <p class="nl-note">Opens MailerLite's confirmation in a new tab. See our <a href="/privacy/">privacy information</a>.</p>
+  <p class="nl-status" role="status" aria-live="polite" data-nl-status></p>
+  <p class="nl-note">Your email is sent to MailerLite. See our <a href="/privacy/">privacy information</a>.</p>
 </form>
 
 <script>
   // Remember which game sent the visitor here (?game=feral), as a hidden field value.
   const game = new URLSearchParams(location.search).get('game')?.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) ?? '';
   document.querySelectorAll<HTMLInputElement>('[data-nl-game]').forEach((i) => { i.value = game; });
+
+  // Send in the background and show the result here. Without JavaScript the form posts normally.
+  document.querySelectorAll<HTMLFormElement>('[data-nl-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-nl-status]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !button) return;
+    const say = (text: string, state: 'ok' | 'error' | 'busy') => { status.textContent = text; status.dataset.state = state; };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => body.append(key, String(value)));
+      body.set('ml-submit', '1');
+      button.disabled = true;
+      say('Sending…', 'busy');
+      try {
+        const response = await fetch(form.action, { method: 'POST', body });
+        const result = await response.json();
+        if (result.success) {
+          form.reset();
+          say('Nearly there. Check your inbox and confirm your address.', 'ok');
+        } else {
+          say(result.errors?.fields?.email?.[0] ?? 'That did not work. Please check your email address and try again.', 'error');
+        }
+      } catch {
+        say('Could not reach the signup service. ', 'error');
+        const link = document.createElement('a');
+        link.href = form.dataset.fallback ?? '';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Use the hosted form instead ↗';
+        status.append(link);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
 </script>
 
 <style>
@@ -49,6 +87,11 @@ const full = variant === 'full';
   .nl-ticks legend { padding: 0; color: var(--t-dim); }
   .nl-ticks label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
   .nl-ticks input { width: 20px; height: 20px; accent-color: #ff9169; flex: none; }
+  .nl-status { margin: 0; color: var(--t-text); }
+  .nl-status:empty { display: none; }
+  .nl-status[data-state='error'] { color: var(--t-accent); }
+  .nl-status :global(a) { color: var(--t-accent); text-decoration: underline; }
+  button:disabled { opacity: .6; cursor: default; }
   .nl-note { margin: 0; color: var(--t-dim); }
   .nl-note a { color: var(--t-accent); text-decoration: underline; }
   input:focus-visible, button:focus-visible, .nl-note a:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
