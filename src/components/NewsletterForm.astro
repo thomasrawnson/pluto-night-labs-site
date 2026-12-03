@@ -15,6 +15,7 @@ const fallbackUrl = site.newsletterUrl;
     <input id={`${id}-email`} type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
     <button type="submit" name="ml-submit" value="1">{full ? '$ subscribe' : '$ subscribe --playtests'}</button>
   </div>
+  {groups.all && <input type="hidden" name="groups[]" value={groups.all} />}
   {full ? (
     <fieldset class="nl-ticks">
       <legend>Send me</legend>
