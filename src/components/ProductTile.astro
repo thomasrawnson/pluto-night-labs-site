@@ -59,7 +59,7 @@ const mediaStyle = height ? `height:${height}px` : undefined;
     const play = (v: HTMLVideoElement) => { v.play().catch(() => {}); };
     if (matchMedia('(hover: hover)').matches) {
       vids.forEach((v) => {
-        const tile = v.closest('.tile') ?? v;
+        const tile = v.closest('.tile, .card') ?? v;
         tile.addEventListener('mouseenter', () => play(v));
         tile.addEventListener('mouseleave', () => v.pause());
         tile.addEventListener('focusin', () => play(v));

@@ -20,7 +20,11 @@ const plays = [
       <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">featured</span></header>
       <div class="cards">
         <article class="card" aria-labelledby="feral-t">
-          <img src="/images/games/feral/feral-hero.jpg" alt="FERAL gameplay: a creature colony chains Rot and Bloom effects across an enemy swarm" width="1280" height="720" decoding="async" />
+          <video muted loop playsinline preload="none" poster="/videos/feral-poster.jpg" width="1280" height="720" aria-label="FERAL gameplay: a creature colony chains Rot and Bloom effects across an enemy swarm" aria-describedby="feral-clip-desc" data-tile-video>
+            <source src="/videos/feral.webm" type="video/webm" />
+            <source src="/videos/feral.mp4" type="video/mp4" />
+          </video>
+          <p class="sr-only" id="feral-clip-desc">A colony of a toad, a mushroom and a moth rolls dice on the left while a swarm of walking enemies advances across the battlefield. Green Rot and pink Bloom effects chain from enemy to enemy, and the kill banner climbs from Rampage to Extinction with more than a hundred chain kills.</p>
           <div class="card-body">
             <div class="title-row"><h3 id="feral-t">FERAL</h3><span class="status">in development</span></div>
             <p class="desc">Build a creature colony, discover powerful synergies and survive extinction.</p>
@@ -29,7 +33,11 @@ const plays = [
           </div>
         </article>
         <article class="card" aria-labelledby="keeper-t">
-          <img src="/videos/keeper-poster.jpg" alt="Keeper: The Ink is Bleeding gameplay, zoomed out: a horde of ink-black enemies fills two roads across a paper map while red ink builds around the shrine" width="1280" height="720" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" poster="/videos/keeper-poster.jpg" width="1280" height="720" aria-label="Keeper: The Ink is Bleeding gameplay: rivers of ink creatures cut down by red brush strokes on a paper map" aria-describedby="keeper-clip-desc" data-tile-video>
+            <source src="/videos/keeper.webm" type="video/webm" />
+            <source src="/videos/keeper.mp4" type="video/mp4" />
+          </video>
+          <p class="sr-only" id="keeper-clip-desc">Seen from above, a hand-painted map in black ink on cream paper: two thick rivers of tiny black ink creatures pour along the roads from the right toward a small shrine on the left, past a few defensive towers. Every couple of seconds a red brush stroke slashes through the crowd, wiping out dozens of creatures at once, leaving a red ink smear and a kill count.</p>
           <div class="card-body">
             <div class="title-row"><h3 id="keeper-t">Keeper: The Ink is Bleeding</h3><span class="status">in development</span></div>
             <p class="desc">Ink-brush yokai tower defence. Hold the shrine.</p>
@@ -95,9 +103,10 @@ const plays = [
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
   h2 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .label { font-size: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cards { display: grid; gap: 16px; margin-bottom: 16px; }
   .card { background: #0f0f0f; border: 1px solid var(--t-line); }
-  .card img { display: block; width: 100%; height: auto; aspect-ratio: 932 / 564; object-fit: cover; border-bottom: 1px solid var(--t-line); }
+  .card img, .card video { display: block; width: 100%; height: auto; aspect-ratio: 932 / 564; object-fit: cover; border-bottom: 1px solid var(--t-line); }
   .card-body { padding: 16px; }
   .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .title-row h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
