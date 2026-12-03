@@ -16,6 +16,10 @@ export const site = {
     gameField: 'game',
     gameFieldReady: false,
   },
+  // Public playtest pages. Empty hides the playtest button.
+  playtests: {
+    keeper: 'https://plutonightlabs.itch.io/the-ink-is-bleeding',
+  },
   // Steam store URLs. Leave empty until a real page exists: empty hides the wishlist CTA.
   steam: {
     feral: '',
