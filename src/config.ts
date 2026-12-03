@@ -13,10 +13,13 @@ export const site = {
     // Post to assets.mailerlite.com directly: dashboard.mailerlite.com (the hosted form's action) answers
     // with a 301, and browsers drop the POST body when they follow it ("The email field is required").
     endpoint: 'https://assets.mailerlite.com/jsonp/2708813/forms/201212762701956921/subscribe',
-    groups: { playtests: '', updates: '' },
+    // MailerLite groups "Playtest invites" and "Dev updates" (created 3 Dec 2026).
+    // 'all' is the form's main group ("Pluto Night Labs - Newsletter"): sent explicitly because submitting
+    // groups[] otherwise left a test subscriber without it.
+    groups: { all: '201212729017501473', playtests: '205839787821630900', updates: '205839800794613731' },
     // Custom field in MailerLite that stores ?game=. Set gameFieldReady true once the field exists; until then the value is sent as a harmless plain parameter.
     gameField: 'game',
-    gameFieldReady: false,
+    gameFieldReady: true,
   },
   // Public playtest pages. Empty hides the playtest button.
   playtests: {
