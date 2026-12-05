@@ -21,7 +21,7 @@ const links = [
         </a>
       ))}
     </nav>
-    {pathname.startsWith('/shelfpick') && (
+    {pathname.startsWith('/shelfpick/') && pathname !== '/shelfpick/' && (
       <a class="store-link" href="https://apps.apple.com/gb/app/id6833957995" aria-label="Get ShelfPick on the App Store">get the app</a>
     )}
   </div>

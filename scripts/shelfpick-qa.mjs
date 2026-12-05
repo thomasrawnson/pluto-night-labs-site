@@ -13,12 +13,16 @@ const browser = await chromium.launch({ headless: true, executablePath: chromePa
 
 const expected = {
   '/shelfpick/': {
-    title: 'ShelfPick — Spend less time choosing. Spend more time playing.',
-    description: 'Organise your board-game collection, find the right game for your group and remember every game night with ShelfPick.',
+    title: 'ShelfPick — Find the right board game for tonight',
+    description: 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free on the App Store for iPhone.',
+    socialImage: 'social-tonights-pick.jpg',
+    socialSize: '1200×627',
   },
   '/shelfpick/support/': {
     title: 'ShelfPick Support | Pluto Night Labs',
-    description: 'Help with your ShelfPick account, collection, BoardGameGeek import, Picker, play history and account deletion.',
+    description: 'Help with your ShelfPick account, collection, BoardGameGeek import, Picker, play history, ShelfPick Pro purchases and account deletion.',
+    socialImage: 'social-profile-1024.png',
+    socialSize: '1024×1024',
   },
 };
 
@@ -105,6 +109,8 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
         failures.push(`${name}: first gallery card is clipped at initial position ${JSON.stringify(initialAlignment)}`);
       }
     }
+    await page.locator('.pro-shot img').scrollIntoViewIfNeeded();
+    await page.locator('.pro-shot img').evaluate(image => image.decode());
     await page.evaluate(() => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       document.documentElement.style.scrollBehavior = 'auto';
@@ -120,6 +126,8 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
     const canonical = document.querySelector('link[rel="canonical"]')?.href;
     const ogImage = document.querySelector('meta[property="og:image"]')?.content;
     const ogUrl = document.querySelector('meta[property="og:url"]')?.content;
+    const ogWidth = document.querySelector('meta[property="og:image:width"]')?.content;
+    const ogHeight = document.querySelector('meta[property="og:image:height"]')?.content;
     return {
       viewportWidth: innerWidth,
       documentWidth: document.documentElement.scrollWidth,
@@ -129,6 +137,7 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
       canonical,
       ogUrl,
       ogImage,
+      socialSize: [ogWidth, ogHeight].join('×'),
       background: root ? getComputedStyle(root).backgroundColor : '',
       images,
       forms: document.forms.length,
@@ -141,16 +150,32 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
   if (metrics.description !== expected[route].description) failures.push(`${name}: unexpected description`);
   const expectedCanonical = `https://plutonightlabs.com${route}`;
   if (metrics.canonical !== expectedCanonical || metrics.ogUrl !== expectedCanonical) failures.push(`${name}: canonical/og:url mismatch`);
-  if (metrics.ogImage !== 'https://plutonightlabs.com/images/shelfpick/social-profile-1024.png') failures.push(`${name}: ShelfPick social image missing`);
+  const expectedSocialImage = `https://plutonightlabs.com/images/shelfpick/${expected[route].socialImage}`;
+  if (metrics.ogImage !== expectedSocialImage || metrics.socialSize !== expected[route].socialSize) failures.push(`${name}: ShelfPick social image metadata mismatch`);
   if (metrics.images.some(image => !image.complete || image.naturalWidth === 0)) failures.push(`${name}: unloaded image ${JSON.stringify(metrics.images)}`);
   if (consoleErrors.length) failures.push(`${name}: console errors: ${consoleErrors.join(' | ')}`);
   if (/QR voting|£3\.99|Buy Pro|purchase Pro/i.test(metrics.text)) failures.push(`${name}: unavailable feature or purchase copy found`);
   // ShelfPick is live on the App Store (id6833957995): the landing page must link to it exactly once.
   if (route === '/shelfpick/' && await page.locator('.hero-actions a[href="https://apps.apple.com/gb/app/id6833957995"]').count() !== 1) failures.push(`${name}: App Store link missing`);
-  if (await page.locator('.site-header a[href="https://apps.apple.com/gb/app/id6833957995"]').count() !== 1) failures.push(`${name}: header App Store link missing`);
+  const headerStoreLinks = await page.locator('.site-header a[href="https://apps.apple.com/gb/app/id6833957995"]').count();
+  if (headerStoreLinks !== (route === '/shelfpick/' ? 0 : 1)) failures.push(`${name}: unexpected header App Store link count`);
   if (route === '/shelfpick/' && await page.locator('.availability-status', { hasText: 'Free on the App Store for iPhone' }).count() !== 1) failures.push(`${name}: App Store availability status missing`);
   if (route === '/shelfpick/' && await page.locator('.availability-status:is(a, button), .availability-status[aria-disabled="true"]').count()) failures.push(`${name}: App Store status is misleadingly interactive`);
-  if (route === '/shelfpick/' && await page.locator('img[src="/images/shelfpick/screenshots/tonights-pick.png"]').count() !== 1) failures.push(`${name}: recommendation-result screenshot missing`);
+  if (route === '/shelfpick/') {
+    const pickImage = '/images/shelfpick/screenshots/tonights-pick.png';
+    if (await page.locator('.hero .phone-frame img').getAttribute('src') !== pickImage ||
+        await page.locator('.screenshot-strip img').first().getAttribute('src') !== pickImage) {
+      failures.push(`${name}: the Picker result must lead the hero and the gallery`);
+    }
+    if (viewport.width <= 560) {
+      const download = await page.locator('.hero-actions .shelfpick-button-primary').boundingBox();
+      const phone = await page.locator('.hero .phone-frame').boundingBox();
+      if (!download || download.y + download.height > viewport.height || !phone || phone.y >= viewport.height) {
+        failures.push(`${name}: download button and start of the Picker preview must fit in the first view`);
+      }
+    }
+    if (await page.locator('.trust-resources > li > a').count() !== 3) failures.push(`${name}: support, privacy and terms must have separate rows`);
+  }
   if (route === '/shelfpick/' && await page.locator('.screenshot-strip img').count() !== 4) failures.push(`${name}: screenshot showcase is incomplete`);
   if (route === '/shelfpick/' && viewport.width <= 820 && await page.locator('#gallery-scroll-hint:visible').count() !== 1) failures.push(`${name}: mobile gallery scroll hint missing`);
   if (route === '/shelfpick/' && await page.locator('.screenshot-strip[tabindex="0"][aria-describedby="gallery-scroll-hint"]').count() !== 1) failures.push(`${name}: gallery keyboard or assistive description missing`);
@@ -181,12 +206,13 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
 
 await inspect({ name: 'landing-mobile-390x844', route: '/shelfpick/', viewport: { width: 390, height: 844 }, screenshot: true });
 await inspect({ name: 'landing-mobile-320x568', route: '/shelfpick/', viewport: { width: 320, height: 568 }, screenshot: true });
+await inspect({ name: 'landing-mobile-430x932', route: '/shelfpick/', viewport: { width: 430, height: 932 }, screenshot: true });
 await inspect({ name: 'landing-tablet-768x1024', route: '/shelfpick/', viewport: { width: 768, height: 1024 }, screenshot: true });
 await inspect({ name: 'landing-desktop-1440x900', route: '/shelfpick/', viewport: { width: 1440, height: 900 }, screenshot: true });
 await inspect({ name: 'support-mobile-390x844', route: '/shelfpick/support/', viewport: { width: 390, height: 844 }, screenshot: true });
 await inspect({ name: 'support-mobile-320x568', route: '/shelfpick/support/', viewport: { width: 320, height: 568 } });
 await inspect({ name: 'support-desktop-1440x900', route: '/shelfpick/support/', viewport: { width: 1440, height: 900 }, screenshot: true });
-await inspect({ name: 'landing-dark-390x844', route: '/shelfpick/', viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+await inspect({ name: 'landing-dark-390x844', route: '/shelfpick/', viewport: { width: 390, height: 844 }, colorScheme: 'dark', screenshot: true });
 await inspect({ name: 'support-dark-1440x900', route: '/shelfpick/support/', viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
 
 const linkContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -210,7 +236,7 @@ if (!await linkPage.locator('a[href="/shelfpick/"]').count()) failures.push('/so
 const brokenPage = await linkContext.newPage();
 await brokenPage.route('**/images/shelfpick/screenshots/tonights-pick.png', route => route.abort());
 await brokenPage.goto(`${baseURL}/shelfpick/`, { waitUntil: 'networkidle' });
-const fallback = await brokenPage.locator('img[alt^="ShelfPick Tonight’s pick"]').evaluate(image => {
+const fallback = await brokenPage.locator('.hero img[alt^="ShelfPick Tonight’s pick"]').evaluate(image => {
   const rect = image.getBoundingClientRect();
   return { complete: image.complete, naturalWidth: image.naturalWidth, width: rect.width, height: rect.height, alt: image.alt };
 });
