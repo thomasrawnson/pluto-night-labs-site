@@ -1,9 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/shelfpick.css';
+import '../../styles/shelfpick-landing.css';
 
 const title = 'ShelfPick — Find the right board game for tonight';
 const description = 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free on the App Store for iPhone.';
+const storeUrl = 'https://apps.apple.com/gb/app/id6833957995';
+const imagePath = '/images/shelfpick/landing/';
+
+const voteSteps = [
+  { label: 'Make a shortlist', image: 'shortlist', height: 1218, alt: 'Three shortlisted board games with their covers and the option to open phone voting.' },
+  { label: 'Share the link', image: 'invite', height: 1218, alt: 'The host’s invite screen with a sample QR code, a Copy button and a count of guests who’ve voted.' },
+  { label: 'See what wins', image: 'vote-results', height: 1218, alt: 'The host’s results show two votes for Clockwork Market, the winning game.' },
+];
+
+const features = [
+  { title: 'See your whole shelf.', text: 'Import your BoardGameGeek collection.', image: 'shelf', artwork: 'board-game-boxes', artworkHeight: 585, alt: 'The ShelfPick collection grid with Owned and Want to Play tabs.' },
+  { title: 'Remember who won.', text: 'Log scores and winners, even offline.', image: 'plays', artwork: 'score-table', artworkHeight: 780, alt: 'Play history with games, players, winners and a Rematch button.' },
+  { title: 'Share your game-night recap.', image: 'monthly-recap', artwork: 'recap-table', artworkHeight: 780, alt: 'A ShelfPick recap with a cover collage, play totals and sharing options.' },
+];
 ---
 
 <BaseLayout
@@ -18,193 +32,107 @@ const description = 'Pick a game from your board-game collection based on who’
   colorScheme="light dark"
 >
   <div class="shelfpick-page">
-    <section class="shelfpick-shell hero">
-      <div class="hero-copy">
-        <picture>
-          <source srcset="/images/shelfpick/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img class="shelfpick-wordmark" src="/images/shelfpick/logo-light.svg" alt="ShelfPick" width="390" height="112" />
-        </picture>
-        <h1>Find the right board game for tonight.</h1>
-        <p class="hero-lead">Pick a game from your collection based on who’s playing. Track your plays and import your BoardGameGeek collection.</p>
-        <div class="hero-actions" aria-label="ShelfPick availability">
-          <p class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span>Free on the App Store for iPhone</span></p>
-          <a class="shelfpick-button shelfpick-button-primary" href="https://apps.apple.com/gb/app/id6833957995">Download on the App Store</a>
-          <a class="hero-support text-link" href="/shelfpick/support/">ShelfPick support</a>
-        </div>
-      </div>
-
-      <div class="app-preview">
-        <div class="preview-glow" aria-hidden="true"></div>
-        <figure>
-          <div class="phone-frame">
-            <span class="phone-speaker" aria-hidden="true"></span>
-            <img src="/images/shelfpick/screenshots/tonights-pick.png" alt="ShelfPick Tonight’s pick recommends Clockwork Market for three players and explains why it fits the time available." width="739" height="1600" fetchpriority="high" decoding="async" />
+    <section class="sp-hero" aria-labelledby="sp-title">
+      <div class="sp-wrap sp-hero-layout">
+        <div class="sp-hero-copy">
+          <img class="sp-wordmark" src="/images/shelfpick/logo-dark.svg" alt="ShelfPick" width="390" height="112" />
+          <h1 id="sp-title">Less choosing.<br /><em>More playing.</em></h1>
+          <p>Pick from your board games or let friends vote.</p>
+          <div class="sp-download">
+            <a class="sp-store" href={storeUrl}>
+              <span>Download on the <strong>App Store</strong></span>
+              <span class="sp-arrow" aria-hidden="true"></span>
+            </a>
+            <span class="sp-platform">Free for iPhone · Android coming soon</span>
           </div>
-          <figcaption>ShelfPick for iPhone, shown with sample games and illustrative artwork.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="screenshot-showcase" aria-labelledby="screenshots-title">
-      <div class="shelfpick-shell">
-        <div class="showcase-intro">
-          <h2 id="screenshots-title">A look inside ShelfPick</h2>
         </div>
-        <p class="gallery-scroll-hint" id="gallery-scroll-hint"><span class="scroll-track" aria-hidden="true"><span></span></span>Swipe or use arrow keys to see all four screens.</p>
-        <div class="screenshot-strip" role="list" aria-label="ShelfPick app screens" aria-describedby="gallery-scroll-hint" tabindex="0">
-          <figure role="listitem">
-            <img src="/images/shelfpick/screenshots/tonights-pick.png" alt="Tonight’s pick recommends Clockwork Market and shows the player count, duration and complexity." width="739" height="1600" loading="lazy" decoding="async" />
-            <figcaption><strong>Tonight’s pick</strong><span>See what fits your group and why.</span></figcaption>
-          </figure>
-          <figure role="listitem">
-            <img src="/images/shelfpick/screenshots/shelf.png" alt="ShelfPick Shelf showing owned games as a cover grid with play counts" width="736" height="1600" loading="lazy" decoding="async" />
-            <figcaption><strong>Shelf</strong><span>Keep your collection easy to scan.</span></figcaption>
-          </figure>
-          <figure role="listitem">
-            <img src="/images/shelfpick/screenshots/plays.png" alt="ShelfPick Plays listing recent plays by month with players, duration, winner and a Rematch button" width="736" height="1600" loading="lazy" decoding="async" />
-            <figcaption><strong>Plays</strong><span>Every play, one tap from a rematch.</span></figcaption>
-          </figure>
-          <figure role="listitem">
-            <img src="/images/shelfpick/screenshots/monthly-recap.png" alt="ShelfPick share screen with a My month in games card showing a cover collage, play totals and most-played game" width="736" height="1600" loading="lazy" decoding="async" />
-            <figcaption><strong>Monthly recap</strong><span>Share your month in games.</span></figcaption>
-          </figure>
+        <div class="sp-hero-stage">
+          <img class="sp-tabletop" src={`${imagePath}game-night-table.webp`}
+            srcset={`${imagePath}game-night-table-small.webp 560w, ${imagePath}game-night-table.webp 1080w`}
+            sizes="(max-width: 650px) 100vw, 640px"
+            width="1080" height="1080" alt="" decoding="async" />
+          <div class="sp-phone sp-hero-secondary" aria-hidden="true">
+            <img src={`${imagePath}shelf.webp`} width="640" height="1391" alt="" decoding="async" />
+          </div>
+          <div class="sp-phone sp-hero-primary">
+            <img src={`${imagePath}tonights-pick.webp`}
+              srcset={`${imagePath}tonights-pick-small.webp 400w, ${imagePath}tonights-pick.webp 640w`}
+              sizes="(max-width: 650px) 56vw, 274px"
+              width="640" height="1391" alt="ShelfPick Tonight’s pick recommends Clockwork Market and explains why it suits the group."
+              fetchpriority="high" decoding="async" />
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="shelfpick-shell benefits" aria-labelledby="benefits-title">
-      <div class="benefits-intro">
-        <h2 id="benefits-title">One calm place for the whole evening.</h2>
-        <p>ShelfPick keeps the useful parts of your hobby together without turning game night into admin.</p>
+    <section class="sp-wrap sp-vote" aria-labelledby="sp-vote-title">
+      <div class="sp-vote-intro">
+        <h2 id="sp-vote-title">Let your friends decide.</h2>
+        <p>Friends vote by link. No app or account needed.</p>
       </div>
-      <div class="benefit-list">
-        <article>
-          <img src="/images/shelfpick/mark.svg" alt="" width="52" height="52" />
-          <div><h3>Your collection, organised</h3><p>Keep Owned and Want to Play lists together, add games by title and bring in an existing BoardGameGeek collection.</p></div>
-        </article>
-        <article>
-          <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><rect x="3" y="3" width="46" height="46" rx="13" fill="var(--sp-forest-soft)"/><path d="M16 18h20M16 26h13M16 34h8" fill="none" stroke="var(--sp-forest)" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="32" r="5" fill="none" stroke="var(--sp-gold)" stroke-width="3"/></svg>
-          <div><h3>Find the right game</h3><p>Choose your players, group size, complexity and preferences. Picker recommends from your shelf and explains why each game fits.</p></div>
-        </article>
-        <article>
-          <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><rect x="3" y="3" width="46" height="46" rx="13" fill="var(--sp-forest-soft)"/><path d="M16 17v18h21M21 29l5-6 5 4 6-9" fill="none" stroke="var(--sp-forest)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="18" r="3" fill="var(--sp-gold)"/></svg>
-          <div><h3>Remember every game night</h3><p>Record your plays, players and results, follow your trends and share a monthly or yearly recap of what reached the table.</p></div>
-        </article>
-      </div>
+      <ol class="sp-vote-steps">
+        {voteSteps.map((step) => (
+          <li>
+            <div class="sp-step-label">{step.label}</div>
+            <div class="sp-phone">
+              <img src={`${imagePath}${step.image}.webp`} alt={step.alt} width="560" height={step.height} loading="lazy" decoding="async" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="sp-caption">Sample games, covers and votes.</p>
     </section>
 
-    <section class="shelfpick-shell pro-section" aria-labelledby="pro-title">
-      <figure class="pro-shot">
-        <div class="phone-frame">
-          <span class="phone-speaker" aria-hidden="true"></span>
-          <img src="/images/shelfpick/screenshots/pro.png" alt="ShelfPick Pro screen saying Free covers the essentials, with Pro Yearly and Pro Lifetime plans" width="736" height="1600" loading="lazy" decoding="async" />
-        </div>
-      </figure>
-      <div class="pro-copy">
-        <p class="showcase-kicker">Free, with optional Pro</p>
-        <h2 id="pro-title">Free for everyday play. Pro when you want more.</h2>
-        <p>ShelfPick is free to download and use. Your shelf, Picker, play history and basic Game Night stay free. ShelfPick Pro is an optional in-app purchase, bought through the App Store in the iPhone app, for people who want to go deeper.</p>
-        <ul class="pro-list">
-          <li><strong>Deeper statistics</strong> with score records, head-to-head and filters</li>
-          <li><strong>Help my H-index</strong> suggestions in Picker</li>
-          <li><strong>Custom scoresheets</strong> for any game</li>
-          <li><strong>For You</strong> suggestions shaped by how you play</li>
-          <li><strong>Live game timer</strong> inside ShelfPick</li>
-        </ul>
-        <p class="pro-plans">Choose <strong>Pro Yearly</strong>, an auto-renewing subscription you can cancel in your Apple settings, or <strong>Pro Lifetime</strong>, a one-time purchase. Prices are shown in the app before you buy. <a href="/shelfpick/terms/#pro">Read the ShelfPick Pro terms</a>.</p>
+    <div class="sp-experience">
+      <div class="sp-wrap">
+        {features.map((feature, index) => (
+          <section class:list={['sp-feature', index % 2 === 1 && 'sp-feature-reverse']} aria-labelledby={`sp-feature-${feature.image}`}>
+            <div class="sp-feature-copy">
+              <h2 id={`sp-feature-${feature.image}`}>{feature.title}</h2>
+              {feature.text && <p>{feature.text}</p>}
+            </div>
+            <div class={`sp-feature-stage sp-stage-${feature.image}`}>
+              <img class="sp-stage-art" src={`${imagePath}${feature.artwork}.webp`}
+                width="1040" height={feature.artworkHeight} alt="" loading="lazy" decoding="async" />
+              <div class="sp-phone">
+                <img src={`${imagePath}${feature.image}.webp`} alt={feature.alt} width="640" height="1391" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </section>
+        ))}
       </div>
-    </section>
+    </div>
 
-    <section class="discover-section">
-      <div class="shelfpick-shell discover-inner">
-        <div class="discover-copy">
-          <h2>Start from your shelf. Explore beyond it.</h2>
-          <p>When you want fresh inspiration, Discover offers another route into the catalogue. Browse what’s popular, save possibilities to Want to Play and come back when the right group is around the table.</p>
-        </div>
-        <div class="discover-object" aria-hidden="true">
-          <span class="disc disc-one"></span><span class="disc disc-two"></span><span class="disc disc-three"></span>
-          <img src="/images/shelfpick/mark.svg" alt="" width="128" height="128" />
-        </div>
-      </div>
-    </section>
-
-    <section class="shelfpick-shell trust" aria-labelledby="trust-title">
+    <section class="sp-wrap sp-pro" aria-labelledby="sp-pro-title">
+      <h2 id="sp-pro-title">Free for game night.</h2>
       <div>
-        <h2 id="trust-title">Made for the table, by Pluto Night Labs.</h2>
-        <p>ShelfPick is made by Pluto Night Labs Ltd, an independent UK software and games studio.</p>
-      </div>
-      <div class="trust-links">
-        <a href="https://boardgamegeek.com/" rel="noopener noreferrer">Game data from BoardGameGeek <span aria-hidden="true">↗</span></a>
-        <p>Used with commercial API permission. BoardGameGeek is not affiliated with ShelfPick.</p>
-        <ul class="trust-resources">
-          <li><a href="/shelfpick/support/">Support for ShelfPick <span aria-hidden="true">→</span></a></li>
-          <li><a href="/shelfpick/privacy/">ShelfPick Privacy Policy <span aria-hidden="true">→</span></a></li>
-          <li><a href="/shelfpick/terms/">ShelfPick Terms of Use <span aria-hidden="true">→</span></a></li>
-        </ul>
+        <p>Pick games, host votes and log plays for free.</p>
+        <p><strong>Pro</strong> adds deeper stats, all For You picks, H-index suggestions, custom scoresheets and a timer.</p>
+        <p>Yearly subscription or lifetime purchase. Prices in the app. <a href="/shelfpick/terms/#pro">Pro terms</a></p>
       </div>
     </section>
+
+    <section class="sp-close" aria-labelledby="sp-close-title">
+      <div class="sp-wrap sp-close-inner">
+        <img src="/images/shelfpick/mark.svg" alt="" width="64" height="64" loading="lazy" />
+        <h2 id="sp-close-title">Your next game night starts here.</h2>
+        <div class="sp-download">
+          <a class="sp-store" href={storeUrl}>
+            <span>Download on the <strong>App Store</strong></span>
+            <span class="sp-arrow" aria-hidden="true"></span>
+          </a>
+          <span class="sp-platform">Free for iPhone · Android coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp-wrap sp-resources">
+      <p><a href="https://boardgamegeek.com/" rel="noopener noreferrer">Game data from BoardGameGeek</a>, used with commercial API permission. ShelfPick is independent of BoardGameGeek.</p>
+      <nav aria-label="ShelfPick resources">
+        <a href="/shelfpick/support/">Support</a>
+        <a href="/shelfpick/privacy/">Privacy Policy</a>
+        <a href="/shelfpick/terms/">Terms of Use</a>
+      </nav>
+    </div>
   </div>
 </BaseLayout>
-
-<style>
-  .hero { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(270px,.68fr); align-items:center; gap:clamp(2.5rem,6vw,5.5rem); min-height:680px; padding-block:clamp(48px,5.5vw,76px); }
-  .hero-copy { position:relative; z-index:2; }
-  h1 { max-width:760px; margin:1.6rem 0 1.35rem; font-size:clamp(2.85rem,5.4vw,4.75rem); line-height:1; letter-spacing:-.04em; }
-  .hero-lead { max-width:650px; margin:0; color:var(--sp-muted); font-size:clamp(1.06rem,1.7vw,1.24rem); line-height:1.7; }
-  .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.15rem; margin-top:1.15rem; }
-  .hero-support { display:inline-flex; align-items:center; min-height:44px; font-size:.86rem; }
-  .availability-status { display:flex; flex-basis:100%; align-items:center; gap:.55rem; margin:0; color:var(--sp-muted); font-size:.86rem; font-weight:760; }
-  .availability-dot { width:8px; height:8px; flex:0 0 auto; border-radius:50%; background:var(--sp-gold); box-shadow:0 0 0 4px color-mix(in srgb,var(--sp-gold) 17%,transparent); }
-  .app-preview { position:relative; min-width:0; padding:.5rem; }
-  .preview-glow { position:absolute; inset:8% 0 16%; border-radius:48% 52% 42% 58%; background:color-mix(in srgb,var(--sp-gold) 23%,transparent); filter:blur(34px); opacity:.65; }
-  figure { position:relative; margin:0; }
-  .phone-frame { position:relative; width:min(100%,292px); margin-inline:auto; padding:10px; border:1px solid color-mix(in srgb,var(--sp-line) 75%,var(--sp-ink)); border-radius:34px; background:var(--sp-paper); box-shadow:var(--sp-shadow); }
-  .phone-frame img { display:block; width:100%; height:auto; border-radius:27px; background:var(--sp-raised); }
-  .phone-speaker { position:absolute; top:16px; left:50%; z-index:2; width:54px; height:5px; border-radius:999px; background:rgb(30 42 36 / 68%); transform:translateX(-50%); }
-  figcaption { max-width:320px; margin:.75rem auto 0; color:var(--sp-muted); font-size:.76rem; line-height:1.5; text-align:center; }
-  .benefits { display:grid; grid-template-columns:minmax(250px,.65fr) minmax(0,1.35fr); gap:clamp(2rem,7vw,7rem); padding-block:clamp(70px,9vw,120px); border-top:1px solid var(--sp-line); }
-  .benefits-intro { position:sticky; top:120px; align-self:start; }
-  .benefits h2,.discover-section h2,.trust h2 { margin:0; font-size:clamp(2.25rem,4.2vw,4.4rem); line-height:1; letter-spacing:-.035em; }
-  .benefits-intro p { color:var(--sp-muted); line-height:1.7; }
-  .benefit-list { border-top:1px solid var(--sp-line); }
-  .benefit-list article { display:grid; grid-template-columns:52px minmax(0,1fr); gap:1.3rem; padding:2rem 0; border-bottom:1px solid var(--sp-line); }
-  .benefit-list h3 { margin:0 0 .55rem; font-size:clamp(1.35rem,2vw,1.7rem); }
-  .benefit-list p { max-width:620px; margin:0; color:var(--sp-muted); line-height:1.68; }
-  .screenshot-showcase { padding-block:clamp(70px,9vw,116px); border-top:1px solid var(--sp-line); background:var(--sp-paper); }
-  .showcase-intro { margin-bottom:clamp(1.5rem,4vw,2.75rem); }
-  .showcase-kicker { margin:0 0 .65rem; color:var(--sp-gold-ink); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-  .showcase-intro h2 { margin:0; font-size:clamp(2.25rem,4.2vw,4.4rem); line-height:1; letter-spacing:-.035em; }
-  .gallery-scroll-hint { display:none; }
-  .screenshot-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.85rem,2vw,1.35rem); }
-  .screenshot-strip:focus-visible { outline:3px solid var(--sp-gold); outline-offset:8px; border-radius:12px; }
-  .screenshot-strip figure { min-width:0; }
-  .screenshot-strip img { display:block; width:100%; height:auto; border:1px solid var(--sp-line); border-radius:clamp(16px,2.2vw,24px); background:var(--sp-cream); box-shadow:0 16px 38px rgb(30 42 36 / 10%); }
-  .screenshot-strip figcaption { display:grid; gap:.12rem; margin:.85rem .15rem 0; text-align:left; }
-  .screenshot-strip figcaption strong { color:var(--sp-ink); font-size:.86rem; }
-  .screenshot-strip figcaption span { color:var(--sp-muted); }
-  .pro-section { display:grid; grid-template-columns:minmax(220px,.5fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,7vw,6rem); padding-block:clamp(70px,9vw,116px); border-top:1px solid var(--sp-line); }
-  .pro-shot { max-width:300px; margin-inline:auto; }
-  .pro-copy h2 { margin:0 0 1.1rem; font-size:clamp(2.25rem,4.2vw,4.4rem); line-height:1; letter-spacing:-.035em; }
-  .pro-copy > p { max-width:620px; color:var(--sp-muted); line-height:1.72; }
-  .pro-list { max-width:620px; margin:1.2rem 0; padding:0; list-style:none; border-top:1px solid var(--sp-line); }
-  .pro-list li { padding:.75rem 0; border-bottom:1px solid var(--sp-line); color:var(--sp-muted); line-height:1.5; }
-  .pro-list strong { color:var(--sp-ink); }
-  .pro-plans a { color:var(--sp-forest); font-weight:780; }
-  .discover-section { overflow:hidden; color:#f4f1e8; background:#284d3c; }
-  .discover-inner { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.7fr); align-items:center; gap:clamp(2rem,7vw,7rem); min-height:470px; padding-block:clamp(65px,9vw,105px); }
-  .discover-copy p { max-width:650px; color:#d9e5de; font-size:1.04rem; line-height:1.75; }
-  .discover-object { position:relative; display:grid; place-items:center; min-height:280px; }
-  .discover-object img { position:relative; z-index:2; width:128px; padding:21px; border-radius:26px; background:#f6f3eb; box-shadow:0 18px 40px rgb(0 0 0 / 25%); }
-  .disc { position:absolute; border:1px solid rgb(227 173 85 / 58%); border-radius:50%; }
-  .disc-one { width:250px; height:250px; }
-  .disc-two { width:330px; height:190px; transform:rotate(28deg); }
-  .disc-three { width:310px; height:160px; transform:rotate(-33deg); }
-  .trust { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.8fr); gap:clamp(2rem,7vw,7rem); padding-block:clamp(70px,9vw,110px); }
-  .trust > div:first-child p { max-width:600px; color:var(--sp-muted); line-height:1.7; }
-  .trust-links { align-self:end; padding:1.5rem; border-radius:16px; background:var(--sp-paper); box-shadow:0 8px 24px rgb(30 42 36 / 8%); }
-  .trust-resources { margin:0; padding:0; list-style:none; }
-  .trust-links a { display:inline-flex; min-height:44px; align-items:center; gap:.4em; color:var(--sp-forest); font-weight:780; text-decoration:underline; }
-  .trust-links p { margin:.25rem 0 1rem; color:var(--sp-muted); font-size:.82rem; line-height:1.55; }
-  @media(max-width:820px) { .hero,.benefits,.discover-inner,.trust,.pro-section { grid-template-columns:1fr; }.pro-shot { max-width:260px; }.hero { min-height:0; padding-block:clamp(34px,7vw,58px); }.app-preview { max-width:380px; margin-inline:auto; padding-top:.9rem; }.benefits-intro { position:static; }.gallery-scroll-hint { display:flex; align-items:center; gap:.7rem; margin:-.6rem 0 1.25rem; color:var(--sp-muted); font-size:.8rem; font-weight:700; }.scroll-track { position:relative; width:38px; height:2px; flex:0 0 auto; overflow:hidden; border-radius:999px; background:var(--sp-line); }.scroll-track span { display:block; width:17px; height:100%; border-radius:inherit; background:var(--sp-gold); }.screenshot-strip { grid-template-columns:repeat(4,minmax(230px,72vw)); overflow-x:auto; margin-inline:-20px; padding:8px 20px 1.2rem; scroll-padding-inline:20px; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:var(--sp-gold) var(--sp-raised); }.screenshot-strip figure { scroll-snap-align:start; }.discover-object { min-height:230px; }.trust-links { align-self:start; } }
-  @media(max-width:560px) { .hero { row-gap:1.15rem; padding-top:16px; padding-bottom:42px; }.hero h1 { margin:.7rem 0 .7rem; font-size:clamp(2rem,9.8vw,2.65rem); line-height:1; }.hero-lead { font-size:1rem; line-height:1.55; }.hero-actions { display:grid; gap:.45rem; margin-top:.9rem; }.hero-support { display:none; }.shelfpick-button { width:100%; }.app-preview { padding-top:.75rem; }.phone-frame { max-width:278px; padding:9px; border-radius:31px; }.phone-frame img { border-radius:23px; }.phone-speaker { top:15px; }.benefit-list article { grid-template-columns:44px minmax(0,1fr); gap:1rem; }.benefit-list article > :global(svg),.benefit-list article > img { width:44px; height:44px; }.screenshot-strip { grid-template-columns:repeat(4,minmax(238px,78vw)); margin-inline:-14px; padding-inline:14px; scroll-padding-inline:14px; }.discover-object { min-height:200px; transform:scale(.84); } }
-</style>

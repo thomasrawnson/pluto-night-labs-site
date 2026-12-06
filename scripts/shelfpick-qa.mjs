@@ -78,46 +78,21 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
   const response = await page.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' });
   if (!response?.ok()) failures.push(`${name}: HTTP ${response?.status() ?? 'no response'}`);
   if (route === '/shelfpick/') {
-    const screenshotStrip = page.locator('.screenshot-strip');
-    await screenshotStrip.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('.screenshot-strip img')].every(image => image.complete && image.naturalWidth > 0));
-    await page.locator('.screenshot-strip img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
-    if (viewport.width <= 820) {
-      await screenshotStrip.focus();
-      const focusStyle = await screenshotStrip.evaluate(element => {
-        const style = getComputedStyle(element);
-        return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth };
-      });
-      if (focusStyle.outlineStyle === 'none' || focusStyle.outlineWidth === '0px') failures.push(`${name}: screenshot gallery focus is not visibly rendered`);
-      const scrollBefore = await screenshotStrip.evaluate(element => element.scrollLeft);
-      await page.keyboard.press('ArrowRight');
-      await page.waitForTimeout(450);
-      const scrollAfter = await screenshotStrip.evaluate(element => element.scrollLeft);
-      if (scrollAfter <= scrollBefore) failures.push(`${name}: keyboard does not scroll the screenshot gallery`);
-      await screenshotStrip.evaluate(element => { element.scrollTo({ left: 0, behavior: 'instant' }); });
-      await page.waitForFunction(() => {
-        const strip = document.querySelector('.screenshot-strip');
-        return strip && Math.abs(strip.scrollLeft) < 1;
-      });
-      await page.waitForTimeout(300);
-      const initialAlignment = await screenshotStrip.evaluate(element => ({
-        scrollLeft: element.scrollLeft,
-        containerLeft: element.getBoundingClientRect().left,
-        firstLeft: element.querySelector('figure')?.getBoundingClientRect().left,
+    const shifts = await page.evaluate(async () => {
+      const entries = [];
+      const observer = new PerformanceObserver(list => entries.push(...list.getEntries()));
+      observer.observe({ type: 'layout-shift', buffered: true });
+      await document.fonts.ready;
+      await Promise.all([...document.querySelectorAll('.shelfpick-page img')].map(async image => {
+        image.loading = 'eager';
+        await image.decode();
       }));
-      if (initialAlignment.firstLeft == null || initialAlignment.firstLeft < initialAlignment.containerLeft - 1) {
-        failures.push(`${name}: first gallery card is clipped at initial position ${JSON.stringify(initialAlignment)}`);
-      }
-    }
-    await page.locator('.pro-shot img').scrollIntoViewIfNeeded();
-    await page.locator('.pro-shot img').evaluate(image => image.decode());
-    await page.evaluate(() => {
-      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, 0);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      entries.push(...observer.takeRecords());
+      observer.disconnect();
+      return entries.filter(entry => !entry.hadRecentInput).reduce((total, entry) => total + entry.value, 0);
     });
-    await page.waitForFunction(() => window.scrollY === 0);
-    await page.waitForTimeout(100);
+    if (shifts > 0.1) failures.push(`${name}: layout-shift score exceeds 0.1 (${shifts})`);
   }
 
   const metrics = await page.evaluate(() => {
@@ -155,33 +130,53 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
   if (metrics.images.some(image => !image.complete || image.naturalWidth === 0)) failures.push(`${name}: unloaded image ${JSON.stringify(metrics.images)}`);
   if (consoleErrors.length) failures.push(`${name}: console errors: ${consoleErrors.join(' | ')}`);
   if (/QR voting|£3\.99|Buy Pro|purchase Pro/i.test(metrics.text)) failures.push(`${name}: unavailable feature or purchase copy found`);
-  // ShelfPick is live on the App Store (id6833957995): the landing page must link to it exactly once.
-  if (route === '/shelfpick/' && await page.locator('.hero-actions a[href="https://apps.apple.com/gb/app/id6833957995"]').count() !== 1) failures.push(`${name}: App Store link missing`);
-  const headerStoreLinks = await page.locator('.site-header a[href="https://apps.apple.com/gb/app/id6833957995"]').count();
+  const storeUrl = 'https://apps.apple.com/gb/app/id6833957995';
+  const headerStoreLinks = await page.locator(`.site-header a[href="${storeUrl}"]`).count();
   if (headerStoreLinks !== (route === '/shelfpick/' ? 0 : 1)) failures.push(`${name}: unexpected header App Store link count`);
-  if (route === '/shelfpick/' && await page.locator('.availability-status', { hasText: 'Free on the App Store for iPhone' }).count() !== 1) failures.push(`${name}: App Store availability status missing`);
-  if (route === '/shelfpick/' && await page.locator('.availability-status:is(a, button), .availability-status[aria-disabled="true"]').count()) failures.push(`${name}: App Store status is misleadingly interactive`);
   if (route === '/shelfpick/') {
-    const pickImage = '/images/shelfpick/screenshots/tonights-pick.png';
-    if (await page.locator('.hero .phone-frame img').getAttribute('src') !== pickImage ||
-        await page.locator('.screenshot-strip img').first().getAttribute('src') !== pickImage) {
-      failures.push(`${name}: the Picker result must lead the hero and the gallery`);
+    const storeLinks = page.locator(`.shelfpick-page a[href="${storeUrl}"]`);
+    if (await storeLinks.count() !== 2) failures.push(`${name}: expected two App Store links`);
+    if (await page.getByRole('link', { name: 'Download on the App Store' }).count() !== 2) failures.push(`${name}: download links need clear accessible names`);
+    if (await page.locator('.sp-platform', { hasText: 'Android coming soon' }).count() !== 2) failures.push(`${name}: Android status missing`);
+
+    const primaryPhone = page.locator('.sp-hero-primary img');
+    if (await primaryPhone.getAttribute('src') !== '/images/shelfpick/landing/tonights-pick.webp') failures.push(`${name}: the Picker result must lead the hero`);
+    const download = await storeLinks.first().boundingBox();
+    const phone = await primaryPhone.boundingBox();
+    if (!download || download.y + download.height > viewport.height || !phone || phone.y >= viewport.height) {
+      failures.push(`${name}: download button and start of the Picker preview must fit in the first view`);
     }
-    if (viewport.width <= 560) {
-      const download = await page.locator('.hero-actions .shelfpick-button-primary').boundingBox();
-      const phone = await page.locator('.hero .phone-frame').boundingBox();
-      if (!download || download.y + download.height > viewport.height || !phone || phone.y >= viewport.height) {
-        failures.push(`${name}: download button and start of the Picker preview must fit in the first view`);
-      }
+
+    const steps = await page.locator('.sp-vote-steps li').allTextContents();
+    if (steps.map(step => step.trim()).join('|') !== 'Make a shortlist|Share the link|See what wins') failures.push(`${name}: voting sequence is incomplete or out of order`);
+    if (await page.locator('.sp-vote-steps img[alt]:not([alt=""])').count() !== 3 ||
+        await page.locator('.sp-feature img[alt]:not([alt=""])').count() !== 3) failures.push(`${name}: product showcases need three described screens each`);
+    for (const link of ['support', 'privacy', 'terms']) {
+      if (await page.locator(`.sp-resources a[href="/shelfpick/${link}/"]`).count() !== 1) failures.push(`${name}: ShelfPick ${link} link missing`);
     }
-    if (await page.locator('.trust-resources > li > a').count() !== 3) failures.push(`${name}: support, privacy and terms must have separate rows`);
+
+    await page.keyboard.press('Tab');
+    let focusedDownloads = 0;
+    for (let tab = 0; tab < 60; tab += 1) {
+      const focus = await page.evaluate(url => {
+        const element = document.activeElement;
+        return element instanceof HTMLAnchorElement && element.href === url
+          ? getComputedStyle(element).outlineStyle
+          : null;
+      }, storeUrl);
+      if (focus === 'none') failures.push(`${name}: App Store link focus is not visible`);
+      if (focus) focusedDownloads += 1;
+      if (focusedDownloads === 2) break;
+      await page.keyboard.press('Tab');
+    }
+    if (focusedDownloads !== 2) failures.push(`${name}: keyboard navigation did not reach both download links`);
+    await page.evaluate(() => {
+      document.activeElement?.blur();
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+    });
+    await page.waitForFunction(() => window.scrollY === 0);
   }
-  if (route === '/shelfpick/' && await page.locator('.screenshot-strip img').count() !== 4) failures.push(`${name}: screenshot showcase is incomplete`);
-  if (route === '/shelfpick/' && viewport.width <= 820 && await page.locator('#gallery-scroll-hint:visible').count() !== 1) failures.push(`${name}: mobile gallery scroll hint missing`);
-  if (route === '/shelfpick/' && await page.locator('.screenshot-strip[tabindex="0"][aria-describedby="gallery-scroll-hint"]').count() !== 1) failures.push(`${name}: gallery keyboard or assistive description missing`);
-  if (route === '/shelfpick/' && await page.locator('.trust a[href="/privacy/"]').count()) failures.push(`${name}: studio-wide privacy link is presented as ShelfPick-specific`);
-  if (route === '/shelfpick/' && await page.locator('.trust a[href="/shelfpick/privacy/"]', { hasText: 'ShelfPick Privacy Policy' }).count() !== 1) failures.push(`${name}: ShelfPick-specific privacy link is missing or unclear`);
-  if (route === '/shelfpick/' && await page.locator('.trust a[href="/shelfpick/terms/"]', { hasText: 'ShelfPick Terms of Use' }).count() !== 1) failures.push(`${name}: ShelfPick-specific terms link is missing or unclear`);
   if (await page.locator('footer.night-footer a[href="/privacy/"]').count() !== 1) failures.push(`${name}: global studio privacy link missing or duplicated`);
   if (route === '/shelfpick/support/' && metrics.forms !== 0) failures.push(`${name}: support page must not add a form`);
   const contrastIssues = await auditContrast(page);
@@ -208,6 +203,7 @@ await inspect({ name: 'landing-mobile-390x844', route: '/shelfpick/', viewport: 
 await inspect({ name: 'landing-mobile-320x568', route: '/shelfpick/', viewport: { width: 320, height: 568 }, screenshot: true });
 await inspect({ name: 'landing-mobile-430x932', route: '/shelfpick/', viewport: { width: 430, height: 932 }, screenshot: true });
 await inspect({ name: 'landing-tablet-768x1024', route: '/shelfpick/', viewport: { width: 768, height: 1024 }, screenshot: true });
+await inspect({ name: 'landing-tablet-1024x900', route: '/shelfpick/', viewport: { width: 1024, height: 900 }, screenshot: true });
 await inspect({ name: 'landing-desktop-1440x900', route: '/shelfpick/', viewport: { width: 1440, height: 900 }, screenshot: true });
 await inspect({ name: 'support-mobile-390x844', route: '/shelfpick/support/', viewport: { width: 390, height: 844 }, screenshot: true });
 await inspect({ name: 'support-mobile-320x568', route: '/shelfpick/support/', viewport: { width: 320, height: 568 } });
@@ -226,6 +222,9 @@ for (const route of Object.keys(expected)) {
     if (url.origin !== new URL(baseURL).origin) continue;
     const response = await linkPage.request.get(url.href);
     if (!response.ok()) failures.push(`${route}: internal link ${url.pathname} returned ${response.status()}`);
+    if (url.hash && !new RegExp(`id=["']${url.hash.slice(1)}["']`).test(await response.text())) {
+      failures.push(`${route}: missing anchor ${href}`);
+    }
   }
 }
 await linkPage.goto(`${baseURL}/products/shelfpick/`, { waitUntil: 'networkidle' });
@@ -234,9 +233,9 @@ await linkPage.goto(`${baseURL}/software/`, { waitUntil: 'networkidle' });
 if (!await linkPage.locator('a[href="/shelfpick/"]').count()) failures.push('/software/: ShelfPick does not link to the approved route');
 
 const brokenPage = await linkContext.newPage();
-await brokenPage.route('**/images/shelfpick/screenshots/tonights-pick.png', route => route.abort());
+await brokenPage.route('**/images/shelfpick/landing/tonights-pick*.webp', route => route.abort());
 await brokenPage.goto(`${baseURL}/shelfpick/`, { waitUntil: 'networkidle' });
-const fallback = await brokenPage.locator('.hero img[alt^="ShelfPick Tonight’s pick"]').evaluate(image => {
+const fallback = await brokenPage.locator('.sp-hero-primary img').evaluate(image => {
   const rect = image.getBoundingClientRect();
   return { complete: image.complete, naturalWidth: image.naturalWidth, width: rect.width, height: rect.height, alt: image.alt };
 });

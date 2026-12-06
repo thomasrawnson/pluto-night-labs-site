@@ -1,0 +1,345 @@
+@font-face {
+  font-family: "ShelfPick Display";
+  src: url("/fonts/fraunces-latin-var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.shelfpick-page {
+  --sp-paper: #f6f3eb;
+  --sp-canvas: #ede8da;
+  --sp-ink: #202e26;
+  --sp-muted: #4d5b50;
+  --sp-rule: #c9c9ba;
+  --sp-felt: #18362a;
+  --sp-felt-text: #f9f4e6;
+  --sp-felt-muted: #dae5d9;
+  --sp-honey: #f0cb83;
+  --sp-frame: #1c2520;
+  color: var(--sp-ink);
+  background: var(--sp-paper);
+  line-height: 1.55;
+}
+
+.shelfpick-page h1,
+.shelfpick-page h2 {
+  margin: 0;
+  font-family: "ShelfPick Display", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.036em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.shelfpick-page h2 { font-size: clamp(2.25rem, 4.9vw, 4.25rem); }
+.shelfpick-page p { margin: 0; text-wrap: pretty; }
+.shelfpick-page a { text-underline-offset: .22em; }
+.shelfpick-page :focus-visible { outline: 3px solid #97641d; outline-offset: 4px; }
+.shelfpick-page ::selection { background: var(--sp-honey); color: #17251d; }
+.sp-wrap { width: min(100% - 88px, 1120px); margin-inline: auto; }
+
+.sp-hero,
+.sp-close {
+  color: var(--sp-felt-text);
+  background-color: var(--sp-felt);
+  background-image: radial-gradient(ellipse at 78% 38%, #315744, transparent 68%);
+}
+
+.sp-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(580px, 51vw, 712px);
+  gap: clamp(12px, 3vw, 42px);
+}
+
+.sp-hero { overflow: clip; }
+.sp-hero-copy { position: relative; z-index: 2; padding-block: 54px; }
+.sp-wordmark { width: clamp(144px, 15vw, 188px); height: auto; margin-bottom: clamp(24px, 3.4vw, 47px); }
+.shelfpick-page h1 { font-size: clamp(3.1rem, 6.2vw, 4.95rem); line-height: .98; text-wrap: wrap; }
+.sp-hero h1 em { color: var(--sp-honey); font-style: normal; }
+.shelfpick-page .sp-hero-copy > p {
+  max-width: 35ch;
+  margin-top: clamp(18px, 2vw, 27px);
+  color: var(--sp-felt-muted);
+  font-size: clamp(1.02rem, 1.65vw, 1.26rem);
+}
+
+.sp-download { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 29px; }
+.sp-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 54px;
+  padding: 10px 17px;
+  border-radius: 7px;
+  background: var(--sp-honey);
+  color: #19291f;
+  font-size: .91rem;
+  font-weight: 540;
+}
+
+.sp-store strong { font-weight: 780; }
+.sp-store:hover { background: #ffe0a2; }
+.sp-store:focus-visible { outline-color: #fff0ce; }
+.sp-platform { color: var(--sp-felt-muted); font-size: .81rem; }
+
+.sp-arrow {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+}
+.sp-arrow::after {
+  position: absolute;
+  top: 4px;
+  right: -2px;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.sp-hero-stage {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: 100%;
+  min-height: 560px;
+}
+
+.sp-tabletop {
+  position: absolute;
+  inset: 0 auto 0 -12%;
+  width: 125%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 17%, black 84%, transparent);
+}
+
+.sp-phone {
+  position: relative;
+  padding: 6px;
+  border-radius: 25px;
+  background: var(--sp-frame);
+  box-shadow: 0 19px 34px #142b2440, inset 0 0 0 1px #b3baa36b;
+}
+.sp-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+  background: #f6f3eb;
+  color: #24352a;
+  font-size: .85rem;
+}
+
+.sp-hero-primary,
+.sp-hero-secondary { position: absolute; transform-origin: center; }
+.sp-hero-primary {
+  z-index: 2;
+  top: 50%;
+  left: 12%;
+  width: clamp(205px, 20.4vw, 279px);
+  padding: 8px;
+  transform: translateY(-50%) rotate(-8deg);
+}
+.sp-hero-primary,
+.sp-hero-secondary { border-radius: 32px; }
+.sp-hero-primary img,
+.sp-hero-secondary img { border-radius: 24px; }
+.sp-hero-secondary {
+  top: 50%;
+  right: 1.5%;
+  width: clamp(180px, 17.3vw, 235px);
+  transform: translateY(-43%) rotate(11deg);
+}
+
+.sp-vote { padding-block: clamp(65px, 8vw, 113px); }
+.sp-vote-intro { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 26px; }
+.sp-vote-intro h2 { font-size: clamp(2.25rem, 4.3vw, 3.7rem); text-wrap: wrap; }
+.shelfpick-page .sp-vote-intro p,
+.shelfpick-page .sp-feature-copy p { color: var(--sp-muted); font-size: clamp(1rem, 1.55vw, 1.17rem); }
+.sp-vote-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 32px 0 0;
+  padding: clamp(20px, 3vw, 38px) clamp(12px, 4vw, 54px) 0;
+  overflow: clip;
+  border-top: 1px solid var(--sp-rule);
+  border-bottom: 1px solid var(--sp-rule);
+  background-color: var(--sp-canvas);
+  background-image:
+    linear-gradient(var(--sp-canvas) 0 15%, color-mix(in srgb, var(--sp-canvas) 45%, transparent) 85%),
+    url("/images/shelfpick/landing/game-night-table-small.webp");
+  background-position: center 52%;
+  background-size: cover;
+  list-style: decimal-leading-zero inside;
+}
+.sp-vote-steps li { text-align: center; min-width: 0; }
+.sp-vote-steps li + li { border-left: 1px solid var(--sp-rule); }
+.sp-vote-steps li::marker { color: var(--sp-muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
+.sp-step-label { display: inline; margin-left: 5px; font-size: clamp(.92rem, 1.6vw, 1.05rem); font-weight: 730; }
+.sp-vote-steps .sp-phone { width: min(76%, 223px); margin: 21px auto -68px; }
+.shelfpick-page .sp-caption { margin-top: 12px; color: var(--sp-muted); font-size: .8rem; }
+
+.sp-experience { background: var(--sp-canvas); }
+.sp-feature {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 84px);
+  padding-block: clamp(36px, 5vw, 68px);
+}
+.sp-feature + .sp-feature { border-top: 1px solid var(--sp-rule); }
+.sp-feature-copy { padding-inline: clamp(0px, 3vw, 43px) 0; }
+.sp-feature h2 { max-width: 10ch; }
+.shelfpick-page .sp-feature-copy p { max-width: 33ch; margin-top: 15px; }
+.sp-feature-reverse { grid-template-columns: 1.15fr .85fr; }
+.sp-feature-reverse .sp-feature-stage { grid-column: 1; grid-row: 1; }
+.sp-feature-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(335px, 35vw, 475px);
+  overflow: clip;
+  background-color: #aabfa9;
+  background-image: radial-gradient(ellipse at 22% 10%, #fff8df72, transparent 62%);
+}
+.sp-stage-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sp-stage-shelf .sp-stage-art { object-position: 23% center; }
+.sp-stage-plays .sp-stage-art { object-position: 43% center; }
+.sp-stage-monthly-recap .sp-stage-art { object-position: 56% center; }
+.sp-stage-plays { background-color: #d6b77f; }
+.sp-stage-monthly-recap { background-color: #a9bebd; }
+.sp-feature-stage .sp-phone {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: clamp(216px, 21vw, 280px);
+  transform: translateX(-50%) rotate(-7deg);
+}
+.sp-stage-shelf .sp-phone { left: 68%; }
+.sp-stage-plays .sp-phone { transform: translateX(-50%) rotate(7deg); }
+.sp-stage-monthly-recap .sp-phone { width: clamp(206px, 20vw, 260px); transform: translateX(-50%) rotate(-4deg); }
+
+.sp-pro {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: clamp(27px, 6vw, 92px);
+  padding-block: clamp(60px, 8vw, 112px);
+}
+.shelfpick-page .sp-pro p + p { margin-top: .9rem; color: var(--sp-muted); }
+.sp-pro strong { color: var(--sp-ink); }
+.sp-pro a,
+.sp-resources a { font-weight: 660; text-decoration: underline; }
+.sp-close {
+  text-align: center;
+  background-image:
+    linear-gradient(90deg, rgb(24 54 42 / 79%), var(--sp-felt) 28% 72%, rgb(24 54 42 / 79%)),
+    url("/images/shelfpick/landing/game-night-table-small.webp");
+  background-position: center;
+  background-size: cover;
+}
+.sp-close-inner { padding-block: clamp(55px, 8vw, 112px); }
+.sp-close img { margin: 0 auto 19px; }
+.sp-close h2 { max-width: 16ch; margin-inline: auto; }
+.sp-close .sp-download { align-items: center; }
+.sp-resources {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px;
+  font-size: .82rem;
+}
+.shelfpick-page .sp-resources p { max-width: 58ch; color: var(--sp-muted); }
+.sp-resources nav { display: flex; flex-wrap: wrap; gap: 0 17px; }
+.sp-resources nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (prefers-color-scheme: dark) {
+  .shelfpick-page {
+    --sp-paper: #212e27;
+    --sp-canvas: #293a30;
+    --sp-ink: #f7f1e4;
+    --sp-muted: #d0dacd;
+    --sp-rule: #637769;
+  }
+  .shelfpick-page :focus-visible { outline-color: var(--sp-honey); }
+}
+
+@media (max-width: 900px) {
+  .sp-wrap { width: min(100% - 48px, 1120px); }
+  .sp-hero-primary { left: 5%; }
+  .sp-hero-secondary { right: 0; }
+  .sp-resources { flex-wrap: wrap; gap: 4px 20px; }
+}
+
+@media (max-width: 650px) {
+  .sp-hero-layout { display: block; }
+  .sp-hero-copy { padding: 31px 0 0; }
+  .sp-wordmark { margin-bottom: 22px; }
+  .shelfpick-page h1 { font-size: clamp(2.65rem, 11vw, 4rem); }
+  .shelfpick-page .sp-hero-copy > p { margin-top: 14px; }
+  .sp-download { margin-top: 20px; gap: 8px; }
+  .sp-hero-stage {
+    width: min(100%, 430px);
+    height: clamp(350px, 113vw, 515px);
+    min-height: 0;
+    margin: 12px auto -24px;
+  }
+  .sp-tabletop {
+    inset: 0 auto 0 -8%;
+    width: 116%;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 93%, transparent);
+  }
+  .sp-hero-primary { top: 49%; left: 12%; width: clamp(156px, 51vw, 238px); padding: 6px; }
+  .sp-hero-secondary { top: 48%; right: 5%; width: clamp(135px, 42vw, 209px); }
+  .sp-vote-intro,
+  .sp-pro,
+  .sp-feature,
+  .sp-feature-reverse { grid-template-columns: minmax(0, 1fr); }
+  .sp-vote-intro { gap: 12px; }
+  .sp-vote-intro h2 { max-width: 13ch; }
+  .sp-vote-steps {
+    display: block;
+    margin-top: 22px;
+    padding: 0 15px;
+    background-image:
+      linear-gradient(90deg, var(--sp-canvas) 0 40%, color-mix(in srgb, var(--sp-canvas) 45%, transparent) 83%),
+      url("/images/shelfpick/landing/game-night-table-small.webp");
+  }
+  .sp-vote-steps li {
+    display: grid;
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    height: 225px;
+    overflow: clip;
+    padding: 28px 0 0;
+    text-align: left;
+  }
+  .sp-vote-steps li + li { border: 0; border-top: 1px solid var(--sp-rule); }
+  .sp-vote-steps .sp-phone { width: min(100%, 210px); margin: -6px 0 0 auto; }
+  .sp-step-label { display: block; margin: 0; }
+  .sp-vote-steps li::marker { content: ""; }
+  .sp-feature { gap: 22px; }
+  .sp-feature h2 { max-width: 16ch; }
+  .sp-feature-stage { min-height: 345px; }
+  .sp-stage-shelf .sp-phone { left: 65%; width: clamp(174px, 54vw, 216px); }
+  .sp-feature-reverse .sp-feature-stage { grid-column: auto; grid-row: auto; }
+  .sp-pro { gap: 19px; }
+}
+
+@media (max-width: 360px) {
+  .sp-wrap { width: calc(100% - 36px); }
+}
