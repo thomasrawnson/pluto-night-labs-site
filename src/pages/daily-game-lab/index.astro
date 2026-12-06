@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+
+const games = [
+  ['Distill', 'Words', 'Score as many points as you can from the letter wheel – every word counts, and three come with clues.'],
+  ['Shelf Sort', 'Words', 'Sort 16 jars into four shelves of four that belong together.'],
+  ['Chain Reaction', 'Words', 'Link Start to End with three words from the bank.'],
+  ['Specimen Shelf', 'Logic', 'Fill the shelf with jar sizes.'],
+  ['Anomaly Lab', 'Logic', 'Work out what sets off today’s anomaly, then contain it.'],
+  ['Star Charts Sudoku', 'Logic', 'Fill the chart with the numbers 1 to 9.'],
+];
+---
+
+<BaseLayout
+  title="Daily Game Lab — Six daily puzzles for iPhone"
+  description="Three word games and three logic games, with new puzzles every day. Free, no sign-in, no ads. Coming soon to iPhone from Pluto Night Labs."
+  socialImage="/images/daily-game-lab/social-icon-600.png"
+  socialImageAlt="Daily Game Lab app icon: a white flask with amber liquid on green"
+  socialImageWidth={600}
+  socialImageHeight={600}
+  twitterCard="summary"
+>
+  <section class="dgl shell">
+    <div class="app-id">
+      <img src="/images/daily-game-lab/app-icon-256.png" alt="" width="80" height="80" />
+      <p><strong>Daily Game Lab</strong><span>Daily puzzles · iPhone</span></p>
+    </div>
+    <h1>Six puzzles.<br /><em>Fresh every day.</em></h1>
+    <p class="lede">Three word games and three logic games, with a new puzzle in each one every day. Everyone gets the same puzzles, so you can compare notes. Free, with no sign-in and no ads.</p>
+    <p class="soon">Coming soon to iPhone.</p>
+
+    <h2 class="section-title">Today’s six</h2>
+    <div class="games">
+      {games.map(([name, kind, goal]) => (
+        <article>
+          <p class="kind">{kind}</p>
+          <h3>{name}</h3>
+          <p>{goal}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="trust">
+      <div>
+        <h2>Made by Pluto Night Labs.</h2>
+        <p>Daily Game Lab is made by {site.legalName}, an independent UK software and games studio.</p>
+      </div>
+      <div class="links">
+        <a href="/daily-game-lab/support/">Daily Game Lab Support <span aria-hidden="true">→</span></a>
+        <a href="/daily-game-lab/privacy/">Daily Game Lab Privacy Policy <span aria-hidden="true">→</span></a>
+        <a href="/games/">More games from the studio <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dgl { min-height: 70vh; padding-block: 120px 140px; }
+  .app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
+  .app-id img { width: 80px; height: 80px; border-radius: 18px; }
+  .app-id p { display: flex; flex-direction: column; margin: 0; font-size: 1.1rem; }
+  .app-id span { color: var(--muted); font-size: .95rem; }
+  h1 { margin: 0; font-size: clamp(2.8rem, 7vw, 6rem); line-height: .98; letter-spacing: -.055em; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .lede { max-width: 660px; margin: 26px 0 14px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.65; }
+  .soon { margin: 0; font-weight: 700; }
+  .section-title { margin: 72px 0 20px; font-size: 1.5rem; }
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .games article { padding: 22px; border: 1px solid var(--line); border-radius: 18px; }
+  .games h3 { margin: 4px 0 8px; font-size: 1.2rem; }
+  .games p { margin: 0; color: var(--muted); line-height: 1.6; }
+  .games .kind { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .trust { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .trust > div:first-child { max-width: 520px; }
+  .trust h2 { margin: 0 0 10px; font-size: 1.4rem; }
+  .trust p { margin: 0; color: var(--muted); line-height: 1.7; }
+  .links { display: flex; flex-direction: column; gap: 4px; }
+  .links a { display: inline-block; padding: 10px 0; color: var(--accent); }
+  @media (max-width: 600px) { .dgl { padding-block: 96px 90px; } .section-title { margin-top: 52px; } }
+</style>

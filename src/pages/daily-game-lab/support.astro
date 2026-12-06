@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+
+const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent('Daily Game Lab support')}`;
+const games = [
+  ['Distill', 'Score as many points as you can from the letter wheel – every word counts, and three come with clues. Words have 4 or more letters and always use the centre letter.'],
+  ['Shelf Sort', 'Sort 16 jars into four shelves of four that belong together. Tap one jar, then another, to swap them, before your swaps run out.'],
+  ['Chain Reaction', 'Link Start to End with three words from the bank. Each neighbouring pair of words makes a familiar phrase.'],
+  ['Specimen Shelf', 'Fill the shelf with jar sizes. Each row and column holds each size once, and the pointed end faces the smaller jar.'],
+  ['Anomaly Lab', 'Work out what sets off today’s anomaly, then contain it. Run tests, pick the theory that fits every reading, then file. Filing is final.'],
+  ['Star Charts Sudoku', 'Fill the chart with the numbers 1 to 9: each row, column and 3×3 box holds 1–9 once. Stuck? Hint shows where to look.'],
+];
+---
+
+<BaseLayout
+  title="Daily Game Lab Support | Pluto Night Labs"
+  description="Help with Daily Game Lab: the six daily games, when new puzzles arrive, your progress, and how to contact Pluto Night Labs."
+  socialImage="/images/daily-game-lab/social-icon-600.png"
+  socialImageAlt="Daily Game Lab app icon: a white flask with amber liquid on green"
+  socialImageWidth={600}
+  socialImageHeight={600}
+  twitterCard="summary"
+>
+  <section class="dgl shell">
+    <a class="back" href="/daily-game-lab/">← Daily Game Lab</a>
+    <div class="app-id">
+      <img src="/images/daily-game-lab/app-icon-256.png" alt="" width="64" height="64" />
+      <p><strong>Daily Game Lab</strong><span>Support</span></p>
+    </div>
+    <h1>How can we help?</h1>
+    <p class="lede">Quick answers about the six daily games, plus a direct way to reach Pluto Night Labs.</p>
+    <a class="button" href={mailto}>Email Daily Game Lab support</a>
+    <p class="note">Please do not include passwords or other sensitive information.</p>
+
+    <div class="help">
+      <article>
+        <h2>New puzzles every day</h2>
+        <p>Each game has one new puzzle a day. A new set opens at midnight UK time, and everyone gets the same puzzles that day. You need an internet connection to load and check each day’s puzzles.</p>
+      </article>
+      <article>
+        <h2>Your progress</h2>
+        <p>There is no account to set up. Your progress and settings are stored on your device, so you can leave a puzzle and come back to it the same day. Deleting the app removes them, although a device backup may keep a copy.</p>
+      </article>
+      {games.map(([name, text]) => (
+        <article>
+          <h2>{name}</h2>
+          <p>{text}</p>
+        </article>
+      ))}
+      <article class="wide">
+        <h2>Privacy</h2>
+        <p>No sign-in, no ads and no third-party tracking. The app sends anonymous play statistics to our own server so we can improve the puzzles. Read the full <a href="/daily-game-lab/privacy/">Daily Game Lab Privacy Policy</a>.</p>
+      </article>
+    </div>
+
+    <div class="contact">
+      <div><h2>Still stuck?</h2><p>Tell us which game and day, what you were trying to do and what happened. A screenshot can help, but remove personal details first.</p></div>
+      <a class="button" href={mailto}>{site.supportEmail}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dgl { min-height: 70vh; padding-block: 120px 140px; }
+  .back { display: inline-block; padding: 12px 0; color: var(--muted); }
+  .app-id { display: flex; align-items: center; gap: 14px; margin: 24px 0 28px; }
+  .app-id img { width: 64px; height: 64px; border-radius: 15px; }
+  .app-id p { display: flex; flex-direction: column; margin: 0; }
+  .app-id span { color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.05em; }
+  .lede { max-width: 640px; margin: 22px 0 30px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.65; }
+  .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .note { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+  .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 64px; }
+  .help article { padding: 24px; border: 1px solid var(--line); border-radius: 18px; }
+  .help .wide { grid-column: 1 / -1; }
+  h2 { margin: 0 0 10px; font-size: 1.2rem; }
+  .help p, .contact p { margin: 0; color: var(--muted); line-height: 1.7; }
+  .help a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .contact > div { max-width: 560px; }
+  @media (max-width: 600px) { .dgl { padding-block: 96px 90px; } .help { margin-top: 44px; } }
+</style>
