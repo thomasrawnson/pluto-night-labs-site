@@ -26,7 +26,7 @@ const socials = (Object.entries(site.socials) as Array<[keyof typeof site.social
       <p>Hi, I'm Tom. Pluto Night Labs is one person, one laptop and whatever free hours the day leaves over. I'm based in Cambridgeshire, UK.</p>
       <p>I make strange games and the occasional useful app. Most of the games start as 'what if this was slightly stupid?' and end up with a proper scoring system.</p>
       <p><strong>What I play:</strong> souls-likes, roguelites, and big RPGs like Fallout and The Witcher. I also like anything where a build finally clicks, like Balatro and Vampire Survivors. That's why my games lean towards builds, risk and consequences.</p>
-      <p><strong>What I'm working on:</strong> FERAL (a creature colony roguelite, <a href="/newsletter/?game=feral">playtest list open</a>), Keeper: The Ink is Bleeding (ink-brush yokai tower defence), and making ShelfPick better.</p>
+      <p><strong>What I'm working on:</strong> FERAL (a creature colony roguelite, <a href="/newsletter/?game=feral">playtest list open</a>), The Ink is Bleeding (ink-brush yokai tower defence), and making ShelfPick better.</p>
       <p><strong>How I build:</strong> AI coding tools do a lot of the typing. I do the ideas, the design decisions, the testing, and the deciding what gets cut.</p>
       <p><strong>Say hello:</strong> <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, or find me on {socials.map(([network, url], i) => (<><a href={url} rel="me noopener noreferrer" target="_blank">{socialLabels[network]}</a>{i < socials.length - 2 ? ', ' : i === socials.length - 2 ? ' and ' : ''}</>))}.</p>
     </div>
