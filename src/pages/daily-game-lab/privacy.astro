@@ -27,7 +27,7 @@ import { site } from '../../config';
       <p>Your progress in each day's puzzles and your settings are stored on your device so you can pick up where you left off. Removing the app normally removes this data, although device backups may retain copies.</p>
 
       <h2>Checking your answers</h2>
-      <p>For some games, the app sends your moves (for example a word you try, or the theory you choose in Anomaly Lab) to our own server, which checks them against that day's puzzle. The server keeps this game session for up to 48 hours and then deletes it. It is not linked to you or to the play statistics below.</p>
+      <p>For some games, the app sends your moves (for example a word you try, or the stars you place in Star Battle) to our own server, which checks them against that day's puzzle. The server keeps this game session for up to 48 hours and then deletes it. It is not linked to you or to the play statistics below.</p>
 
       <h2>How we learn which puzzles work</h2>
       <p>When you play, the app tells our own server which puzzle you opened, whether you finished it, how long it took, whether you used a hint, and the kind of mistake made (for example "a word not on today's list", never the word you typed). We use this to make puzzles fairer and more enjoyable.</p>
@@ -35,10 +35,10 @@ import { site } from '../../config';
       <p>We keep it for 13 months, then delete it.</p>
 
       <h2>If you sign in (optional)</h2>
-      <p>You can sign in with Apple from the Groups tab to play with your people. The app asks Apple for no name and no email address, so we never receive them. Apple gives us a code that identifies you only to Daily Game Lab, which we use to recognise you when you sign in again.</p>
+      <p>You can sign in from the Groups tab to play with your people: with Apple on iPhone, or with Google on Android. The app asks Apple for no name and no email address, so we never receive them. Google's sign-in includes your name and email address, but our server ignores them and never stores them. Apple or Google gives us a code that identifies you only to Daily Game Lab, which we use to recognise you when you sign in again.</p>
       <p>When you sign in we hold:</p>
       <ul>
-        <li>your Apple sign-in code, and a token from Apple that we use only to end Sign in with Apple for Daily Game Lab if you delete your account;</li>
+        <li>your Apple or Google sign-in code, and (for Apple only) a token from Apple that we use only to end Sign in with Apple for Daily Game Lab if you delete your account;</li>
         <li>the nickname you choose;</li>
         <li>the groups you create or join, and when you joined;</li>
         <li>your score for each game you finish each day, worked out by our server from your moves, and the time you start each day's Star Charts Sudoku, which the score depends on;</li>
@@ -54,7 +54,7 @@ import { site } from '../../config';
       <p>In the app, go to Settings → Account. <strong>Export my data</strong> gives you a copy of what we hold about your account. <strong>Delete account</strong> deletes your account, nickname, group memberships, invite links and scores straight away, ends Sign in with Apple for Daily Game Lab, and unlinks your play statistics, which then stay anonymous until they are deleted at 13 months. Your games and progress on your device stay. Groups with no members left are deleted. You can also stop using Sign in with Apple for Daily Game Lab in your Apple Account settings.</p>
 
       <h2>Our service providers</h2>
-      <p>Our game server and its storage run on Cloudflare, which delivers the puzzles and processes technical request information, such as your IP address, in order to do so. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. Apple provides Sign in with Apple, handles App Store downloads and any crash reports it makes available to developers; see <a href="https://www.apple.com/uk/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>. We look at crash reports only to fix faults.</p>
+      <p>Our game server and its storage run on Cloudflare, which delivers the puzzles and processes technical request information, such as your IP address, in order to do so. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. Apple provides Sign in with Apple, handles App Store downloads and any crash reports it makes available to developers; see <a href="https://www.apple.com/uk/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>. On Android, Google provides Sign in with Google, handles Google Play downloads and any crash reports it makes available to developers; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. We look at crash reports only to fix faults.</p>
 
       <h2>If you contact us</h2>
       <p>If you email us, we receive your email address and the information you include. We use this to respond to and manage your enquiry, including reasonable follow-up. Please do not send payment-card details or sensitive information. We rely on legitimate interests in responding to enquiries and keeping a limited support record, and you can object by contacting us. We keep ordinary support correspondence for up to 12 months after the last relevant interaction, unless an active dispute or legal obligation requires longer.</p>
