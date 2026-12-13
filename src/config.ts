@@ -32,7 +32,7 @@ export const site = {
   },
   socials: {
     youtube: 'https://www.youtube.com/channel/UCqbOm23LuiflAPcM1Nzy7pw',
-    x: '',
+    x: 'https://x.com/PlutoNightLabs',
     instagram: 'https://www.instagram.com/plutonightlabs/',
     tiktok: 'https://www.tiktok.com/@plutonightlabs',
     github: '',
