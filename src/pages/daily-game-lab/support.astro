@@ -8,8 +8,8 @@ const games = [
   ['Shelf Sort', 'Sort 16 jars into four shelves of four that belong together. Tap one jar, then another, to swap them, before your swaps run out.'],
   ['Chain Reaction', 'Link Start to End with three words from the bank. Each neighbouring pair of words makes a familiar phrase.'],
   ['Specimen Shelf', 'Fill the shelf with jar sizes. Each row and column holds each size once, and the pointed end faces the smaller jar.'],
-  ['Anomaly Lab', 'Work out what sets off today’s anomaly, then contain it. Run tests, pick the theory that fits every reading, then file. Filing is final.'],
   ['Star Charts Sudoku', 'Fill the chart with the numbers 1 to 9: each row, column and 3×3 box holds 1–9 once. Stuck? Hint shows where to look.'],
+  ['Star Battle', 'Put one star in every row, every column and every outlined region. Stars may not touch, not even at a corner.'],
 ];
 ---
 
@@ -40,7 +40,11 @@ const games = [
       </article>
       <article>
         <h2>Your progress</h2>
-        <p>There is no account to set up. Your progress and settings are stored on your device, so you can leave a puzzle and come back to it the same day. Deleting the app removes them, although a device backup may keep a copy.</p>
+        <p>You can play as a guest. Your progress and settings are stored on your device, so you can leave a puzzle and come back to it the same day. Deleting the app removes them, although a device backup may keep a copy.</p>
+      </article>
+      <article>
+        <h2>Groups and your account</h2>
+        <p>Sign in from the Groups tab, with Apple on iPhone or with Google on Android, to make private groups, compare daily scores and keep a group streak. To export or delete your account, go to Settings → Account in the app. Deleting the app does not delete your account.</p>
       </article>
       {games.map(([name, text]) => (
         <article>
@@ -50,7 +54,7 @@ const games = [
       ))}
       <article class="wide">
         <h2>Privacy</h2>
-        <p>No sign-in, no ads and no third-party tracking. The app sends anonymous play statistics to our own server so we can improve the puzzles. Read the full <a href="/daily-game-lab/privacy/">Daily Game Lab Privacy Policy</a>.</p>
+        <p>Signing in is optional. No ads and no third-party tracking. The app sends anonymous play statistics to our own server so we can improve the puzzles. Read the full <a href="/daily-game-lab/privacy/">Daily Game Lab Privacy Policy</a>.</p>
       </article>
     </div>
 
