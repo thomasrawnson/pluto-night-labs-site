@@ -1,23 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/shelfpick-landing.css';
+import { defaultShots, featureShots, storeImage, STORE_WIDTH, STORE_HEIGHT } from '../../data/shelfpick-store';
 
 const title = 'ShelfPick — Find the right board game for tonight';
 const description = 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free on the App Store for iPhone.';
 const storeUrl = 'https://apps.apple.com/gb/app/id6833957995';
-const imagePath = '/images/shelfpick/landing/';
 
-const voteSteps = [
-  { label: 'Make a shortlist', image: 'shortlist', height: 1218, alt: 'Three shortlisted board games with their covers and the option to open phone voting.' },
-  { label: 'Share the link', image: 'invite', height: 1218, alt: 'The host’s invite screen with a sample QR code, a Copy button and a count of guests who’ve voted.' },
-  { label: 'See what wins', image: 'vote-results', height: 1218, alt: 'The host’s results show two votes for Clockwork Market, the winning game.' },
-];
-
-const features = [
-  { title: 'See your whole shelf.', text: 'Import your BoardGameGeek collection.', image: 'shelf', artwork: 'board-game-boxes', artworkHeight: 585, alt: 'The ShelfPick Shelf as a compact list of owned games with covers, player counts and play counts.' },
-  { title: 'Remember who won.', text: 'Log scores and winners, even offline.', image: 'plays', artwork: 'score-table', artworkHeight: 780, alt: 'Play history with games, players, winners and a Rematch button.' },
-  { title: 'Share your game-night recap.', image: 'monthly-recap', artwork: 'recap-table', artworkHeight: 780, alt: 'A ShelfPick recap with a cover collage, play totals and sharing options.' },
-];
+const hero = defaultShots[0];
+const gallery = defaultShots.slice(1);
 ---
 
 <BaseLayout
@@ -47,60 +38,45 @@ const features = [
           </div>
         </div>
         <div class="sp-hero-stage">
-          <img class="sp-tabletop" src={`${imagePath}game-night-table.webp`}
-            srcset={`${imagePath}game-night-table-small.webp 560w, ${imagePath}game-night-table.webp 1080w`}
-            sizes="(max-width: 650px) 100vw, 640px"
-            width="1080" height="1080" alt="" decoding="async" />
-          <div class="sp-phone sp-hero-secondary" aria-hidden="true">
-            <img src={`${imagePath}shelf.webp`} width="640" height="1391" alt="" decoding="async" />
-          </div>
-          <div class="sp-phone sp-hero-primary">
-            <img src={`${imagePath}tonights-pick.webp`}
-              srcset={`${imagePath}tonights-pick-small.webp 400w, ${imagePath}tonights-pick.webp 640w`}
-              sizes="(max-width: 650px) 56vw, 274px"
-              width="640" height="1391" alt="ShelfPick Tonight’s pick recommends Clockwork Market and explains why it suits the group."
-              fetchpriority="high" decoding="async" />
-          </div>
+          <img class="sp-store-shot" src={storeImage(hero.name)} width={STORE_WIDTH} height={STORE_HEIGHT}
+            alt={hero.alt} fetchpriority="high" decoding="async" />
         </div>
       </div>
     </section>
 
-    <section class="sp-wrap sp-vote" aria-labelledby="sp-vote-title">
-      <div class="sp-vote-intro">
-        <h2 id="sp-vote-title">Let your friends decide.</h2>
-        <p>Friends vote by link. No app or account needed.</p>
-      </div>
-      <ol class="sp-vote-steps">
-        {voteSteps.map((step) => (
+    <section class="sp-wrap sp-screens" aria-labelledby="sp-screens-title">
+      <h2 id="sp-screens-title">Everything for game night.</h2>
+      <ol class="sp-shot-grid" aria-label="ShelfPick screens" tabindex="0">
+        {gallery.map((shot) => (
           <li>
-            <div class="sp-step-label">{step.label}</div>
-            <div class="sp-phone">
-              <img src={`${imagePath}${step.image}.webp`} alt={step.alt} width="560" height={step.height} loading="lazy" decoding="async" />
-            </div>
+            <img src={storeImage(shot.name)} width={STORE_WIDTH} height={STORE_HEIGHT} alt={shot.alt} loading="lazy" decoding="async" />
           </li>
         ))}
       </ol>
-      <p class="sp-caption">Sample games, covers and votes.</p>
+      <p class="sp-caption">Store graphics with sample games, players and plays.</p>
     </section>
 
     <div class="sp-experience">
-      <div class="sp-wrap">
-        {features.map((feature, index) => (
-          <section class:list={['sp-feature', index % 2 === 1 && 'sp-feature-reverse']} aria-labelledby={`sp-feature-${feature.image}`}>
-            <div class="sp-feature-copy">
-              <h2 id={`sp-feature-${feature.image}`}>{feature.title}</h2>
-              {feature.text && <p>{feature.text}</p>}
-            </div>
-            <div class={`sp-feature-stage sp-stage-${feature.image}`}>
-              <img class="sp-stage-art" src={`${imagePath}${feature.artwork}.webp`}
-                width="1040" height={feature.artworkHeight} alt="" loading="lazy" decoding="async" />
-              <div class="sp-phone">
-                <img src={`${imagePath}${feature.image}.webp`} alt={feature.alt} width="640" height="1391" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
+      <section class="sp-wrap sp-features" aria-labelledby="sp-features-title">
+        <h2 id="sp-features-title">Three ways in.</h2>
+        <ul class="sp-feature-cards">
+          <li>
+            <img src={storeImage(featureShots.groupVote.name)} width={STORE_WIDTH} height={STORE_HEIGHT} alt={featureShots.groupVote.alt} loading="lazy" decoding="async" />
+            <h3>Group vote</h3>
+            <p>Friends vote on their own phones from a link or QR code.</p>
+          </li>
+          <li>
+            <img src={storeImage(featureShots.scoreTracker.name)} width={STORE_WIDTH} height={STORE_HEIGHT} alt={featureShots.scoreTracker.alt} loading="lazy" decoding="async" />
+            <h3>Score tracker</h3>
+            <p>Log plays, scores and winners, even offline.</p>
+          </li>
+          <li>
+            <img src={storeImage(featureShots.yearInReview.name)} width={STORE_WIDTH} height={STORE_HEIGHT} alt={featureShots.yearInReview.alt} loading="lazy" decoding="async" />
+            <h3>Year in review</h3>
+            <p>Turn your plays into a recap card you can share.</p>
+          </li>
+        </ul>
+      </section>
     </div>
 
     <section class="sp-wrap sp-pro" aria-labelledby="sp-pro-title">

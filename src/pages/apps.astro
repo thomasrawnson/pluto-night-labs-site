@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { storeImage } from '../data/shelfpick-store';
 
 type Link = { label: string; href: string; external?: boolean };
 type App = { name: string; status: string; platform: string; price: string; line: string; image: string; alt: string; links: Link[] };
@@ -7,8 +8,8 @@ const apps: App[] = [
   {
     name: 'ShelfPick', status: 'Available now', platform: 'iOS', price: 'free, optional pro',
     line: 'Discover your next favourite board game.',
-    image: '/images/shelfpick/screenshots/tonight.png',
-    alt: "ShelfPick's Tonight screen asking 'What should we play?', with player count and complexity choices and a Find a game button.",
+    image: storeImage('default/01-pick'),
+    alt: "ShelfPick store graphic: Pick tonight's board game in seconds, with a Tonight's pick screen showing a recommended game and why it fits.",
     links: [
       { label: 'Explore app →', href: '/shelfpick/' },
       { label: 'App Store ↗', href: 'https://apps.apple.com/gb/app/id6833957995', external: true },

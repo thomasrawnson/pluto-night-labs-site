@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { storeImage, defaultShots, STORE_WIDTH, STORE_HEIGHT } from '../data/shelfpick-store';
 
 const products = [
   {
@@ -10,7 +11,7 @@ const products = [
     description: 'Bring your board games together, discover what fits your group and make choosing what to play the easy part of the evening.',
     href: '/shelfpick/',
     action: 'Explore ShelfPick',
-    screenshots: [{ src: '/images/shelfpick/screenshots/tonight.png', alt: 'ShelfPick Tonight screen with Find a game and Start a group vote buttons', width: 736, height: 1600 }, { src: '/images/shelfpick/screenshots/shelf.png', alt: 'ShelfPick Shelf showing a grid of game covers with play counts', width: 736, height: 1600 }],
+    screenshots: [{ src: storeImage('default/01-pick'), alt: defaultShots[0].alt, width: STORE_WIDTH, height: STORE_HEIGHT }, { src: storeImage('default/04-shelf'), alt: defaultShots[3].alt, width: STORE_WIDTH, height: STORE_HEIGHT }],
   },
   {
     number: '02',

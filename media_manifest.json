@@ -68,5 +68,275 @@
     "relative_path": "public/images/games/tiny-heist-planner/featured.webp",
     "size_bytes": 12632,
     "sha256": "71cf3c7a89a910eff23b3c2e79a877f74d717560eb523a2446d66f34d923f0aa"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-01-pick",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/01-pick.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/01-pick; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/01-pick.webp",
+    "size_bytes": 29680,
+    "sha256": "95431c5013de9acd3f31c2f04e2af79cc3e13d87809c33132ae13c9efec26fa5"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-02-group-vote",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/02-group-vote.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/02-group-vote; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/02-group-vote.webp",
+    "size_bytes": 48298,
+    "sha256": "9116c6747300d2c04e1957f14910cd4afd6461e3f73200fd2ee5ffceae0a4274"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-03-plays",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/03-plays.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/03-plays; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/03-plays.webp",
+    "size_bytes": 45128,
+    "sha256": "610f7fb91463285cf90db304b4494159dfa05c55efe72b511e2081defd93f5db"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-04-shelf",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/04-shelf.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/04-shelf; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/04-shelf.webp",
+    "size_bytes": 39430,
+    "sha256": "5ada94374f6e6de922a6a53e2303377ee80d6e47730b5f1d8bd2b9149cbe1efe"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-05-stats",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/05-stats.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/05-stats; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/05-stats.webp",
+    "size_bytes": 37348,
+    "sha256": "0983db5d8ceca9cd77cf6f39488d5b4566d1c0dee161a321978b8b8ffd72ba76"
+  },
+  {
+    "slug": "shelfpick-store-fictional-default-06-discover",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/default/06-discover.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), default/06-discover; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/default/06-discover.webp",
+    "size_bytes": 38720,
+    "sha256": "3c53e6baa6c7ed401a6f42b8476db7eb20adba190064f28b2a9eff3438c0b97c"
+  },
+  {
+    "slug": "shelfpick-store-fictional-group-vote-01-shortlist",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/group-vote/01-shortlist.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), group-vote/01-shortlist; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/group-vote/01-shortlist.webp",
+    "size_bytes": 28794,
+    "sha256": "e7faba4de9869027b190658c8204d0830006e82a0aa2d8f7798911f9b0ff332b"
+  },
+  {
+    "slug": "shelfpick-store-fictional-group-vote-02-friends-vote",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/group-vote/02-friends-vote.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), group-vote/02-friends-vote; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/group-vote/02-friends-vote.webp",
+    "size_bytes": 49324,
+    "sha256": "8ec0698bfa088ce606b5c48b7ef1033aadb4a3a422d66193234cea01f76b82b3"
+  },
+  {
+    "slug": "shelfpick-store-fictional-group-vote-03-your-games",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/group-vote/03-your-games.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), group-vote/03-your-games; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/group-vote/03-your-games.webp",
+    "size_bytes": 28836,
+    "sha256": "aa89a98bac1cb41cc2df872ef2adf6950a076b7b0d0a7adc811ad00c1849a335"
+  },
+  {
+    "slug": "shelfpick-store-fictional-score-tracker-01-log",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/score-tracker/01-log.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), score-tracker/01-log; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/score-tracker/01-log.webp",
+    "size_bytes": 44940,
+    "sha256": "a52a95d8c3bcc1763df97a1174bac8903401d76938e9e1286a111630a7ad3c05"
+  },
+  {
+    "slug": "shelfpick-store-fictional-score-tracker-02-scores",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/score-tracker/02-scores.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), score-tracker/02-scores; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/score-tracker/02-scores.webp",
+    "size_bytes": 29706,
+    "sha256": "3441c2685cf0740f9c38a669a1a4e5d953d2e33b0bc2251617d06962da5db4ae"
+  },
+  {
+    "slug": "shelfpick-store-fictional-score-tracker-03-offline",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/score-tracker/03-offline.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), score-tracker/03-offline; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/score-tracker/03-offline.webp",
+    "size_bytes": 36204,
+    "sha256": "3865f0967e9367f58b990c4b05d4d164d006191eb0d566c733213d2a9c224bf1"
+  },
+  {
+    "slug": "shelfpick-store-fictional-year-in-review-01-recap",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/year-in-review/01-recap.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), year-in-review/01-recap; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/year-in-review/01-recap.webp",
+    "size_bytes": 22094,
+    "sha256": "18850f4e3ad3f3c302bb5e4312f99fd587748db88eda47bdbba67c07d6d18bd4"
+  },
+  {
+    "slug": "shelfpick-store-fictional-year-in-review-02-stats",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/year-in-review/02-stats.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), year-in-review/02-stats; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/year-in-review/02-stats.webp",
+    "size_bytes": 37662,
+    "sha256": "a48f38bdcc8e38cfcbaf13bfd09a314223b10cd7b986b0ec0657bef4903bfe2e"
+  },
+  {
+    "slug": "shelfpick-store-fictional-year-in-review-03-share",
+    "src": "apps/shelfpick/docs/screenshots/app-store-next/year-in-review/03-share.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (fictional covers), year-in-review/03-share; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/fictional/year-in-review/03-share.webp",
+    "size_bytes": 32810,
+    "sha256": "0f23eec697336d5f649baf914b4563147097b80411b89094c05607152b72c1bc"
+  },
+  {
+    "slug": "shelfpick-store-real-default-01-pick",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/01-pick.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/01-pick; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/01-pick.webp",
+    "size_bytes": 39772,
+    "sha256": "ecef3e3a97540f3d65acb39596ea43a0de1d10191854c76c410bcedca52768fc"
+  },
+  {
+    "slug": "shelfpick-store-real-default-02-group-vote",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/02-group-vote.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/02-group-vote; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/02-group-vote.webp",
+    "size_bytes": 48296,
+    "sha256": "3b976e97827b353ff375f815609ada071560d17be13f9ac7370ca7ea6d86218c"
+  },
+  {
+    "slug": "shelfpick-store-real-default-03-plays",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/03-plays.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/03-plays; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/03-plays.webp",
+    "size_bytes": 45480,
+    "sha256": "0d83615e9460d9fc4037d9e48ee5bf96dc372f04ebbd6c72afe061a746cfd331"
+  },
+  {
+    "slug": "shelfpick-store-real-default-04-shelf",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/04-shelf.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/04-shelf; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/04-shelf.webp",
+    "size_bytes": 84398,
+    "sha256": "890cd5f83300b958e1112d7b89dfbb50a98026c8e10dbcffa6467807cc70916d"
+  },
+  {
+    "slug": "shelfpick-store-real-default-05-stats",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/05-stats.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/05-stats; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/05-stats.webp",
+    "size_bytes": 36576,
+    "sha256": "8a5a5b7f10fe619052340e9bf77c25b7700e240ddd377735930c4b85f4f85dca"
+  },
+  {
+    "slug": "shelfpick-store-real-default-06-discover",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/default/06-discover.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), default/06-discover; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/default/06-discover.webp",
+    "size_bytes": 68580,
+    "sha256": "8b346191e330e6a8e4c2f56064ce1c9679ae4803fe7cbd4b86df15ab804a6123"
+  },
+  {
+    "slug": "shelfpick-store-real-group-vote-01-shortlist",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/group-vote/01-shortlist.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), group-vote/01-shortlist; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/group-vote/01-shortlist.webp",
+    "size_bytes": 29850,
+    "sha256": "868411ac9985e66975b3ad3cb357f6b36833e60a4d50022267e8e7927c8b55c6"
+  },
+  {
+    "slug": "shelfpick-store-real-group-vote-02-friends-vote",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/group-vote/02-friends-vote.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), group-vote/02-friends-vote; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/group-vote/02-friends-vote.webp",
+    "size_bytes": 49352,
+    "sha256": "7a8b1a200c7d951320355311d459a1546d4a8efa6f318056fb21bda763e262f6"
+  },
+  {
+    "slug": "shelfpick-store-real-group-vote-03-your-games",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/group-vote/03-your-games.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), group-vote/03-your-games; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/group-vote/03-your-games.webp",
+    "size_bytes": 38298,
+    "sha256": "40b577c7061b48ebef7c320505453142ce5991e07a571bcf16e4471304beabaf"
+  },
+  {
+    "slug": "shelfpick-store-real-score-tracker-01-log",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/score-tracker/01-log.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), score-tracker/01-log; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/score-tracker/01-log.webp",
+    "size_bytes": 45286,
+    "sha256": "bdad5e0f36c5b19130c4a06160e4aeb057127a27f329a318325371d5d2cc96b9"
+  },
+  {
+    "slug": "shelfpick-store-real-score-tracker-02-scores",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/score-tracker/02-scores.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), score-tracker/02-scores; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/score-tracker/02-scores.webp",
+    "size_bytes": 29392,
+    "sha256": "4bc9cf8537859104073da40802d0d2784a2747d734594e2f54fe5d2c91fe4f0b"
+  },
+  {
+    "slug": "shelfpick-store-real-score-tracker-03-offline",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/score-tracker/03-offline.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), score-tracker/03-offline; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/score-tracker/03-offline.webp",
+    "size_bytes": 38632,
+    "sha256": "7b235a2a870d1d444dd8b4f2be02ee349e6df19125199ea181b33deebb367863"
+  },
+  {
+    "slug": "shelfpick-store-real-year-in-review-01-recap",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/year-in-review/01-recap.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), year-in-review/01-recap; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/year-in-review/01-recap.webp",
+    "size_bytes": 22094,
+    "sha256": "18850f4e3ad3f3c302bb5e4312f99fd587748db88eda47bdbba67c07d6d18bd4"
+  },
+  {
+    "slug": "shelfpick-store-real-year-in-review-02-stats",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/year-in-review/02-stats.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), year-in-review/02-stats; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/year-in-review/02-stats.webp",
+    "size_bytes": 36958,
+    "sha256": "5ff7d3c36f83712769ff6d6f5df4d76a9ec1a91a3f5b1ab1b5699ea82b0d7320"
+  },
+  {
+    "slug": "shelfpick-store-real-year-in-review-03-share",
+    "src": "apps/shelfpick/docs/screenshots/app-store-covers/year-in-review/03-share.png",
+    "crop": null,
+    "purpose": "ShelfPick captioned store graphic (real covers), year-in-review/03-share; resized 1206x2622 to 600x1305 WebP, browser-rendered not a device capture",
+    "relative_path": "public/images/shelfpick/store/real/year-in-review/03-share.webp",
+    "size_bytes": 32262,
+    "sha256": "6908d161c567263d1cad73fb18151d790679a0d771e50536ca93575e943b79d0"
   }
 ]

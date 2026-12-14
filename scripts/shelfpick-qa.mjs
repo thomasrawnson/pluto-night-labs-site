@@ -139,18 +139,16 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
     if (await page.getByRole('link', { name: 'Download on the App Store' }).count() !== 2) failures.push(`${name}: download links need clear accessible names`);
     if (await page.locator('.sp-platform', { hasText: 'Android coming soon' }).count() !== 2) failures.push(`${name}: Android status missing`);
 
-    const primaryPhone = page.locator('.sp-hero-primary img');
-    if (await primaryPhone.getAttribute('src') !== '/images/shelfpick/landing/tonights-pick.webp') failures.push(`${name}: the Picker result must lead the hero`);
+    const primaryPhone = page.locator('.sp-hero-stage img');
+    if (!/^\/images\/shelfpick\/store\/(real|fictional)\/default\/01-pick\.webp$/.test(await primaryPhone.getAttribute('src') ?? '')) failures.push(`${name}: the Picker result must lead the hero`);
     const download = await storeLinks.first().boundingBox();
     const phone = await primaryPhone.boundingBox();
     if (!download || download.y + download.height > viewport.height || !phone || phone.y >= viewport.height) {
       failures.push(`${name}: download button and start of the Picker preview must fit in the first view`);
     }
 
-    const steps = await page.locator('.sp-vote-steps li').allTextContents();
-    if (steps.map(step => step.trim()).join('|') !== 'Make a shortlist|Share the link|See what wins') failures.push(`${name}: voting sequence is incomplete or out of order`);
-    if (await page.locator('.sp-vote-steps img[alt]:not([alt=""])').count() !== 3 ||
-        await page.locator('.sp-feature img[alt]:not([alt=""])').count() !== 3) failures.push(`${name}: product showcases need three described screens each`);
+    if (await page.locator('.sp-shot-grid img[alt]:not([alt=""])').count() !== 5 ||
+        await page.locator('.sp-feature-cards img[alt]:not([alt=""])').count() !== 3) failures.push(`${name}: store graphics need five gallery and three feature screens, all described`);
     for (const link of ['support', 'privacy', 'terms']) {
       if (await page.locator(`.sp-resources a[href="/shelfpick/${link}/"]`).count() !== 1) failures.push(`${name}: ShelfPick ${link} link missing`);
     }
@@ -233,9 +231,9 @@ await linkPage.goto(`${baseURL}/software/`, { waitUntil: 'networkidle' });
 if (!await linkPage.locator('a[href="/shelfpick/"]').count()) failures.push('/software/: ShelfPick does not link to the approved route');
 
 const brokenPage = await linkContext.newPage();
-await brokenPage.route('**/images/shelfpick/landing/tonights-pick*.webp', route => route.abort());
+await brokenPage.route('**/images/shelfpick/store/*/default/01-pick.webp', route => route.abort());
 await brokenPage.goto(`${baseURL}/shelfpick/`, { waitUntil: 'networkidle' });
-const fallback = await brokenPage.locator('.sp-hero-primary img').evaluate(image => {
+const fallback = await brokenPage.locator('.sp-hero-stage img').evaluate(image => {
   const rect = image.getBoundingClientRect();
   return { complete: image.complete, naturalWidth: image.naturalWidth, width: rect.width, height: rect.height, alt: image.alt };
 });
