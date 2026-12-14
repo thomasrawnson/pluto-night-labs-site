@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Ripple Links — A calm puzzle about waking a pond';
+const description = 'Tap a stone, watch the ripple travel, wake every flower. Forty-five hand-made ponds, solved by reasoning, not luck. No timers, no lives. Free on the App Store for iPhone.';
+const storeUrl = 'https://apps.apple.com/gb/app/id6832125732';
+const img = (n: string) => `/images/ripple-links/store/${n}.webp`;
+
+const shots = [
+  { n: '01-map', alt: 'Restore the pond, one bloom at a time: the Pond restoration map shows a trail of open pink flowers and locked buds still to come.' },
+  { n: '02-pond-4-coaching', alt: 'One tap, one gentle ripple: Pond 4 shows three stones above four closed buds, joined by curving links.' },
+  { n: '03-preview-route', alt: 'See where the ripple will travel: a previewed stone lights its links, outlines the flowers it will wake and marks the ones it will miss with a cross.' },
+  { n: '04-bloom-win', alt: 'Quietly, in bloom: every flower on Pond 4 is awake and a Next pond button appears.' },
+  { n: '05-restored-chapter', alt: 'Watch each pond come back to life: the Morning Pond chapter, with all seven flowers in bloom.' },
+  { n: '06-moonlit-pond', alt: 'New ponds under the moon: a Moonlit pond in indigo light, with a flower that needs two waves.' },
+];
+const moon = [
+  { n: '07-moonlit-preview', alt: 'Think it through, then tap: a Moonlit pond with a wave previewed along a long link.' },
+  { n: '08-moonlit-win', alt: 'The water settles: Pond 31 with every flower awake.' },
+  { n: '10-moonlit-verse', alt: 'Nothing here is lost: the Moonlit Pond verse on a dark, moonlit lake.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  socialImage="/images/games/ripple-links/showcase.webp"
+  socialImageAlt="Three Ripple Links screens: Pond 4, the pond restoration map and a Moonlit pond."
+  socialImageWidth={1600}
+  socialImageHeight={1000}
+>
+  <div class="ripple-page">
+    <section class="rl-hero shell">
+      <div class="rl-copy">
+        <p class="eyebrow">Pluto Night Labs / Ripple Links</p>
+        <h1>Wake the pond,<br /><em>one ripple at a time.</em></h1>
+        <p class="rl-lede">Tap a stone, watch the ripple travel along the links, and wake every flower. Forty-five hand-made ponds, each solved by reasoning, not luck. No timers, no lives.</p>
+        <p><a class="button button-primary" href={storeUrl}>Get Ripple Links on the App Store <span aria-hidden="true">→</span></a></p>
+        <p class="rl-note">Free for iPhone. Occasional ads between ponds; a one-off Remove Ads purchase is available. No account.</p>
+      </div>
+      <img class="rl-hero-shot" src={img('01-map')} width="600" height="1305" alt={shots[0].alt} fetchpriority="high" decoding="async" />
+    </section>
+
+    <section class="rl-section shell" aria-labelledby="rl-play">
+      <h2 id="rl-play">How it plays.</h2>
+      <ol class="rl-grid" aria-label="Ripple Links screens">
+        {shots.slice(1).map((s) => (
+          <li><img src={img(s.n)} width="600" height="1305" alt={s.alt} loading="lazy" decoding="async" /></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="rl-section shell" aria-labelledby="rl-moon">
+      <h2 id="rl-moon">Then the moon comes out.</h2>
+      <ol class="rl-grid rl-grid-3" aria-label="Moonlit ponds">
+        {moon.map((s) => (
+          <li><img src={img(s.n)} width="600" height="1305" alt={s.alt} loading="lazy" decoding="async" /></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="rl-close shell">
+      <h2>A quiet minute, whenever you want one.</h2>
+      <p><a class="button button-primary" href={storeUrl}>Get Ripple Links on the App Store <span aria-hidden="true">→</span></a></p>
+      <nav class="rl-links" aria-label="Ripple Links resources">
+        <a href="/ripple-links/support/">Support</a>
+        <a href="/ripple-links/privacy/">Privacy Policy</a>
+      </nav>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .ripple-page { padding-block: clamp(2rem, 5vw, 4rem); }
+  .rl-hero { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr; }
+  .rl-lede { font-size: 1.15rem; max-width: 34rem; }
+  .rl-note { opacity: 0.75; font-size: 0.9rem; max-width: 34rem; }
+  .rl-hero-shot { width: min(100%, 320px); height: auto; justify-self: center; border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 20, 40, 0.45); }
+  .rl-section { margin-top: clamp(3rem, 7vw, 5rem); }
+  .rl-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); }
+  .rl-grid li { margin: 0; }
+  .rl-grid img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 20, 40, 0.4); }
+  .rl-close { margin-top: clamp(3rem, 7vw, 5rem); text-align: center; }
+  .rl-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; }
+  @media (min-width: 720px) {
+    .rl-hero { grid-template-columns: 1.2fr 1fr; }
+    .rl-grid { grid-template-columns: repeat(5, 1fr); }
+    .rl-grid-3 { grid-template-columns: repeat(3, 1fr); max-width: 52rem; margin-inline: auto; }
+  }
+</style>
