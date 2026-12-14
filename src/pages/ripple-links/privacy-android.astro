@@ -1,0 +1,77 @@
+---
+// Android privacy page for Ripple Links 1.2.2 (RIPPLE-ANDROID-01). Ported from ripple-links site-drafts/ripple-links/privacy-android.html.
+// Matches the Android build: no INTERNET permission, no ads, no purchases, no analytics. NOT DEPLOYED: owner approval needed.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+---
+
+<BaseLayout title="Ripple Links for Android — Privacy Policy" description="How Ripple Links for Android handles your data: no accounts, no ads, no purchases, no analytics and no internet permission.">
+  <section class="privacy shell">
+    <p class="eyebrow">Ripple Links · Android · Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="lede">How Pluto Night Labs Ltd handles information relating to <em>Ripple Links</em> on Android.</p>
+    <p class="updated">Last updated: 14 December 2026</p>
+
+    <div class="summary">
+      <p><strong>In short:</strong></p>
+      <ul>
+        <li>Ripple Links for Android has no accounts, no ads, no purchases and no analytics.</li>
+        <li>Your progress and settings stay on your phone. The app does not have permission to use the internet, so it cannot send them anywhere.</li>
+        <li>We do not collect, store or share any personal information about you.</li>
+      </ul>
+    </div>
+
+    <div class="privacy-copy">
+      <p>This page covers the Android version. The <a href="/ripple-links/privacy/">iPhone version</a> has its own policy, because it works differently.</p>
+
+      <h2>Who we are</h2>
+      <p>Ripple Links is made by Pluto Night Labs Ltd (company number 17485329), registered in England and Wales at 128 City Road, London EC1V 2NX, United Kingdom. For anything about this policy or your data, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
+
+      <h2>What stays on your device</h2>
+      <p>The game saves which ponds you have restored and your Music, Sounds and Haptics settings in the app's own storage on your phone. We do not receive this information. Deleting the app deletes it. Android's automatic app backup is switched off for Ripple Links, so this data is not copied to your Google account by the app.</p>
+      <p>Ripple Links has no sign-in, no account, no leaderboards, no advertising and no analytics or crash-reporting service of our own. You can play offline.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>Vibrate</strong>, used only for the optional haptic feedback. You can turn Haptics off in Settings.</li>
+      </ul>
+      <p>The app does not request internet, location, contacts, camera, microphone, storage or advertising-ID permissions.</p>
+
+      <h2>Google Play</h2>
+      <p>You install and update the game through Google Play, which handles that under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. If the game asks you for a rating, it uses Google Play's in-app review prompt. Google Play, not the game, shows that prompt and handles anything you choose to submit. We only learn about a review if you post it publicly on the Play Store.</p>
+
+      <h2>Advertising and purchases</h2>
+      <p>The Android version contains no ads and no in-app purchases.</p>
+
+      <h2>Children</h2>
+      <p>Ripple Links is a general-audience puzzle game and is not directed at children. It collects no personal information from anyone.</p>
+
+      <h2>Your rights</h2>
+      <p>Because we hold no personal data about you, there is nothing for us to access, correct or delete. If you believe we hold data about you, contact us and we will check. In the UK you can also complain to the Information Commissioner's Office: <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
+
+      <h2>Changes</h2>
+      <p>If the game changes how it handles data, we will update this page and the date above before the update reaches Google Play.</p>
+
+      <h2>Contact</h2>
+      <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy { min-height: 70vh; padding-block: 130px 150px; }
+  h1 { margin: 0; max-width: 880px; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.055em; }
+  .lede { max-width: 720px; margin: 30px 0 12px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.65; }
+  .updated { margin: 0 0 56px; color: var(--dim); font-size: .86rem; }
+  .summary { max-width: 750px; margin-bottom: 56px; padding: 22px 26px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+  .summary p { margin: 0 0 10px; }
+  .privacy-copy { max-width: 750px; padding-top: 46px; border-top: 1px solid var(--line); }
+  h2 { margin: 38px 0 12px; font-size: 1.25rem; line-height: 1.35; }
+  h2:first-child { margin-top: 0; }
+  .privacy-copy p, .privacy li { color: var(--muted); line-height: 1.8; }
+  .privacy ul { margin: 0 0 1em; padding-left: 1.3rem; }
+  .privacy li + li { margin-top: 6px; }
+  .privacy strong { color: var(--text); }
+  .privacy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .privacy { padding-block: 105px 90px; } .updated, .summary { margin-bottom: 40px; } .summary { padding: 18px; } }
+</style>
