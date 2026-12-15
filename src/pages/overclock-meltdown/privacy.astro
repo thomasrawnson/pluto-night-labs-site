@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+---
+
+<BaseLayout title="Overclock & Meltdown — Privacy Policy" description="Overclock & Meltdown collects no personal data. How Pluto Night Labs handles TestFlight feedback, crash reports, support messages and website visits.">
+  <section class="privacy shell">
+    <p class="eyebrow">Overclock &amp; Meltdown · Privacy</p>
+    <h1>No data leaves the core.</h1>
+    <p class="lede">How Pluto Night Labs Ltd handles information relating to <em>Overclock &amp; Meltdown</em>.</p>
+    <div class="privacy-copy">
+      <h2>Who we are</h2>
+      <p>Pluto Night Labs Ltd (company number 17485329) is registered in England and Wales at 128 City Road, London EC1V 2NX, United Kingdom. For support or privacy questions, contact <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
+
+      <h2>What the game collects</h2>
+      <p>Nothing. The game has no accounts, no ads, no purchases, no analytics and no network connection of its own. Each run is played on your device and is not saved; we do not receive any information about how you play. The game is designed for a general audience and is not directed at children.</p>
+
+      <h2>TestFlight testing</h2>
+      <p>While the game is in testing, Apple distributes it through TestFlight. If you join the test, Apple shares with us the name and email address you use for TestFlight, which builds you installed, and any feedback, screenshots or crash reports you choose to send. We use this only to run the test and fix problems, and delete it when the test ends or within 12 months, whichever is sooner. Apple's handling is described in <a href="https://www.apple.com/uk/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>.</p>
+
+      <h2>Crash reports</h2>
+      <p>We may examine crash reports and aggregate diagnostics that Apple makes available through its developer tools when you have agreed to share them with app developers. These can contain technical details such as the app version, device and operating-system information. We use them only to investigate faults.</p>
+
+      <h2>If you contact us</h2>
+      <p>If you email us, we receive your email address and the information you include. We use this to respond to and manage your enquiry. Please do not send payment-card details or sensitive information. We rely on legitimate interests in responding to enquiries, and you can object by contacting us. We keep ordinary support correspondence for up to 12 months after the last relevant interaction, unless an active dispute or legal obligation requires longer.</p>
+      <p>Cloudflare Email Routing forwards incoming mail for our domain to a personal Google Gmail account. They may process support information outside the United Kingdom. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a> and <a href="https://policies.google.com/privacy?hl=en-GB" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</p>
+
+      <h2>Website visits</h2>
+      <p>If you visit our website, Cloudflare delivers the page and may process technical request information, and we use Cloudflare Web Analytics for information about visits and site performance. The separate <a href="/privacy/">Pluto Night Labs website privacy notice</a> describes website processing.</p>
+
+      <h2>Your rights</h2>
+      <p>For personal information we hold, you may ask us about access, correction, deletion, restriction and other rights that apply under UK data-protection law. Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. You may also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner's Office</a>. For information handled by Apple, please use your Apple account and privacy controls.</p>
+
+      <h2>Changes to this notice</h2>
+      <p>Effective from 15 December 2026. We will update this notice if the game's data handling changes, for example before any purchases, ads or analytics are added.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy { min-height: 70vh; padding-block: 130px 150px; }
+  h1 { margin: 0; max-width: 880px; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.055em; }
+  .lede { max-width: 720px; margin: 30px 0 70px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.65; }
+  .privacy-copy { max-width: 750px; padding-top: 46px; border-top: 1px solid var(--line); }
+  h2 { margin: 38px 0 12px; font-size: 1.25rem; line-height: 1.35; }
+  h2:first-child { margin-top: 0; }
+  .privacy-copy p { color: var(--muted); line-height: 1.8; }
+  .privacy-copy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .privacy { padding-block: 105px 90px; } .lede { margin-bottom: 44px; } }
+</style>
