@@ -7,7 +7,7 @@ type Entry = {
   name: string; status: string; platform?: string; line: string; gate?: string;
   image?: string; alt?: string; description?: string;
   clip?: string; poster?: string; portrait?: boolean; webm?: string; ratio?: string;
-  href?: string; cta?: string; external?: boolean;
+  href?: string; cta?: string; external?: boolean; href2?: string; cta2?: string;
 };
 const appStore = (id: string) => `https://apps.apple.com/gb/app/id${id}`;
 const steamGames: Entry[] = [
@@ -16,10 +16,10 @@ const steamGames: Entry[] = [
   { name: 'Suds and Threads', status: 'prototype', platform: 'Steam', line: 'A cosy rug-restoring incremental. Scrub the grime, bank the coins, work your way up to a royal tapestry.', image: '/images/games/suds-and-threads/mid-shift.webp', alt: "Suds and Threads: a soap ring scrubbing brown mud off a child's toy-box rug on a wooden floor, with a cat watching.", href: '/newsletter/?game=suds-and-threads', cta: 'Get updates by email' },
 ];
 const mobileGames: Entry[] = [
+  { name: 'Daily Game Lab', status: 'out now', platform: 'iOS · Android', line: 'Six small puzzles a day, three word and three logic. Same set for everyone, new at midnight.', image: '/images/games/daily-game-lab/showcase.webp', alt: 'Three Daily Game Lab phone screens: the Word Lab list, the home screen with Word Lab and Game Lab, and the Game Lab list.', href: appStore('6843589340'), cta: 'App Store ↗', external: true, href2: 'https://play.google.com/store/apps/details?id=com.plutonightlabs.dailygamelab', cta2: 'Google Play ↗' },
   { name: 'Ripple Links', status: 'out now', platform: 'iOS', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', webm: '/videos/ripple-links.webm', poster: '/images/games/ripple-links/showcase.webp', portrait: true, description: 'Gameplay footage: lily pads linked by rippling lines on a calm pond, with a caption asking which two stones wake every flower.', href: appStore('6832125732'), cta: 'App Store ↗', external: true },
   { name: 'Tuppenny Falls', status: 'prototype', platform: 'mobile', line: 'Victorian penny-arcade coin-pusher roguelite.', clip: '/videos/tuppenny-falls-wide.mp4', poster: '/videos/tuppenny-falls-wide.jpg', description: 'Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray.', href: '/newsletter/?game=tuppenny-falls', cta: 'Get updates by email' },
   { name: 'Foil & Fortune', status: 'prototype', platform: 'mobile', line: 'A scratch-card roguelite. Bank it, or risk one more scratch.', image: '/images/games/foil-and-fortune/showcase.webp', alt: 'Three Foil and Fortune phone screens: a fresh scratch ticket, a ticket stamped Banked 140, and a ticket stamped Bust after a Hazard.', href: '/newsletter/?game=foil-and-fortune', cta: 'Get updates by email' },
-  { name: 'Daily Game Lab', status: 'family beta', platform: 'web', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', gate: 'Who can join: invite-only family beta. Request an invite and I will be in touch by email.', href: '/playtests/join/', cta: 'Request an invite' },
 ];
 const experiments: Entry[] = [
   { name: 'Doodle Railway', status: 'out now', platform: 'iOS', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/images/last-train-home/featured.webp', portrait: true, description: 'Gameplay footage: a graph-paper puzzle grid where track is drawn between three stations so two trains can make their deliveries.', href: appStore('6834115027'), cta: 'App Store ↗', external: true },
@@ -70,6 +70,7 @@ const total = steamGames.length + mobileGames.length + experiments.length;
                   {g.gate && <p class="gate">{g.gate}</p>}
                   {g.description && <p class="sr-only" id={`d-${n}`}>{g.description}</p>}
                   {g.href && g.cta && <a class="cta" href={g.href} {...(g.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{g.cta}</a>}
+                  {g.href2 && g.cta2 && <a class="cta cta2" href={g.href2} target="_blank" rel="noopener noreferrer">{g.cta2}</a>}
                 </div>
               </li>
             );
@@ -138,6 +139,7 @@ const total = steamGames.length + mobileGames.length + experiments.length;
   dt::after { content: ':'; }
   dd { margin: 0; }
   .line { margin: 6px 0 0; }
+  .cta2 { margin-left: 16px; }
   .cta { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-accent); }
   .cta:hover, .more a:hover { text-decoration: underline; }
   .more { margin: 0; }

@@ -13,8 +13,8 @@ const games = [
 ---
 
 <BaseLayout
-  title="Daily Game Lab — Six daily puzzles for iPhone"
-  description="Three word games and three logic games, with new puzzles every day. Free, no sign-in, no ads. Coming soon to iPhone from Pluto Night Labs."
+  title="Daily Game Lab — Six daily puzzles for iPhone and Android"
+  description="Three word games and three logic games, with new puzzles every day. Free, no sign-in, no ads. Out now on iPhone and Android from Pluto Night Labs."
   socialImage="/images/daily-game-lab/social-icon-600.png"
   socialImageAlt="Daily Game Lab app icon: a white flask with amber liquid on green"
   socialImageWidth={600}
@@ -24,11 +24,11 @@ const games = [
   <section class="dgl shell">
     <div class="app-id">
       <img src="/images/daily-game-lab/app-icon-256.png" alt="" width="80" height="80" />
-      <p><strong>Daily Game Lab</strong><span>Daily puzzles · iPhone</span></p>
+      <p><strong>Daily Game Lab</strong><span>Daily puzzles · iPhone and Android</span></p>
     </div>
     <h1>Six puzzles.<br /><em>Fresh every day.</em></h1>
     <p class="lede">Three word games and three logic games, with a new puzzle in each one every day. Everyone gets the same puzzles, so you can compare notes. Free, with no sign-in and no ads.</p>
-    <p class="soon">Coming soon to iPhone.</p>
+    <p class="soon"><a href="https://apps.apple.com/gb/app/id6843589340" target="_blank" rel="noopener noreferrer">App Store ↗</a> <a href="https://play.google.com/store/apps/details?id=com.plutonightlabs.dailygamelab" target="_blank" rel="noopener noreferrer">Google Play ↗</a></p>
 
     <h2 class="section-title">Today’s six</h2>
     <div class="games">
@@ -64,7 +64,9 @@ const games = [
   h1 { margin: 0; font-size: clamp(2.8rem, 7vw, 6rem); line-height: .98; letter-spacing: -.055em; }
   h1 em { color: var(--accent); font-style: normal; }
   .lede { max-width: 660px; margin: 26px 0 14px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.65; }
-  .soon { margin: 0; font-weight: 700; }
+  .soon { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; font-weight: 700; }
+  .soon a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid currentColor; }
+  .soon a:hover { text-decoration: underline; }
   .section-title { margin: 72px 0 20px; font-size: 1.5rem; }
   .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .games article { padding: 22px; border: 1px solid var(--line); border-radius: 18px; }
