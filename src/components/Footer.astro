@@ -3,7 +3,7 @@ import { site, socialLabels } from '../config';
 const { variant } = Astro.props;
 const home = variant === 'home';
 // Static for now; update when the page content changes.
-const lastUpdated = '2 December 2026';
+const lastUpdated = '16 December 2026';
 const configuredSocials = (Object.entries(site.socials) as Array<[keyof typeof site.socials, string]>).filter(([, url]) => Boolean(url));
 ---
 <footer class:list={['night-footer', home && 'home-footer']}>

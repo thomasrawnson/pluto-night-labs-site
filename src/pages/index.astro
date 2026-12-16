@@ -5,9 +5,9 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import { site } from '../config';
 
 const steam = site.steam;
-const plays = [
-  { name: 'Doodle Railway', line: 'Draw the track. Get both trains home.', href: '/doodle-railway/', label: 'details', external: false },
-  { name: 'Orbit Slingshot', line: 'Slingshot a little ship around neon planets and into the portal.', href: 'https://apps.apple.com/gb/app/id6835419619', label: 'App Store', external: true },
+const older = [
+  { name: 'Doodle Railway', href: 'https://apps.apple.com/gb/app/id6834115027' },
+  { name: 'Orbit Slingshot', href: 'https://apps.apple.com/gb/app/id6835419619' },
 ];
 ---
 
@@ -16,20 +16,20 @@ const plays = [
     <h1 class="headline">Odd little games and a few useful apps.</h1>
     <p class="subline">Made by Tom, one person in Cambridgeshire.</p>
 
-    <section id="games" aria-labelledby="games-h">
-      <header class="sec-head"><h2 id="games-h">Games</h2></header>
+    <section id="steam" aria-labelledby="steam-h">
+      <header class="sec-head"><h2 id="steam-h">On Steam</h2></header>
       <div class="cards">
-        <article class="card" aria-labelledby="feral-t">
-          <video muted loop playsinline preload="none" poster="/videos/feral-poster.jpg" width="1280" height="720" aria-label="FERAL gameplay: a creature colony chains Rot and Bloom effects across an enemy swarm" aria-describedby="feral-clip-desc" data-tile-video>
-            <source src="/videos/feral.webm" type="video/webm" />
-            <source src="/videos/feral.mp4" type="video/mp4" />
+        <article class="card" aria-labelledby="dicerot-t">
+          <video muted loop playsinline preload="none" poster="/videos/dicerot-poster.jpg" width="1280" height="720" aria-label="Dicerot gameplay: three creature dice spread Rot and Bloom through an enemy swarm" aria-describedby="dicerot-clip-desc" data-tile-video>
+            <source src="/videos/dicerot.webm" type="video/webm" />
+            <source src="/videos/dicerot.mp4" type="video/mp4" />
           </video>
-          <p class="sr-only" id="feral-clip-desc">A colony of a toad, a mushroom and a moth rolls dice on the left while a swarm of walking enemies advances across the battlefield. Green Rot and pink Bloom effects chain from enemy to enemy, and the kill banner climbs from Rampage to Extinction with more than a hundred chain kills.</p>
+          <p class="sr-only" id="dicerot-clip-desc">A colony of a toad, a mushroom and a moth rolls dice on the left while a swarm of walking enemies advances across the battlefield. Green Rot and pink Bloom effects chain from enemy to enemy, and the kill banner climbs from Rampage to Extinction with more than a hundred chain kills.</p>
           <div class="card-body">
-            <div class="title-row"><h3 id="feral-t">FERAL</h3><span class="status">in development</span></div>
-            <p class="desc">Build a creature colony, discover powerful synergies and survive extinction.</p>
-            <a class="card-btn" href="/newsletter/?game=feral">Join the playtest list</a>
-            {steam.feral && <a class="card-link" href={steam.feral} target="_blank" rel="noopener noreferrer">Wishlist on Steam ↗</a>}
+            <div class="title-row"><h3 id="dicerot-t">Dicerot</h3><span class="status">in development</span></div>
+            <p class="desc">Three creatures. Three dice. One swarm. Build the dice, then watch one roll rot its way through a hundred enemies.</p>
+            <a class="card-btn" href="/newsletter/?game=dicerot">Join the playtest list</a>
+            {steam.dicerot && <a class="card-link" href={steam.dicerot} target="_blank" rel="noopener noreferrer">Wishlist on Steam ↗</a>}
           </div>
         </article>
         <article class="card" aria-labelledby="keeper-t">
@@ -46,14 +46,29 @@ const plays = [
             {steam.keeper && <a class="card-link" href={steam.keeper} target="_blank" rel="noopener noreferrer">Wishlist on Steam ↗</a>}
           </div>
         </article>
+        <article class="card" aria-labelledby="suds-t">
+          <img src="/images/games/suds-and-threads/mid-shift.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Suds and Threads: a soap ring scrubbing brown mud off a child's toy-box rug on a wooden floor, with a cat watching and a work order for Milo at the top." />
+          <div class="card-body">
+            <div class="title-row"><h3 id="suds-t">Suds and Threads</h3><span class="status">prototype</span></div>
+            <p class="desc">A cosy rug-restoring incremental. Scrub the grime, bank the coins, work your way up to a royal tapestry.</p>
+            <a class="card-btn" href="/newsletter/?game=suds-and-threads">Get updates by email</a>
+          </div>
+        </article>
       </div>
+    </section>
+
+    <section id="mobile" aria-labelledby="mobile-h">
+      <header class="sec-head"><h2 id="mobile-h">On mobile</h2></header>
       <div class="grid">
-        <ProductTile name="Ripple Links" status="iOS · Available now" line="A calm one-tap pond puzzle." href="/ripple-links/" poster="/images/games/ripple-links/showcase.webp"
-          alt="Three iPhone screens from Ripple Links: Pond 4 with a previewed ripple, the pond restoration map and a Moonlit pond."
-          cta="App Store ↗" ctaHref="https://apps.apple.com/gb/app/id6832125732" />
         <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg"
           description="Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray."
           cta="Get updates by email" ctaHref="/newsletter/?game=tuppenny-falls" />
+        <ProductTile name={'Foil & Fortune'} status="prototype" line="A scratch-card roguelite. Bank it, or risk one more scratch." poster="/images/games/foil-and-fortune/showcase.webp"
+          alt="Three Foil and Fortune phone screens: a fresh scratch ticket, a ticket stamped Banked 140, and a ticket stamped Bust after a Hazard."
+          cta="Get updates by email" ctaHref="/newsletter/?game=foil-and-fortune" />
+        <ProductTile name="Ripple Links" status="iOS · out now" line="A calm one-tap pond puzzle." href="/ripple-links/" poster="/images/games/ripple-links/showcase.webp"
+          alt="Three iPhone screens from Ripple Links: Pond 4 with a previewed ripple, the pond restoration map and a Moonlit pond."
+          cta="App Store ↗" ctaHref="https://apps.apple.com/gb/app/id6832125732" />
       </div>
     </section>
 
@@ -69,26 +84,14 @@ const plays = [
       </div>
     </section>
 
-    <section id="play" aria-labelledby="play-h">
-      <header class="sec-head"><h2 id="play-h">Play now</h2></header>
-      <ul class="rows">
-        {plays.map((p) => (
-          <li>
-            <span class="r-name">{p.name}</span>
-            <span class="r-line">{p.line}</span>
-            <a class="r-link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.label} ${p.name}`}>{p.label}{p.external ? ' ↗' : ''}</a>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href="/lab/">Everything in the lab</a></p>
-    </section>
-
     <section id="newsletter" aria-labelledby="news-h">
       <header class="sec-head"><h2 id="news-h">Newsletter</h2></header>
       <p class="dim">Playtest invites and the occasional dev note.</p>
       <NewsletterForm variant="short" id="nl-home" />
       <p class="more"><a href="/newsletter/">Choose what you get</a></p>
     </section>
+
+    <p class="older">Older experiments, both on iOS: {older.map((g, i) => (<>{i > 0 && ', '}<a href={g.href} target="_blank" rel="noopener noreferrer">{g.name}</a></>))}. <a href="/lab/">Everything in the lab</a>.</p>
   </div>
 </BaseLayout>
 
@@ -134,6 +137,9 @@ const plays = [
   .more { margin: 10px 0 0; }
   .more a { color: var(--t-accent); display: inline-flex; align-items: center; min-height: 44px; }
   .dim { margin: 0 0 12px; color: var(--t-dim); }
+  .older { margin: 0; padding-top: 14px; border-top: 1px solid var(--t-line); font-size: 13px; color: var(--t-dim); }
+  .older a { color: var(--t-text); text-decoration: underline; text-underline-offset: 3px; }
+  .older a:hover { color: var(--t-accent); }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--t-accent); color: var(--t-accent); font-weight: 600; }
   .btn:hover { background: var(--t-accent); color: #0a0a0a; }
   a:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }

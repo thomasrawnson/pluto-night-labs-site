@@ -3,3 +3,13 @@
 /last-train-home /doodle-railway/ 301
 /last-train-home/ /doodle-railway/ 301
 /last-train-home/* /doodle-railway/:splat 301
+/games /lab/ 301
+/games/ /lab/ 301
+/software /apps/ 301
+/software/ /apps/ 301
+/products /apps/ 301
+/products/ /apps/ 301
+/microgames /lab/ 301
+/microgames/ /lab/ 301
+/team /about/ 301
+/team/ /about/ 301

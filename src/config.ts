@@ -27,7 +27,7 @@ export const site = {
   },
   // Steam store URLs. Leave empty until a real page exists: empty hides the wishlist CTA.
   steam: {
-    feral: '',
+    dicerot: '',
     keeper: '',
   },
   socials: {
