@@ -13,7 +13,10 @@ const links = [
 
 <header class:list={['site-header', home && 'home-header']}>
   <div class="shell nav-shell">
-    <a class="brand" href="/" aria-label="Pluto Night Labs home">pluto night labs</a>
+    <a class="brand" href="/" aria-label="Pluto Night Labs home">
+      {home && <span class="prompt" aria-hidden="true">$</span>}
+      <span>pluto night labs{home && <span class="prompt" aria-hidden="true">_</span>}</span>
+    </a>
     <nav aria-label="Primary navigation">
       {links.map((link) => (
         <a href={link.href} aria-current={pathname === link.href ? 'page' : pathname.startsWith(link.href) ? 'location' : undefined}>
@@ -41,6 +44,7 @@ const links = [
   .home-header { padding: 0; background: var(--t-bg); border-bottom: 1px solid var(--t-line); }
   .home-header .nav-shell { max-width: 720px; flex-direction: column; align-items: flex-start; }
   .home-header .brand { min-height: 44px; font-size: 17px; font-weight: 700; color: var(--t-text); }
+  .home-header .prompt { color: var(--t-accent); }
   .home-header nav { margin-left: 0; }
   .home-header nav a { min-height: 44px; font-size: 14px; color: var(--t-dim); }
   .home-header nav a:hover { color: var(--t-accent); }
