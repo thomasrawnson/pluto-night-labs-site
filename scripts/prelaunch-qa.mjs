@@ -62,7 +62,7 @@ await inspect({ name: 'privacy-desktop-1440x900', route: '/privacy/', viewport: 
 
 const linkContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const linkPage = await linkContext.newPage();
-const siteRoutes = ['/', '/about/', '/software/', '/games/', '/products/', '/shelfpick/', '/usagegrid/', '/doodle-railway/', '/lab/', '/playtests/join/', '/contact/', '/privacy/', '/team/', '/microgames/'];
+const siteRoutes = ['/', '/about/', '/apps/', '/shelfpick/', '/usagegrid/', '/doodle-railway/', '/lab/', '/newsletter/', '/playtests/join/', '/contact/', '/privacy/'];
 for (const route of siteRoutes) {
   await linkPage.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' });
   const hrefs = await linkPage.locator('a[href]').evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('href')).filter(Boolean))]);

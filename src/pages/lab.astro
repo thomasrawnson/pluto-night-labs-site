@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OrbitMark from '../components/OrbitMark.astro';
 import { site } from '../config';
 
-const steam = site.steam;
 type Entry = {
   name: string; status: string; platform?: string; line: string; gate?: string;
   image?: string; alt?: string; description?: string;
@@ -11,22 +10,24 @@ type Entry = {
   href?: string; cta?: string; external?: boolean;
 };
 const appStore = (id: string) => `https://apps.apple.com/gb/app/id${id}`;
-const upcoming: Entry[] = [
-  { name: 'FERAL', status: 'in development', line: 'Build a creature colony, discover powerful synergies and survive extinction.', gate: 'Who can join: anyone. The playtest list is open to all, just add your email.', clip: '/videos/feral.mp4', webm: '/videos/feral.webm', poster: '/videos/feral-poster.jpg', description: 'Gameplay footage: A colony of a toad, a mushroom and a moth rolls dice on the left while a swarm of walking enemies advances across the battlefield. Green Rot and pink Bloom effects chain from enemy to enemy, and the kill banner climbs from Rampage to Extinction with more than a hundred chain kills.', href: '/newsletter/?game=feral', cta: 'Join the playtest list →' },
-  { name: 'The Ink is Bleeding', status: 'in development', line: 'Ink-brush yokai tower defence. Hold the shrine.', clip: '/videos/keeper.mp4', webm: '/videos/keeper.webm', poster: '/videos/keeper-poster.jpg', description: 'Gameplay footage: Seen from above, a hand-painted map in black ink on cream paper: two thick rivers of tiny black ink creatures pour along the roads from the right toward a small shrine on the left, past a few defensive towers. Every couple of seconds a red brush stroke slashes through the crowd, wiping out dozens of creatures at once, leaving a red ink smear and a kill count.', gate: 'Playtest open on itch.io.', href: site.playtests.keeper, cta: 'Play the playtest ↗', external: true },
-  { name: 'Daily Game Lab', status: 'family beta', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', gate: 'Who can join: invite-only family beta. Request an invite and I will be in touch by email.', href: '/playtests/join/', cta: 'Request an invite →' },
-  { name: 'Tuppenny Falls', status: 'prototype', line: 'Victorian penny-arcade coin-pusher roguelite.', clip: '/videos/tuppenny-falls-wide.mp4', poster: '/videos/tuppenny-falls-wide.jpg', description: 'Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray.', href: '/newsletter/?game=tuppenny-falls', cta: 'Follow on the newsletter →' },
+const steamGames: Entry[] = [
+  { name: 'Dicerot', status: 'in development', platform: 'Steam', line: 'Three creatures. Three dice. One swarm. Build the dice, then watch one roll rot its way through a hundred enemies.', gate: 'Who can join: anyone. The playtest list is open to all, just add your email.', clip: '/videos/dicerot.mp4', webm: '/videos/dicerot.webm', poster: '/videos/dicerot-poster.jpg', description: 'Gameplay footage: A colony of a toad, a mushroom and a moth rolls dice on the left while a swarm of walking enemies advances across the battlefield. Green Rot and pink Bloom effects chain from enemy to enemy, and the kill banner climbs from Rampage to Extinction with more than a hundred chain kills.', href: '/newsletter/?game=dicerot', cta: 'Join the playtest list' },
+  { name: 'The Ink is Bleeding', status: 'in development', platform: 'Steam', line: 'Ink-brush yokai tower defence. Hold the shrine.', clip: '/videos/keeper.mp4', webm: '/videos/keeper.webm', poster: '/videos/keeper-poster.jpg', description: 'Gameplay footage: Seen from above, a hand-painted map in black ink on cream paper: two thick rivers of tiny black ink creatures pour along the roads from the right toward a small shrine on the left, past a few defensive towers. Every couple of seconds a red brush stroke slashes through the crowd, wiping out dozens of creatures at once, leaving a red ink smear and a kill count.', gate: 'Playtest open on itch.io.', href: site.playtests.keeper, cta: 'Play the playtest ↗', external: true },
+  { name: 'Suds and Threads', status: 'prototype', platform: 'Steam', line: 'A cosy rug-restoring incremental. Scrub the grime, bank the coins, work your way up to a royal tapestry.', image: '/images/games/suds-and-threads/mid-shift.webp', alt: "Suds and Threads: a soap ring scrubbing brown mud off a child's toy-box rug on a wooden floor, with a cat watching.", href: '/newsletter/?game=suds-and-threads', cta: 'Get updates by email' },
 ];
-const playable: Entry[] = [
-  { name: 'Ripple Links', status: 'Available now', platform: 'iOS', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', webm: '/videos/ripple-links.webm', poster: '/images/games/ripple-links/showcase.webp', portrait: true, description: 'Gameplay footage: lily pads linked by rippling lines on a calm pond, with a caption asking which two stones wake every flower.', href: appStore('6832125732'), cta: 'View on App Store ↗', external: true },
-  { name: 'Orbit Slingshot', status: 'Available now', platform: 'iOS', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', alt: 'Three Orbit Slingshot levels: Return Path with two green Repulsor planets, the same level docked, and the moving portal on Passing Lantern.', href: appStore('6835419619'), cta: 'View on App Store ↗', external: true },
-  { name: 'Doodle Railway', status: 'Available now', platform: 'iOS', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/images/last-train-home/featured.webp', portrait: true, description: 'Gameplay footage: a graph-paper puzzle grid where track is drawn between three stations so two trains can make their deliveries.', href: appStore('6834115027'), cta: 'View on App Store ↗', external: true },
+const mobileGames: Entry[] = [
+  { name: 'Ripple Links', status: 'out now', platform: 'iOS', line: 'A calm one-tap pond puzzle.', clip: '/videos/ripple-links.mp4', webm: '/videos/ripple-links.webm', poster: '/images/games/ripple-links/showcase.webp', portrait: true, description: 'Gameplay footage: lily pads linked by rippling lines on a calm pond, with a caption asking which two stones wake every flower.', href: appStore('6832125732'), cta: 'App Store ↗', external: true },
+  { name: 'Tuppenny Falls', status: 'prototype', platform: 'mobile', line: 'Victorian penny-arcade coin-pusher roguelite.', clip: '/videos/tuppenny-falls-wide.mp4', poster: '/videos/tuppenny-falls-wide.jpg', description: 'Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray.', href: '/newsletter/?game=tuppenny-falls', cta: 'Get updates by email' },
+  { name: 'Foil & Fortune', status: 'prototype', platform: 'mobile', line: 'A scratch-card roguelite. Bank it, or risk one more scratch.', image: '/images/games/foil-and-fortune/showcase.webp', alt: 'Three Foil and Fortune phone screens: a fresh scratch ticket, a ticket stamped Banked 140, and a ticket stamped Bust after a Hazard.', href: '/newsletter/?game=foil-and-fortune', cta: 'Get updates by email' },
+  { name: 'Daily Game Lab', status: 'family beta', platform: 'web', line: 'Six daily puzzles in one lab: three word games and three logic games, with a fresh puzzle every day.', gate: 'Who can join: invite-only family beta. Request an invite and I will be in touch by email.', href: '/playtests/join/', cta: 'Request an invite' },
 ];
 const experiments: Entry[] = [
+  { name: 'Doodle Railway', status: 'out now', platform: 'iOS', line: 'Draw the track. Get both trains home.', clip: '/videos/doodle-railway.mp4', poster: '/images/last-train-home/featured.webp', portrait: true, description: 'Gameplay footage: a graph-paper puzzle grid where track is drawn between three stations so two trains can make their deliveries.', href: appStore('6834115027'), cta: 'App Store ↗', external: true },
+  { name: 'Orbit Slingshot', status: 'out now', platform: 'iOS', line: 'Slingshot a little ship around neon planets and into the portal.', image: '/images/games/orbit-slingshot/showcase.webp', alt: 'Three Orbit Slingshot levels: Return Path with two green Repulsor planets, the same level docked, and the moving portal on Passing Lantern.', href: appStore('6835419619'), cta: 'App Store ↗', external: true },
   { name: 'Night Parcel Office', status: 'playable prototype', platform: 'browser', line: 'Sort the suspicious parcels.', href: 'https://night-parcel-office.pages.dev/', cta: 'Play in browser ↗', external: true },
 ];
 let n = 0;
-const total = upcoming.length + playable.length + experiments.length;
+const total = steamGames.length + mobileGames.length + experiments.length;
 ---
 
 <BaseLayout
@@ -34,12 +35,12 @@ const total = upcoming.length + playable.length + experiments.length;
   description="Playable game prototypes and experiments from Pluto Night Labs."
 >
   <div class="lab shell">
-    <h1>Games from the lab.</h1>
-    <p class="tagline">{total} games. {playable.length} live now.</p>
+    <h1>Games</h1>
+    <p class="tagline">{total} games, from finished to barely started.</p>
 
-    {[['live', 'play today', playable], ['in development', 'coming soon', upcoming], ['experiments', 'playable prototypes', experiments]].map(([title, label, list]) => (
+    {[['steam', 'On Steam', steamGames], ['mobile', 'On mobile', mobileGames], ['older', 'Older experiments', experiments]].map(([title, label, list]) => (
       <section aria-labelledby={`h-${title}`}>
-        <header class="sec-head"><h2 id={`h-${title}`}><span>##</span> {title}</h2><span class="label">{label}</span></header>
+        <header class="sec-head"><h2 id={`h-${title}`}>{label}</h2></header>
         <ol class="entries">
           {(list as Entry[]).map((g) => {
             n += 1;
@@ -76,7 +77,7 @@ const total = upcoming.length + playable.length + experiments.length;
         </ol>
       </section>
     ))}
-    <p class="more">Newsletter playtests: open to anyone. Tick "Playtest invites" when you join. <a href="/newsletter/">Join the list →</a></p>
+    <p class="more">Newsletter playtests: open to anyone. Tick "Playtest invites" when you join. <a href="/newsletter/">Join the list</a></p>
   </div>
 </BaseLayout>
 
@@ -119,7 +120,7 @@ const total = upcoming.length + playable.length + experiments.length;
   .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
   .media.portrait.shot { aspect-ratio: 9 / 16; }
   .media.portrait video { object-fit: contain; }
-  .media.portrait { background: radial-gradient(ellipse, #28302d, #111); }
+  .media.portrait { background: #111; }
   .fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 100%; padding: 12px; background: repeating-linear-gradient(135deg, #111 0 12px, #141414 12px 24px); color: var(--t-dim); text-align: center; }
   .fallback span { color: var(--t-text); font-weight: 600; }
   .fallback small { font-size: 12px; letter-spacing: .04em; }

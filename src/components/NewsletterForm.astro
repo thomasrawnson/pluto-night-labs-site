@@ -13,7 +13,7 @@ const fallbackUrl = site.newsletterUrl;
   <label class="nl-label" for={`${id}-email`}>Email address</label>
   <div class="nl-row">
     <input id={`${id}-email`} type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
-    <button type="submit" name="ml-submit" value="1">{full ? '$ subscribe' : '$ subscribe --playtests'}</button>
+    <button type="submit" name="ml-submit" value="1">Subscribe</button>
   </div>
   {groups.all && <input type="hidden" name="groups[]" value={groups.all} />}
   {full ? (
