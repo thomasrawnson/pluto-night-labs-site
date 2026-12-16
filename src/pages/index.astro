@@ -13,11 +13,11 @@ const plays = [
 
 <BaseLayout chrome="home" title="Pluto Night Labs — Useful apps. Strange games." description="Pluto Night Labs is an independent UK studio creating practical apps and unusual experimental games. Explore tools and playable prototypes.">
   <div class="home shell">
-    <h1 class="headline">Strange games.<br />Useful apps.</h1>
-    <p class="subline">independent studio, uk.</p>
+    <h1 class="headline">Odd little games and a few useful apps.</h1>
+    <p class="subline">Made by Tom, one person in Cambridgeshire.</p>
 
     <section id="games" aria-labelledby="games-h">
-      <header class="sec-head"><h2 id="games-h"><span>##</span> games</h2><span class="label">featured</span></header>
+      <header class="sec-head"><h2 id="games-h">Games</h2></header>
       <div class="cards">
         <article class="card" aria-labelledby="feral-t">
           <video muted loop playsinline preload="none" poster="/videos/feral-poster.jpg" width="1280" height="720" aria-label="FERAL gameplay: a creature colony chains Rot and Bloom effects across an enemy swarm" aria-describedby="feral-clip-desc" data-tile-video>
@@ -28,8 +28,8 @@ const plays = [
           <div class="card-body">
             <div class="title-row"><h3 id="feral-t">FERAL</h3><span class="status">in development</span></div>
             <p class="desc">Build a creature colony, discover powerful synergies and survive extinction.</p>
-            <a class="card-btn" href="/newsletter/?game=feral">Join the playtest list →</a>
-            {steam.feral && <a class="card-link" href={steam.feral} target="_blank" rel="noopener noreferrer">Wishlist on Steam →</a>}
+            <a class="card-btn" href="/newsletter/?game=feral">Join the playtest list</a>
+            {steam.feral && <a class="card-link" href={steam.feral} target="_blank" rel="noopener noreferrer">Wishlist on Steam ↗</a>}
           </div>
         </article>
         <article class="card" aria-labelledby="keeper-t">
@@ -42,52 +42,52 @@ const plays = [
             <div class="title-row"><h3 id="keeper-t">The Ink is Bleeding</h3><span class="status">in development</span></div>
             <p class="desc">Ink-brush yokai tower defence. Hold the shrine.</p>
             <a class="card-btn" href={site.playtests.keeper} target="_blank" rel="noopener noreferrer">Play the playtest ↗</a>
-            <a class="card-link" href="/newsletter/?game=keeper">Follow on the newsletter →</a>
-            {steam.keeper && <a class="card-link" href={steam.keeper} target="_blank" rel="noopener noreferrer">Wishlist on Steam →</a>}
+            <a class="card-link" href="/newsletter/?game=keeper">Get updates by email</a>
+            {steam.keeper && <a class="card-link" href={steam.keeper} target="_blank" rel="noopener noreferrer">Wishlist on Steam ↗</a>}
           </div>
         </article>
       </div>
       <div class="grid">
         <ProductTile name="Ripple Links" status="iOS · Available now" line="A calm one-tap pond puzzle." href="/ripple-links/" poster="/images/games/ripple-links/showcase.webp"
           alt="Three iPhone screens from Ripple Links: Pond 4 with a previewed ripple, the pond restoration map and a Moonlit pond."
-          cta="View on App Store →" ctaHref="https://apps.apple.com/gb/app/id6832125732" />
+          cta="App Store ↗" ctaHref="https://apps.apple.com/gb/app/id6832125732" />
         <ProductTile name="Tuppenny Falls" status="prototype" line="Victorian penny-arcade coin-pusher roguelite." clip="/videos/tuppenny-falls-wide.mp4" poster="/videos/tuppenny-falls-wide.jpg"
           description="Gameplay footage: a packed brass coin-pusher shelf where a chain counter climbs to times 26 and gold coins rain into the tray."
-          cta="Follow on the newsletter →" ctaHref="/newsletter/?game=tuppenny-falls" />
+          cta="Get updates by email" ctaHref="/newsletter/?game=tuppenny-falls" />
       </div>
     </section>
 
     <section id="apps" aria-labelledby="apps-h">
-      <header class="sec-head"><h2 id="apps-h"><span>##</span> apps and tools</h2><span class="label">useful stuff</span></header>
+      <header class="sec-head"><h2 id="apps-h">Apps and tools</h2></header>
       <div class="grid">
         <ProductTile name="ShelfPick" status="iOS · free, optional pro" line="Discover your next favourite board game." href="/shelfpick/" poster="/images/tiles/shelfpick.webp"
           alt="Three ShelfPick store graphics: Pick tonight’s board game in seconds, Your board game collection, and Your stats, streaks and H-index."
-          cta="App Store →" ctaHref="https://apps.apple.com/gb/app/id6833957995" />
+          cta="App Store ↗" ctaHref="https://apps.apple.com/gb/app/id6833957995" />
         <ProductTile name="UsageGrid" status="free · open source" line="Your AI coding usage, at a glance." href="/usagegrid/" poster="/images/tiles/usagegrid.jpg"
           alt="UsageGrid on macOS: the menu-bar window with a weekly Codex limit and history chart, beside the appearance themes settings."
-          cta="Download on GitHub →" ctaHref="https://github.com/thomasrawnson/UsageGrid" />
+          cta="GitHub ↗" ctaHref="https://github.com/thomasrawnson/UsageGrid" />
       </div>
     </section>
 
     <section id="play" aria-labelledby="play-h">
-      <header class="sec-head"><h2 id="play-h"><span>##</span> play now</h2><span class="label">playable today</span></header>
+      <header class="sec-head"><h2 id="play-h">Play now</h2></header>
       <ul class="rows">
         {plays.map((p) => (
           <li>
             <span class="r-name">{p.name}</span>
             <span class="r-line">{p.line}</span>
-            <a class="r-link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.label} ${p.name}`}>{p.label} {p.external ? '↗' : '→'}</a>
+            <a class="r-link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.label} ${p.name}`}>{p.label}{p.external ? ' ↗' : ''}</a>
           </li>
         ))}
       </ul>
-      <p class="more"><a href="/lab/">browse the lab →</a></p>
+      <p class="more"><a href="/lab/">Everything in the lab</a></p>
     </section>
 
     <section id="newsletter" aria-labelledby="news-h">
-      <header class="sec-head"><h2 id="news-h"><span>##</span> newsletter</h2></header>
-      <p class="dim">playtest invites and behind-the-scenes notes. no spam.</p>
+      <header class="sec-head"><h2 id="news-h">Newsletter</h2></header>
+      <p class="dim">Playtest invites and the occasional dev note.</p>
       <NewsletterForm variant="short" id="nl-home" />
-      <p class="more"><a href="/newsletter/">choose what you get →</a></p>
+      <p class="more"><a href="/newsletter/">Choose what you get</a></p>
     </section>
   </div>
 </BaseLayout>
@@ -119,7 +119,6 @@ const plays = [
   .card-btn:hover { background: var(--t-accent); color: #0a0a0a; }
   .card-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--t-accent); }
   .card-link:hover { text-decoration: underline; }
-  h2 span { color: var(--t-accent); }
   .label { color: var(--t-dim); }
   .featured { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
   .wide { flex: 1 1 100%; min-width: 0; }
