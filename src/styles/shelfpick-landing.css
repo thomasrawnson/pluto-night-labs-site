@@ -67,6 +67,7 @@
 }
 
 .sp-download { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 29px; }
+.sp-stores { display: flex; flex-wrap: wrap; gap: 10px; }
 .sp-store {
   display: inline-flex;
   align-items: center;
@@ -184,6 +185,7 @@
 .sp-close img { margin: 0 auto 19px; }
 .sp-close h2 { max-width: 16ch; margin-inline: auto; }
 .sp-close .sp-download { align-items: center; }
+.sp-close .sp-stores { justify-content: center; }
 .sp-resources {
   display: flex;
   align-items: center;
@@ -221,6 +223,12 @@
   .shelfpick-page h1 { font-size: clamp(2.65rem, 11vw, 4rem); }
   .shelfpick-page .sp-hero-copy > p { margin-top: 14px; }
   .sp-download { margin-top: 20px; gap: 8px; }
+  /* Both stores side by side, so the app preview stays in the first view. */
+  .sp-download { align-self: stretch; }
+  .sp-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .sp-store { padding-inline: 12px; font-size: .88rem; line-height: 1.25; }
+  .sp-store strong { display: block; font-size: 1rem; }
+  .sp-store .sp-arrow { display: none; }
   .sp-hero-stage { padding-block: 28px 36px; }
   .sp-store-shot { width: min(72vw, 260px); }
   .sp-pro { grid-template-columns: minmax(0, 1fr); gap: 19px; }

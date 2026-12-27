@@ -6,13 +6,14 @@ type Link = { label: string; href: string; external?: boolean };
 type App = { name: string; status: string; platform: string; price: string; line: string; image: string; alt: string; links: Link[] };
 const apps: App[] = [
   {
-    name: 'ShelfPick', status: 'Available now', platform: 'iOS', price: 'free, optional pro',
+    name: 'ShelfPick', status: 'Available now', platform: 'iOS · Android', price: 'free, optional pro on iPhone',
     line: 'Discover your next favourite board game.',
     image: storeImage('default/01-pick'),
     alt: "ShelfPick store graphic: Pick tonight's board game in seconds, with a Tonight's pick screen showing a recommended game with its players, time and weight.",
     links: [
       { label: 'Explore app →', href: '/shelfpick/' },
       { label: 'App Store ↗', href: 'https://apps.apple.com/gb/app/id6833957995', external: true },
+      { label: 'Google Play ↗', href: 'https://play.google.com/store/apps/details?id=com.plutonightlabs.shelfpick', external: true },
     ],
   },
   {

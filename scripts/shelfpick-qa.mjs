@@ -14,7 +14,7 @@ const browser = await chromium.launch({ headless: true, executablePath: chromePa
 const expected = {
   '/shelfpick/': {
     title: 'ShelfPick — Find the right board game for tonight',
-    description: 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free on the App Store for iPhone.',
+    description: 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free for iPhone and Android.',
     socialImage: 'social-tonights-pick.jpg',
     socialSize: '1200×627',
   },
@@ -137,7 +137,8 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
     const storeLinks = page.locator(`.shelfpick-page a[href="${storeUrl}"]`);
     if (await storeLinks.count() !== 2) failures.push(`${name}: expected two App Store links`);
     if (await page.getByRole('link', { name: 'Download on the App Store' }).count() !== 2) failures.push(`${name}: download links need clear accessible names`);
-    if (await page.locator('.sp-platform', { hasText: 'Android coming soon' }).count() !== 2) failures.push(`${name}: Android status missing`);
+    if (await page.locator('.shelfpick-page a[href="https://play.google.com/store/apps/details?id=com.plutonightlabs.shelfpick"]').count() !== 2 || await page.getByRole('link', { name: 'Get it on Google Play' }).count() !== 2) failures.push(`${name}: expected two named Google Play links`);
+    if (await page.locator('.sp-platform', { hasText: 'Free for iPhone and Android' }).count() !== 2) failures.push(`${name}: Android status missing`);
 
     const primaryPhone = page.locator('.sp-hero-stage img');
     if (!/^\/images\/shelfpick\/store\/(real|fictional)\/default\/01-pick\.webp$/.test(await primaryPhone.getAttribute('src') ?? '')) failures.push(`${name}: the Picker result must lead the hero`);
@@ -153,6 +154,8 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
       if (await page.locator(`.sp-resources a[href="/shelfpick/${link}/"]`).count() !== 1) failures.push(`${name}: ShelfPick ${link} link missing`);
     }
 
+    // Instant scrolling, so a smooth scroll from tabbing cannot override the reset to the top below.
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     await page.keyboard.press('Tab');
     let focusedDownloads = 0;
     for (let tab = 0; tab < 60; tab += 1) {
@@ -170,7 +173,6 @@ async function inspect({ name, route, viewport, colorScheme = 'light', screensho
     if (focusedDownloads !== 2) failures.push(`${name}: keyboard navigation did not reach both download links`);
     await page.evaluate(() => {
       document.activeElement?.blur();
-      document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo(0, 0);
     });
     await page.waitForFunction(() => window.scrollY === 0);

@@ -4,8 +4,9 @@ import '../../styles/shelfpick-landing.css';
 import { defaultShots, featureShots, storeImage, STORE_WIDTH, STORE_HEIGHT } from '../../data/shelfpick-store';
 
 const title = 'ShelfPick — Find the right board game for tonight';
-const description = 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free on the App Store for iPhone.';
+const description = 'Pick a game from your board-game collection based on who’s playing, track your plays and import your BoardGameGeek collection. Free for iPhone and Android.';
 const storeUrl = 'https://apps.apple.com/gb/app/id6833957995';
+const playUrl = 'https://play.google.com/store/apps/details?id=com.plutonightlabs.shelfpick';
 
 const hero = defaultShots[0];
 const gallery = defaultShots.slice(1);
@@ -30,11 +31,17 @@ const gallery = defaultShots.slice(1);
           <h1 id="sp-title">Less choosing.<br /><em>More playing.</em></h1>
           <p>Pick from your board games or let friends vote.</p>
           <div class="sp-download">
-            <a class="sp-store" href={storeUrl}>
-              <span>Download on the <strong>App Store</strong></span>
-              <span class="sp-arrow" aria-hidden="true"></span>
-            </a>
-            <span class="sp-platform">Free for iPhone · Android coming soon</span>
+            <div class="sp-stores">
+              <a class="sp-store" href={storeUrl}>
+                <span>Download on the <strong>App Store</strong></span>
+                <span class="sp-arrow" aria-hidden="true"></span>
+              </a>
+              <a class="sp-store" href={playUrl}>
+                <span>Get it on <strong>Google Play</strong></span>
+                <span class="sp-arrow" aria-hidden="true"></span>
+              </a>
+            </div>
+            <span class="sp-platform">Free for iPhone and Android</span>
           </div>
         </div>
         <div class="sp-hero-stage">
@@ -83,7 +90,7 @@ const gallery = defaultShots.slice(1);
       <h2 id="sp-pro-title">Free for game night.</h2>
       <div>
         <p>Pick games, host votes and log plays for free.</p>
-        <p><strong>Pro</strong> adds deeper stats, all For You picks, H-index suggestions, custom scoresheets and a timer.</p>
+        <p><strong>Pro</strong>, on iPhone only, adds deeper stats, all For You picks, H-index suggestions, custom scoresheets and a timer.</p>
         <p>Yearly subscription or lifetime purchase. Prices in the app. <a href="/shelfpick/terms/#pro">Pro terms</a></p>
       </div>
     </section>
@@ -93,11 +100,17 @@ const gallery = defaultShots.slice(1);
         <img src="/images/shelfpick/mark.svg" alt="" width="64" height="64" loading="lazy" />
         <h2 id="sp-close-title">Your next game night starts here.</h2>
         <div class="sp-download">
-          <a class="sp-store" href={storeUrl}>
-            <span>Download on the <strong>App Store</strong></span>
-            <span class="sp-arrow" aria-hidden="true"></span>
-          </a>
-          <span class="sp-platform">Free for iPhone · Android coming soon</span>
+          <div class="sp-stores">
+            <a class="sp-store" href={storeUrl}>
+              <span>Download on the <strong>App Store</strong></span>
+              <span class="sp-arrow" aria-hidden="true"></span>
+            </a>
+            <a class="sp-store" href={playUrl}>
+              <span>Get it on <strong>Google Play</strong></span>
+              <span class="sp-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+          <span class="sp-platform">Free for iPhone and Android</span>
         </div>
       </div>
     </section>
