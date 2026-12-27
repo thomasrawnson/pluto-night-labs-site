@@ -11,11 +11,11 @@ export const STORE_HEIGHT = 1305;
 
 // Default set, in store order. Alt text describes what each graphic shows.
 export const defaultShots = [
-  { name: 'default/01-pick', alt: 'Pick tonight’s board game in seconds: Tonight’s pick shows a recommended game with a Great fit label, why it fits, and Log a play and Try another buttons.' },
+  { name: 'default/01-pick', alt: 'Pick tonight’s board game in seconds: Tonight’s pick shows a recommended game with a Great fit label, players, time and weight, and Log a play, Try another and Not tonight buttons.' },
   { name: 'default/02-group-vote', alt: 'Group vote, no app needed: the host’s phone shows an invite QR code and join link, and a friend’s phone shows a ballot with three games and a Submit vote button.' },
   { name: 'default/03-plays', alt: 'Log plays, scores and winners: the Plays list shows games with dates, player counts, durations and who won.' },
   { name: 'default/04-shelf', alt: 'Your board game collection: the Shelf shows owned games as a grid of covers with play counts.' },
-  { name: 'default/05-stats', alt: 'Your stats, streaks and H-index: the Stats overview shows a week streak, an H-index, a next milestone and plays per month.' },
+  { name: 'default/05-stats', alt: 'Your stats, streaks and H-index: the Stats overview shows a plays per month chart, a week streak and an H-index.' },
   { name: 'default/06-discover', alt: 'Find your next board game: Discover lists trending games with covers, player counts and a Want to Play bookmark.' },
 ] as const;
 
